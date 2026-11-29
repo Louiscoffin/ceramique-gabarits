@@ -5220,8 +5220,8 @@ const AB_NAV_KEY = 'gabarits-ab-nav';
 })();
 let navVia=null;   // d'où vient le dernier changement d'écran : tabbar | drawer | sidebar | other
 const PROMO_ALL = ['shelf','export','nav','chip','tabbar','merci','pdf'];
-const PROMO_DEFAULT = window.AB_NAV==='burger' ? ['shelf','export','nav','merci','pdf']
-                                              : ['shelf','export','nav','tabbar','merci','pdf'];   // en ligne depuis le 14/11 (tabbar : test A/B 24/11, mobile) ; ?promo=none les éteint, ?promo=… en choisit
+const PROMO_DEFAULT = window.AB_NAV==='burger' ? ['shelf','nav','merci','pdf']
+                                              : ['shelf','nav','tabbar','merci','pdf'];   // en ligne depuis le 14/11 (tabbar : test A/B 24/11, mobile) ; carte 'export' retirée le 29/11 (1 clic / 285) ; ?promo=none les éteint, ?promo=… en choisit
 const PROMO_DBG = /[?&]promo\b/.test(location.search);
 const PROMO = new Set((()=>{ const v=(location.search.match(/[?&]promo=([^&]*)/)||[])[1];
   if(v==null) return PROMO_DEFAULT; if(v==='all') return PROMO_ALL; return v.split(',').filter(k=>PROMO_ALL.includes(k)); })());
