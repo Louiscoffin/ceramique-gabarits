@@ -1216,6 +1216,117 @@ body.da-epure .pphoto{border:1px solid var(--line);border-radius:8px}
 .pproof{margin:0;text-align:center}
 .supportnote{margin:0;font-size:11.5px;line-height:1.4;color:var(--ink2);text-align:center}.supportnote span{color:var(--terra)}.supportnote a{color:inherit;text-decoration:underline;overflow-wrap:anywhere}
 .supportnote+.supportnote{margin-top:4px}
+/* ===== fiche produit v2 (viewProduitV2) : une colonne ≤ 1080 px, barre d'achat fixe ≤ 860 px, empilé ≤ 540 px ===== */
+.fv2{display:grid;gap:0;min-width:0}
+.fv2 *{min-width:0}
+.fv2 h1{font-family:var(--gc-font-titres);font-weight:700;font-size:clamp(28px,4.4vw,46px);line-height:1.04;letter-spacing:-.025em;margin:0;text-wrap:balance}
+.fv2 h2{font-family:var(--gc-font-titres);font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance;max-width:26ch}
+.fv2 h3{font-family:var(--gc-font-titres);font-weight:600;font-size:17px;line-height:1.15;margin:0}
+.fv2-eye{margin:0 0 8px;font-family:var(--gc-font-cotes);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.fv2-lead{margin:10px 0 0;color:var(--ink2);max-width:60ch;font-size:14.5px}
+.fv2-s{margin-top:64px}
+.fv2-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}
+.fv2-gal{display:grid;gap:10px;position:sticky;top:76px}
+.fv2-gal .pphoto{border:1.5px solid var(--ink)}
+.fv2-gal .shot{aspect-ratio:3/2}
+.fv2-thumbs{margin-top:0;flex-wrap:wrap}
+.fv2-thumbs button{width:76px}
+.fv2-buy{display:grid;gap:16px;align-content:start}
+.fv2-chips{display:flex;gap:6px;flex-wrap:wrap}
+.fv2-promise{margin:0;font-size:16.5px;line-height:1.45;color:var(--ink2);max-width:48ch}
+.fv2-more{font-size:13.5px;color:var(--ink2)}
+.fv2-more summary{cursor:pointer;color:var(--terra);font-weight:600;list-style:none;width:fit-content;text-decoration:underline;text-underline-offset:3px}
+.fv2-more summary::-webkit-details-marker{display:none}
+.fv2-more p{margin:8px 0 0;line-height:1.5;max-width:60ch}
+.fv2-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--line);border-radius:3px;background:var(--card)}
+.fv2-facts>div{padding:11px 13px;display:grid;gap:2px;align-content:start}
+.fv2-facts>div+div{border-left:1.5px solid var(--line)}
+.fv2-facts .v{font-family:var(--gc-font-cotes);font-size:13.5px;font-weight:500;line-height:1.25;overflow-wrap:anywhere}
+.fv2-facts .k{font-size:11.5px;line-height:1.3;color:var(--ink2)}
+.fv2-cta{display:grid;gap:10px}
+.fv2-priceline{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.fv2-cta .btn.lg{width:100%;display:flex;justify-content:center;text-align:center}
+.fv2 .link.fv2-go{justify-self:center;font-size:13.5px;padding:2px 0}
+.fv2-assure{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:13px;color:var(--ink2)}
+.fv2-assure li{display:flex;gap:9px;align-items:baseline}
+.fv2-assure li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--ok);transform:translateY(-1px)}
+.fv2-dead{margin:0;display:flex;gap:10px;align-items:center;font-size:13.5px;padding:9px 12px;background:var(--wash);border-radius:3px}
+.fv2-dead i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--glaze);box-shadow:0 0 0 4px color-mix(in srgb,var(--glaze) 28%,transparent)}
+.fv2-reg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
+.fv2-regr{display:grid;gap:12px;position:sticky;top:76px}
+.fv2-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.fv2-card{padding:16px;border:1.5px solid var(--line);border-radius:3px;background:var(--card);display:grid;gap:6px;align-content:start}
+.fv2-card b{font-family:var(--gc-font-titres);font-size:16px}
+.fv2-card p{margin:0;font-size:13.5px;line-height:1.45;color:var(--ink2)}
+.fv2-sheet{margin-top:18px}
+.fv2-shots{margin-top:18px}
+.fv2-steps{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));border-top:1.5px solid var(--ink)}
+.fv2-steps li{padding:15px 15px 0 0;display:grid;gap:6px;align-content:start}
+.fv2-steps li+li{padding-left:15px;border-left:1.5px solid var(--line)}
+.fv2-steps .n{font-family:var(--gc-font-cotes);font-size:11.5px;color:var(--glaze);letter-spacing:.04em}
+.fv2-steps p{margin:0;font-size:13.5px;line-height:1.45;color:var(--ink2)}
+.fv2-note{margin:14px 0 0;font-size:13px;color:var(--ink2)}
+.fv2 .tclips{margin-top:0}
+.fv2 .kguide{margin-top:18px}
+.fv2-ret{max-width:620px;border-top:0;padding-top:0}
+.fv2-ret blockquote{font-size:17px;line-height:1.4;padding-left:14px;border-left:3px solid var(--ok)}
+.fv2-ret .rthumbs button{width:64px;height:64px}
+.fv2-faq{margin-top:22px;border-top:1.5px solid var(--ink);max-width:780px}
+.fv2-faq details{border-bottom:1.5px solid var(--line);padding:13px 0}
+.fv2-faq summary{cursor:pointer;font-family:var(--gc-font-titres);font-weight:500;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.fv2-faq summary::-webkit-details-marker{display:none}
+.fv2-faq summary::after{content:"+";font-family:var(--gc-font-cotes);color:var(--terra)}
+.fv2-faq details[open] summary::after{content:"–"}
+.fv2-faq p{margin:9px 0 0;color:var(--ink2);font-size:14px;line-height:1.5;max-width:64ch}
+.fv2-faq p a{overflow-wrap:anywhere}
+.fv2-end{margin-top:64px;padding:26px;border-radius:3px;background:var(--aside-strong,var(--ink));color:var(--on-aside,var(--paper));display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.fv2-end h2{color:inherit;font-size:clamp(20px,2.6vw,26px)}
+.fv2-end p{margin:6px 0 0;opacity:.8;font-size:14px}
+.fv2-end .btn{min-width:230px;justify-content:center;display:flex}
+.fv2 .fv2-bar{display:none}
+.fv2-cta-sub{margin:-2px 0 0;text-align:center;font-size:13px;color:var(--ink2)}
+.fv2-flow{border:1.5px solid var(--ink);border-radius:3px;background:var(--card);padding:14px 16px;display:grid;gap:12px}
+.fv2-flowh{margin:0;font-family:var(--gc-font-cotes);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.fv2-flow ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.fv2-flow li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;position:relative}
+.fv2-flow li:not(:last-child)::after{content:"";position:absolute;left:12.5px;top:28px;bottom:-12px;border-left:1.5px dashed var(--line)}
+.fv2-flow .fn{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:var(--gc-font-cotes);font-size:12px;background:var(--wash)}
+.fv2-flow li:last-child .fn{background:var(--terra);color:var(--on-terra);border-color:var(--terra-d)}
+.fv2-flow b{font-family:var(--gc-font-titres);font-size:15px;font-weight:600}
+.fv2-flow p{margin:2px 0 0;font-size:13px;line-height:1.4;color:var(--ink2)}
+.fv2-card.hl{border-color:var(--terra);background:var(--wash)}
+.fv2-plist{display:grid;gap:8px;margin-top:22px;max-width:760px}
+.fv2 .waiver.shake{animation:fv2shake .5s}
+@keyframes fv2shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){ .fv2 .waiver.shake{animation:none} }
+@media (max-width:1080px){
+  .fv2-hero,.fv2-reg{grid-template-columns:minmax(0,1fr);gap:22px}
+  .fv2-gal,.fv2-regr{position:static}
+  .fv2-s{margin-top:52px}
+  .fv2-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fv2-steps li:nth-child(3){padding-left:0;border-left:0}
+  .fv2-steps li:nth-child(n+3){border-top:1.5px solid var(--line);margin-top:14px;padding-top:14px}
+  .fv2-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .fv2 .fv2-bar{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px}
+  .fv2-bar .btn.lg{width:100%}
+  .fv2-barp{display:grid;gap:1px}.fv2-barp .price{font-size:24px}
+  .fv2-cards{grid-template-columns:minmax(0,1fr)}
+  .fv2-cta2{display:none}                 /* la barre fixe fait déjà le travail sous les cotes */
+  .fv2-end{padding:20px}
+  .fv2-end .btn{width:100%}
+}
+@media (max-width:540px){
+  .fv2-facts{grid-template-columns:minmax(0,1fr)}
+  .fv2-facts>div+div{border-left:0;border-top:1.5px solid var(--line)}
+  .fv2-facts>div{grid-template-columns:128px minmax(0,1fr);gap:10px;align-items:baseline}
+  .fv2-steps{grid-template-columns:minmax(0,1fr)}
+  .fv2-steps li,.fv2-steps li+li,.fv2-steps li:nth-child(3){padding-left:0;border-left:0}
+  .fv2-steps li+li{border-top:1.5px solid var(--line);margin-top:12px;padding-top:12px}
+  .fv2-s{margin-top:44px}
+  .fv2-thumbs button{width:60px}
+}
 @media (max-width:560px){ .prow .pgo{display:none} }
 .buybox>.panel:first-child{overflow:visible}   /* sinon le bouton collant ne colle pas (le panneau coupe son contenu) */
 .ctabar{position:sticky;bottom:0;z-index:4;display:grid;gap:6px;padding:8px 0 6px;background:var(--card);box-shadow:0 -10px 10px -8px color-mix(in srgb,var(--ink) 14%,transparent)}
@@ -1761,7 +1872,7 @@ body.sb-rail .navpay{display:none}
 window.GC_RELEASE = {
   edition: 'sortie',
   // waiver: true,   // à rallumer quand www.gabarits-ceramique.com/cgv existe (case de renonciation avant paiement)
-  shop: ['bol-talon', 'theiere', 'maison-lumineuse', 'tasse-galet', 'ange-v', 'ange-photo', 'plat-sapin', 'plateau-houx', 'plateau-etoile'],   // en vente : un produit Gumroad par pièce (m.gumroad dans atelier-v2.html) ; les 5 pièces de Noël remises en vente le 25/11 (+ Pack Noël, qui apparaît tout seul)
+  shop: ['bol-talon', 'theiere', 'maison-lumineuse', 'tasse-galet', 'ange-v', 'ange-photo', 'plat-sapin', 'plateau-houx', 'plateau-etoile', 'facettes'],   // en vente : un produit Gumroad par pièce (m.gumroad dans atelier-v2.html) ; les 5 pièces de Noël remises en vente le 25/11 (+ Pack Noël, qui apparaît tout seul)
   avis: { fr:'https://tally.so/r/EqqdQL', en:'https://tally.so/r/aOO502' },   // « Donner mon avis » : les deux Tally du nouvel atelier (FR / EN)
   footTitle: { fr:'Le nouvel atelier', en:'The new workshop' },
   foot: { fr:'Tes réglages et tes pièces restent sur cet appareil. L’ancienne version reste accessible depuis « Nouvelle pièce ».',
@@ -2334,10 +2445,10 @@ function track(event, props){
 const EDITIONS = {
   sortie:   { features:{ argile:false, plaque:false, sombre:false, contenance:false, emporte:false,
                          libre:false, lots:false, paywall:false, proto:false },
-              shop:['bol-talon','theiere','maison-lumineuse','tasse-galet','ange-v','ange-photo','plat-sapin','plateau-houx','plateau-etoile'], shopFree:true, tourAuto:true,   // en vente : bol-tasse à talon + théière (3/11), maison, galet, puis les 5 pièces de Noël (24/11) ; même liste que GC_RELEASE de build-sortie.sh. Les 9 autres pièces ont leur produit Gumroad (m.gumroad) mais sont en « bientôt » + liste d'attente depuis le retour en arrière du 6/11 : pour les relancer, les ajouter ici et dans GC_RELEASE, et sortir prisme/facettes/tore de `hide`
+              shop:['bol-talon','theiere','maison-lumineuse','tasse-galet','ange-v','ange-photo','plat-sapin','plateau-houx','plateau-etoile','facettes'], shopFree:true, tourAuto:true,   // en vente : bol-tasse à talon + théière (3/11), maison, galet, puis les 5 pièces de Noël (24/11) ; même liste que GC_RELEASE de build-sortie.sh. Les 9 autres pièces ont leur produit Gumroad (m.gumroad) mais sont en « bientôt » + liste d'attente depuis le retour en arrière du 6/11 : pour les relancer, les ajouter ici et dans GC_RELEASE, et sortir prisme/facettes/tore de `hide`
               teasers:true,   // emporte-pièces, contenance, lots, atelier libre : « bientôt » → newsletter + cadeau (Louis, 17/10)
               soon:true,   // les formes qui seront payantes : « bientôt disponible » + email (Louis, 17/10)
-              hide:['profil','prisme','facettes','coussin','tore'],   // restent dans l'ancienne version (Louis, 17/10) ; prisme, facettes et coussin deviennent payants   // le rayon : les formes de la V1 (gratuites) + le bol-tasse
+              hide:['profil','prisme','coussin','tore'],   // restent dans l'ancienne version (Louis, 17/10) ; prisme, facettes et coussin deviennent payants   // le rayon : les formes de la V1 (gratuites) + le bol-tasse
               footTitle:{fr:'Version de sortie', en:'Release version'},
               foot:{fr:'Les fonctions de la V1 dans le nouvel atelier. Tes réglages restent sur cet appareil.',
                     en:'The V1 features in the new workshop. Your settings stay on this device.'} },
@@ -2484,7 +2595,12 @@ function tutoSync(){
   }catch(e){}
 }
 /* aperçu local seulement : ?visiteur=1 montre le catalogue comme à quelqu'un qui n'a rien acheté (ne touche pas au stockage) */
-const VISITEUR = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]visiteur=1(&|$)/.test(location.search);
+/* Visiteur (localhost seulement) : aucun achat, on découvre les fiches comme un nouvel arrivant. Allumé par défaut en local ;
+   ?visiteur=0|1 ou le réglage « Mes achats » de la barre latérale le change (gardé dans ce navigateur). */
+let VISITEUR = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && (()=>{
+  const q=(location.search.match(/[?&]visiteur=(0|1)(&|$)/)||[])[1];
+  if(q){ try{ localStorage.setItem('gc-visiteur',q); }catch(e){} return q==='1'; }
+  try{ return localStorage.getItem('gc-visiteur')!=='0'; }catch(e){ return true; } })();
 const owns = id => { const m=model(id); if(!m) return false;
   if(m.price===0) return true; if(VISITEUR) return false;
   if(state.owned[id] || (!FEATURES.paywall && m.pack)) return true;
@@ -3067,7 +3183,43 @@ const KG = {
     b:D(`Roule une boule de Ø ${U(head)} entre les paumes et compare-la au gabarit-témoin. Creuse-la ou perce un trou d'évent avant cuisson (inutile en autodurcissante). Strie et colle-la au sommet du cône.`,
         `Roll a ball Ø ${U(head)} between your palms and compare it with the gauge template. Hollow it out or pierce a vent hole before firing (not needed with air-dry clay). Score and attach it on top of the cone.`)})
 };
-const kitGuide0 = d => {
+/* ====== pas à pas du vase à facettes : même mécanique que les kits de Noël (étapes + vignettes des gabarits) ====== */
+const polyGuideOK = st => !!(st && st.parts && st.modelId==='facettes' && !st.parts[0].kit && shapeOf(st.parts[0])==='poly');   // reçoit le brouillon entier : les parties ne portent pas le modèle
+const polyGuide0 = (d, st) => {
+  const n=d.n||8, ang=fmt(180/n), pcs=pieces(d), sc=d.sections.map((x,i)=>LETTERS[i]), A=sc[0], B=sc[1]||null, ids=[...sc,'BASE'].filter(l=>pcs.find(q=>q.letter===l));
+  const eW=d.thick/(1-state.shrink), bw=fmt(eW*Math.tan(Math.PI/n))+' mm', tot=n*sc.length+1;
+  const slab=KG.slab(d);
+  slab.b=slab.b+D(` Si ton plan de travail est petit, fais deux plaques : la panse sur l'une, l'épaule et le fond sur l'autre.`,` If your bench is small, make two slabs: the belly on one, the shoulder and the base on the other.`);
+  const out=[ slab,
+    {t:D('Imprimer et poser les gabarits','Print and lay out the templates'), p:ids,
+      b:D(`Imprime à 100 % (la barre témoin doit mesurer 50 mm) : les ${ids.length} gabarits sont dans le PDF, un exemplaire de chaque. Découpe-les aux ciseaux, juste sur le trait, puis pose le gabarit ${A} sur la plaque et lisse-le à plat de la main. Chaque facette se trace ${n} fois : ${n} facettes ${A}${B?`, ${n} facettes ${B}`:''}, puis le fond, soit ${tot} contours. Range les facettes tête-bêche (le bout étroit de l'une contre le bout large de la suivante) en laissant 4 à 5 mm entre les pièces.`,
+          `Print at 100 % (the scale bar must measure 50 mm): the ${ids.length} templates are in the PDF, one copy of each. Cut them out with scissors, right on the line, then lay template ${A} on the slab and smooth it flat with your hand. Each face is traced ${n} times: ${n} faces ${A}${B?`, ${n} faces ${B}`:''}, then the base, ${tot} outlines in all. Lay the faces head to tail (the narrow end of one against the wide end of the next), leaving 4 to 5 mm between pieces.`)},
+    KG.cut(ids,[`Tiens l'aiguille bien verticale, d'un seul geste : inclinée, elle taille un chant en biais. Reporte la lettre au dos de chaque pièce, puis couvre-les d'un film.`,`Hold the needle upright, in one stroke: tilted, it cuts a slanted edge. Write the letter on the back of every piece, then cover them with film.`]),
+    {t:D('Raffermir à plat','Firm up flat'), p:[],
+      b:D(`Les pièces plates gauchissent : laisse-les prendre du corps à plat, sur une toile, sous un film léger, 2 à 4 heures. Retourne-les une fois à mi-parcours. Elles sont prêtes quand la terre se tient et que l'ongle marque encore (consistance cuir). Avec de l'argile autodurcissante, 15 à 30 minutes suffisent.`,
+          `Flat pieces warp: let them firm up flat, on a cloth, under a light film, for 2 to 4 hours. Turn them over once halfway. They are ready when the clay holds and a fingernail still leaves a mark (leather-hard). With air-dry clay, 15 to 30 minutes is enough.`)},
+    {t:D('Biseauter les côtés','Bevel the sides'), p:only2(ids,[A,B]),
+      b:D(`${n} pans ne se referment sans jour que si chaque côté est coupé en biais : deux biseaux face à face forment l'angle. L'angle est de ${ang}° (360° ÷ ${n} pans ÷ 2). Au couteau, retire une languette d'environ ${bw} de large sous chaque côté incliné : la face visible garde la largeur du gabarit, la face cachée rentre. Fais-le sur les ${n*Math.max(1,sc.length)} facettes ; le fond reste droit. Taille par petites passes, en tirant le couteau vers toi, et contrôle en posant deux facettes côte à côte : leurs biseaux doivent s'appuyer à plat. Fais le premier sur une chute pour t'en servir de calibre.`,
+          `${n} faces only close without a gap if every side is cut at a slant: two bevels face to face form the angle. The angle is ${ang}° (360° ÷ ${n} sides ÷ 2). With a knife, remove a strip about ${bw} wide under each slanted side: the visible face keeps the template width, the hidden face tucks in. Do it on all ${n*Math.max(1,sc.length)} faces; the base stays square. Cut in small passes, pulling the knife towards you, and check by laying two faces side by side: their bevels must rest flat against each other. Make the first one on an offcut and keep it as a gauge.`)},
+    {t:D('Monter la panse','Build the belly'), p:only2(ids,[A,'BASE']),
+      b:D(`Strie des deux côtés chaque surface qui va se toucher (les deux biseaux de chaque facette, son bord bas, le pourtour du fond) et passe de la barbotine épaisse juste avant d'assembler, pas sur la face extérieure. Pose le FOND sur la planchette où le vase restera. Dresse les ${n} facettes ${A} une à une sur le fond, biseau contre biseau, en les calant au besoin avec une règle ou une petite boîte : elles penchent vers l'extérieur. La dernière facette ferme le tour : essaie-la à sec avant de la souder. Presse chaque joint d'un petit va-et-vient, puis écrase un colombin de 3 mm dans chaque angle intérieur et lisse-le de la jointure vers la pièce.`,
+          `Score both sides of every surface that will touch (both bevels of each face, its bottom edge, the rim of the base) and add thick slip just before joining, never on the outer face. Set the BASE on the board where the vase will stay. Stand the ${n} faces ${A} up one by one on the base, bevel against bevel, propping them with a ruler or a small box if needed: they lean outwards. The last face closes the ring: test-fit it dry before welding. Press each joint with a small back-and-forth, then squash a 3 mm coil into every inside corner and smooth it from the joint towards the piece.`)}];
+  if(B) out.push({t:D(`Monter l'épaule`,'Build the shoulder'), p:only2(ids,[B]),
+      b:D(`Fais un colombin tout autour du bord haut de la panse, à l'intérieur : l'épaule va s'y poser. Strie et barbotine ce bord et le bord bas des ${n} facettes ${B}. Dresse chaque facette ${B} au-dessus d'une facette ${A} : leurs largeurs sont les mêmes à la jonction. Biseau contre biseau, comme en bas ; les facettes ${B} se referment vers l'intérieur, calle-les puis ferme le tour par la dernière. Scelle au colombin dans les angles intérieurs de l'épaule et sur tout le raccord entre la panse et l'épaule. Si le col penche, une facette est plus haute que sa voisine : contrôle-les au gabarit de papier avant de souder.`,
+          `Run a coil all round the top edge of the belly, on the inside: the shoulder will sit on it. Score and slip that edge and the bottom edge of the ${n} faces ${B}. Stand each face ${B} above a face ${A}: their widths are the same at the join. Bevel against bevel, as below; the ${B} faces close inwards, prop them then close the ring with the last one. Seal with a coil in the inside corners of the shoulder and along the whole join between belly and shoulder. If the neck leans, one face is taller than its neighbour: check them against the paper template before welding.`)});
+  out.push({t:D('Lisser','Smooth'), p:[],
+      b:D(`Passe une éponge bien essorée sur tout le vase : les traces de doigts et le surplus de barbotine disparaissent. Les arêtes entre facettes font le charme du vase : lisse-les du bout du doigt humide, dans le sens de la hauteur, sans les arrondir. Adoucis le bord du col, dont l'arête vive casserait au premier choc, et vérifie que le vase tient d'aplomb.`,
+          `Go over the whole vase with a well-wrung sponge: finger marks and extra slip disappear. The edges between faces are the charm of the vase: smooth them with a damp fingertip, along the height, without rounding them. Soften the rim of the neck, whose sharp edge would chip at the first knock, and check that the vase stands plumb.`)},
+    (()=>{ const air=!!(model(st&&st.modelId)||{}).air; return {t:air?D('Sécher et finir','Dry and finish'):D('Sécher, cuire, émailler','Dry, fire, glaze'), p:[],
+      b:air?D(`Sèche lentement, sous un plastique percé de quelques trous le premier jour, puis à l'air : un séchage trop vif fait fendre les angles, surtout à la jonction panse-épaule. Compte 24 à 72 heures. Ponce légèrement, puis peins et vernis. Un vase en argile autodurcissante n'est pas étanche : garde un pot en plastique à l'intérieur, ou mets seulement des fleurs séchées.`,
+              `Dry slowly, under plastic pierced with a few holes on the first day, then in the open air: drying too fast cracks the corners, especially at the belly-shoulder join. Allow 24 to 72 hours. Sand lightly, then paint and varnish. An air-dry clay vase is not watertight: keep a plastic pot inside, or use dried flowers only.`)
+          :D(`Sèche lentement, 3 à 7 jours, sous un plastique percé de quelques trous le premier jour, puis à l'air : un séchage trop vif fait fendre les angles, surtout à la jonction panse-épaule. Cuis le biscuit (environ 940 à 1000 °C), puis émaille (émail alimentaire à l'intérieur si tu y mets de l'eau) et cuis l'émail selon ta terre.`,
+              `Dry slowly, 3 to 7 days, under plastic pierced with a few holes on the first day, then in the open air: drying too fast cracks the corners, especially at the belly-shoulder join. Bisque-fire (about 940 to 1000 °C), then glaze (food-safe glaze inside if it will hold water) and glaze-fire according to your clay.`)}; })());
+  return out;
+};
+const only2 = (ids,want) => ids.filter(l=>want.includes(l));
+const kitGuide0 = (d, st) => {
+  if(polyGuideOK(st)) return polyGuide0(d, st);
   const type=d.kit.type, pcs=pieces(d), ids=r=>pcs.filter(q=>q.role===r).map(q=>q.letter), L=l=>pcs.find(q=>q.letter===l)?l:null, k=1/(1-state.shrink);
   const only=(...a)=>a.filter(Boolean);
   if(type==='ange-v') return [ KG.slab(d), KG.print(only('A','B','C')), KG.cut(only('A','B','C')), KG.cone('A'), KG.head('D',d.kit.head*1,k),
@@ -3096,18 +3248,18 @@ const kitGuide0 = d => {
   return null;
 };
 const kitPart = d => d && d.parts ? d.parts[0] : d;        // un brouillon (parts) ou une partie
-const kitGuide = d => { const st=kitGuide0(d); if(!st) return st; const pcs=pieces(d), E=ls=>[...new Set(ls.flatMap(l=>pcs.filter(q=>q.letter===l||new RegExp('^'+l+'\\d+$').test(q.letter)).map(q=>q.letter)))]; return st.map(x=>({...x,p:E(x.p||[])})); };
-const kitGuideOK = d => { d=kitPart(d); return !!(d && d.kit && ['ange-v','ange-photo','plat-sapin','plateau-houx','plateau-etoile'].includes(d.kit.type)); };
+const kitGuide = (d, dr) => { const st=kitGuide0(d, dr); if(!st) return st; const pcs=pieces(d), E=ls=>[...new Set(ls.flatMap(l=>pcs.filter(q=>q.letter===l||new RegExp('^'+l+'\\d+$').test(q.letter)).map(q=>q.letter)))]; return st.map(x=>({...x,p:E(x.p||[])})); };
+const kitGuideOK = d => { if(polyGuideOK(d)) return true; d=kitPart(d); return !!(d && d.kit && ['ange-v','ange-photo','plat-sapin','plateau-houx','plateau-etoile'].includes(d.kit.type)); };
 /** le pas à pas à l'écran : titres et pièces pour tous, détail pour qui a la pièce */
 function kitGuideHTML(d, owned){
-  if(!kitGuideOK(d)) return ''; d=kitPart(d);
-  const steps=kitGuide(d); if(!steps) return '';
+  if(!kitGuideOK(d)) return ''; const dr=d; d=kitPart(d);
+  const steps=kitGuide(d, dr); if(!steps) return '';
   const th=ids=>ids&&ids.length?`<span class="kgth" aria-hidden="true">${kitSVG(d,{W:260,H:96,pal:PAL_SCREEN,letters:true,only:ids})}</span>`:'';
   return `<div class="kguide"><div class="kgh"><h4>${D('Pas à pas','Step by step')} · ${steps.length} ${D('étapes','steps')}</h4>
       <span class="tagsm">${owned?D('inclus','included'):D('le détail de chaque étape est dans ta version','the detail of each step is in your copy')}</span></div>
     <ol>${steps.map((s,i)=>`<li><span class="kgn">${i+1}</span><div class="kgb"><b>${esc(s.t)}</b>${owned?`<p>${esc(s.b)}</p>`:''}${th(s.p)}</div></li>`).join('')}</ol></div>`;
 }
-const kitGuideSteps = d => (kitGuideOK(d)&&kitGuide(kitPart(d))||[]);
+const kitGuideSteps = d => (kitGuideOK(d)&&kitGuide(kitPart(d), d)||[]);
 const kitPieces = dm => { const raw=KITS[dm.kit.type].pieces(dm, dm.wetK||1), out=[];
   raw.forEach(q=>{ const n=q.count||1; if(n<=1){ out.push(q); return; }
     for(let i=0;i<n;i++){ const mir=q.mirror&&i%2===1, pts=mir?q.pts.map(v=>[-v[0],v[1]]).reverse():q.pts, holes=q.holes&&mir?q.holes.map(h=>h.map(v=>[-v[0],v[1]]).reverse()):q.holes;
@@ -3130,8 +3282,9 @@ function kitSVG(dm, o){
   Object.values(rows).forEach(ix=>{ const last=L.pos[ix[ix.length-1]], used=last[0]+last[2]+pad, ox=Math.max(0,(W-used)/2); ix.forEach(i=>L.pos[i][0]+=ox); });
   const ring=a=>'M'+a.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join('L')+'Z';
   const body=gs.map((it,i)=>{ const [x,y]=L.pos[i], g=it.g, q=it.q, d=ring(g.pts)+(g.holes||[]).map(ring).join('');
-    const tag=o.letters?`<g><circle cx="${(x+9).toFixed(1)}" cy="${(y+oy+9).toFixed(1)}" r="9" fill="${P.fill}" stroke="${P.ink}" stroke-width="1"/>
-      <text x="${(x+9).toFixed(1)}" y="${(y+oy+9).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="9" font-family="monospace" fill="${P.ink}">${q.letter}</text></g>`:'';
+    const lw=Math.max(18, 6*q.letter.length+8);          // pastille élargie pour « BASE »
+    const tag=o.letters?`<g><rect x="${x.toFixed(1)}" y="${(y+oy).toFixed(1)}" width="${lw}" height="18" rx="9" fill="${P.fill}" stroke="${P.ink}" stroke-width="1"/>
+      <text x="${(x+lw/2).toFixed(1)}" y="${(y+oy+9).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="9" font-family="monospace" fill="${P.ink}">${q.letter}</text></g>`:'';
     const n=q.count>1?`<text x="${(x+L.pos[i][2]).toFixed(1)}" y="${(y+oy+L.pos[i][3]+11).toFixed(1)}" text-anchor="end" font-size="10" font-family="monospace" fill="${P.ink}">×${q.count}</text>`:'';
     return `<g transform="translate(${x.toFixed(2)} ${(y+oy).toFixed(2)}) scale(${lo.toFixed(4)})"><path fill-rule="evenodd" d="${d}" fill="${q.noClay?'none':P.fill}" stroke="${P.ink}" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"${q.noClay?' stroke-dasharray="4 3"':''}/>${(g.guides||[]).map(pl=>`<path d="M${pl.map(v=>v[0].toFixed(2)+' '+v[1].toFixed(2)).join('L')}" fill="none" stroke="${P.thin||P.ink}" stroke-width="1" stroke-dasharray="3 2.4" vector-effect="non-scaling-stroke"/>`).join('')}</g>${tag}${n}`; }).join('');
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img">${body}</svg>`;
@@ -4577,7 +4730,7 @@ function topbar(title, sub, actions){
 /* Thème et langue vivent dans la barre latérale : ce sont des réglages
    d'ambiance, pas des actions de page. Le bandeau reste aux actions. */
 function renderSbPrefs(){
-  $('#sbprefs').innerHTML = edSwitchHTML() + (FEATURES.sombre ? `
+  $('#sbprefs').innerHTML = edSwitchHTML() + ficheSwitchHTML() + (FEATURES.sombre ? `
     <span class="unitsw themesw" id="themesw" role="group" aria-label="${D('Thème','Theme')}"${fxAttr(D('sombre','dark'))}>
       <button data-th="light" class="${state.theme!=='dark'?'on':''}" aria-pressed="${state.theme!=='dark'}"
         title="${D('Thème clair','Light theme')}" aria-label="${D('Thème clair','Light theme')}">${SUN}</button>
@@ -4595,7 +4748,7 @@ function renderSbPrefs(){
     state.theme=b.dataset.th; applyTheme(); persist(); render();
     toast(state.theme==='dark'?D('Thème sombre','Dark theme'):D('Thème clair','Light theme'));
   };
-  wireEdSwitch();
+  wireEdSwitch(); wireFicheSwitch();
   $('#langsw').onclick=e=>{
     const b=e.target.closest('[data-l]'); if(!b||b.dataset.l===state.lang) return;
     state.lang=b.dataset.l; persist(); render();
@@ -5078,6 +5231,23 @@ function edSwitchHTML(){
     </div>
     <button class="edmini" id="edMini" title="${D('Version','Version')} : ${ED_NAME(EDITION)}">${EDITION==='sortie'?'S':'C'}</button>`;
 }
+/** localhost : Avant / Après de la fiche produit, et « Mes achats » (aucun = on découvre les gabarits comme un visiteur) */
+function ficheSwitchHTML(){
+  if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return '';
+  const seg=(id,lab,items)=>`<span class="sblab">${lab}</span><span class="unitsw" id="${id}" role="group" aria-label="${lab}">${items.map(([k,l,on])=>`<button data-k="${k}" class="${on?'on':''}" aria-pressed="${!!on}">${l}</button>`).join('')}</span>`;
+  return `<div class="edsw fvsw">
+    ${seg('fvseg',D('Fiche produit','Product page'),[['ancien',D('Avant','Before'),!FICHEV2],['v2',D('Après','After'),FICHEV2]])}
+    ${seg('visseg',D('Mes achats','My purchases'),[['1',D('Aucun','None'),VISITEUR],['0',D('Les miens','Mine'),!VISITEUR]])}
+  </div>`;
+}
+function wireFicheSwitch(){
+  $('#fvseg')?.addEventListener('click',e=>{ const b=e.target.closest('[data-k]'); if(!b) return; const v2=b.dataset.k==='v2'; if(v2===FICHEV2) return;
+    FICHEV2=v2; try{ localStorage.setItem('gc-fiche',v2?'v2':'ancien'); }catch(err){}
+    lastProductView=null; renderSbPrefs(); render(); toast(v2?D('Fiche produit : après','Product page: after'):D('Fiche produit : avant','Product page: before')); });
+  $('#visseg')?.addEventListener('click',e=>{ const b=e.target.closest('[data-k]'); if(!b) return; const on=b.dataset.k==='1'; if(on===VISITEUR) return;
+    VISITEUR=on; try{ localStorage.setItem('gc-visiteur',on?'1':'0'); }catch(err){}
+    renderSbPrefs(); render(); toast(on?D('Aucun achat : tu découvres les gabarits','No purchase: you discover the templates'):D('Tes achats sont de retour','Your purchases are back')); });
+}
 function wireEdSwitch(){
   if(!EDITION || RELEASE) return;
   $('#edseg').onclick=e=>{ const b=e.target.closest('[data-ed]'); if(b && b.dataset.ed!==EDITION) switchEdition(b.dataset.ed); };
@@ -5221,7 +5391,7 @@ const AB_NAV_KEY = 'gabarits-ab-nav';
 let navVia=null;   // d'où vient le dernier changement d'écran : tabbar | drawer | sidebar | other
 const PROMO_ALL = ['shelf','export','nav','chip','tabbar','merci','pdf'];
 const PROMO_DEFAULT = window.AB_NAV==='burger' ? ['shelf','nav','merci','pdf']
-                                              : ['shelf','nav','tabbar','merci','pdf'];   // en ligne depuis le 14/11 (tabbar : test A/B 24/11, mobile) ; carte 'export' retirée le 29/11 (1 clic / 285) ; ?promo=none les éteint, ?promo=… en choisit
+                                              : ['shelf','nav','tabbar','merci','pdf'];   // en ligne depuis le 14/11 (tabbar : test A/B 24/11, mobile) ; carte 'export' retirée le 29/11 (1 clic / 285, bilan J+20) ; ?promo=none les éteint, ?promo=… en choisit (?promo=export la rejoue)
 const PROMO_DBG = /[?&]promo\b/.test(location.search);
 const PROMO = new Set((()=>{ const v=(location.search.match(/[?&]promo=([^&]*)/)||[])[1];
   if(v==null) return PROMO_DEFAULT; if(v==='all') return PROMO_ALL; return v.split(',').filter(k=>PROMO_ALL.includes(k)); })());
@@ -7528,12 +7698,13 @@ document.addEventListener('keydown',e=>{
 let productPhoto = 0;                            // photo affichée dans la fiche
 function viewProduit(){
   const m=model(state.productId); if(!m) return go('catalogue');
-  if(m.extra && m.lot) return viewPackProduit(m);   // pack Noël : fiche dédiée
-  if(lastProductView!==m.id){ lastProductView=m.id; productPhoto=0; track('product_view', {shape:m.id, prix:m.price, possede:owns(m.id), source:PRODUCT_SRC}); }
+  if(m.extra && m.lot) return FICHEV2 ? viewPackProduitV2(m) : viewPackProduit(m);   // pack Noël : fiche dédiée
+  if(lastProductView!==m.id){ lastProductView=m.id; productPhoto=0; track('product_view', {shape:m.id, prix:m.price, possede:owns(m.id), source:PRODUCT_SRC, fiche:FICHEV2?'v2':'v1'}); }
   state.editing='trial';
   if(!state.trial || state.trial.modelId!==m.id){ state.trial=newDraft(m); state.ensemble=isSet(state.trial); }
   if(state.tab==='planche') state.tab='volume';
   if(!isSet(state.trial)) state.ensemble=false;
+  if(FICHEV2) return viewProduitV2(m);
   const has=owns(m.id), d=state.trial, S=setStats(d), multi=isSet(d), photos=PRODUCT_PHOTOS[m.id];
   topbar(esc(t(m.name)), `${t(m.family)} · ${t(m.diff)} · ${multi?`${D('lot de','set of')} ${d.parts.length} ${D('formes','shapes')} · `:''}${S.pieces} ${D('pièces à découper','pieces to cut')}`);
   $('#page').innerHTML=`
@@ -7643,6 +7814,348 @@ function viewProduit(){
   renderPreview(); renderDims();
   renderSheetInto($('#sheetbox'), d, {locked:!has, model:m});
 }
+/* ====================== FICHE PRODUIT v2 ======================
+   Un seul gabarit de page pour toutes les pièces : tout vient du modèle (blurb, prix, air, tuto, lot, kit, cotes).
+   Ordre : promesse + faits + achat (1er écran) → règle ta pièce → ce que tu reçois → étapes → retours → questions → achat.
+   Responsive : une colonne ≤ 1080 px, barre d'achat fixe ≤ 860 px, faits et étapes empilés ≤ 540 px.
+   ?fiche=ancien rétablit l'ancienne fiche. */
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+/** Avant / Après : réglage de la barre latérale (localhost seulement), gardé dans ce navigateur ; ?fiche=ancien|v2 l'impose */
+let FICHEV2 = (()=>{ const q=(location.search.match(/[?&]fiche=(ancien|v2)(&|$)/)||[])[1];
+  if(q){ try{ localStorage.setItem('gc-fiche',q); }catch(e){} return q==='v2'; }
+  try{ return localStorage.getItem('gc-fiche')!=='ancien'; }catch(e){ return true; } })();
+const FICHE_DEADLINE = null;   // ex. '2026-12-20' : rappel d'échéance sur les pièces de Noël (à n'allumer qu'une fois le temps de séchage confirmé)
+/** la promesse = les premières phrases du texte, jusqu'à ~60 signes (« Série Tasses n°1b. » seul ne dit rien) */
+const ficheFirst = s => { const x=String(s||'').trim(); let end=0;
+  for(const mt of x.matchAll(/[.!?](\s|$)/g)){ end=mt.index+1; if(end>=60) break; }
+  if(end<20 || end>220) return x.length>190 ? x.slice(0,186).replace(/\s+\S*$/,'')+'…' : x;
+  return x.slice(0,end); };
+/** encombrement de départ : plus grand diamètre (ou largeur) × hauteur, sur toutes les formes du lot */
+function ficheDims(d){
+  const D=Math.max(...d.parts.map(p=> (isMaison(p)||isRelief(p)||isTore(p)) ? maxD(p) : Math.max(p.dBase||0, ...p.sections.map(x=>x.d)) ));
+  const H=Math.max(...d.parts.map(totalH));
+  return { D:Number.isFinite(D)&&D>0?D:setStats(d).D, H:Number.isFinite(H)&&H>0?H:setStats(d).H };
+}
+function ficheSteps(m, d, S){
+  /* dépend de la pièce : argile autodurcissante (4 étapes, pas de four) ou terre à cuire (5 étapes, jusqu'à la cuisson),
+     tutoriel 3D (on y renvoie) ou pas à pas écrit seul, kit (nombre d'étapes détaillées du guide) */
+  const air=!!m.air, tuto=!!m.tuto, kit=kitGuideOK(d), n=kit?kitGuideSteps(d).length:0, many=S.pieces>1;
+  const list=[
+    [D('Imprime','Print'), D(`${many?'Les planches sortent':'La planche sort'} en A4 ou Letter, à l’échelle, déjà compensée${many?'s':''} du retrait.`,
+                             `The sheet${many?'s print':' prints'} on A4 or Letter at full size, shrinkage already compensated.`)],
+    [D('Découpe','Cut'), D('Pose les gabarits sur la plaque, suis les contours au couteau fin, repère chaque pièce par sa lettre.',
+                          'Lay the templates on the slab, follow the outlines with a fine knife, mark each piece with its letter.')],
+    [D('Monte','Assemble'), tuto ? D('Raye, barbotine, assemble les pièces dans l’ordre des lettres : le tutoriel 3D te montre chaque plaque qui se pose.',
+                                     'Score, slip and join the pieces in letter order: the 3D tutorial shows every slab going on.')
+                                  : D('Raye, barbotine, assemble les pièces dans l’ordre des lettres, lisse les joints. Le PDF décrit chaque geste.',
+                                      'Score, slip and join the pieces in letter order, then smooth the seams. The PDF describes every move.')]];
+  if(air) list.push([D('Sèche','Dry'), D('Laisse sécher à l’air, sans four.','Let it dry in the air, no kiln needed.')]);
+  else list.push([D('Sèche','Dry'), D('Laisse sécher lentement, à l’abri des courants d’air, jusqu’à ce que la terre soit bien blanche.','Dry slowly, away from drafts, until the clay is fully pale.')],
+                 [D('Cuis','Fire'), D('Biscuit, puis émail et seconde cuisson, selon la température de ta terre.','Bisque firing, then glaze and a second firing, to suit your clay.')]);
+  const head = air ? D('Quatre étapes, sans four','Four steps, no kiln') : D('Cinq étapes, jusqu’à la cuisson','Five steps, up to the firing');
+  const note = kit ? D(`${n} étapes détaillées dans le pas à pas`,`${n} detailed steps in the step-by-step`)
+             : tuto ? D('Le tutoriel 3D montre chaque geste, à tes cotes.','The 3D tutorial shows every move, at your dimensions.')
+             : D('Le PDF détaille chaque étape, avec tes mesures.','The PDF details every step, with your measurements.');
+  return { list, head, note };
+}
+function ficheFaq(m, has){
+  const air=!!m.air, paid=m.price>0, easy=/^D[ée]butant/i.test(String(t(m.diff)));
+  return [
+    [D('Je n’ai jamais travaillé à la plaque, c’est possible ?','I have never worked with slabs, is it doable?'),
+     easy ? D('Oui, c’est une pièce de niveau débutant. Les gabarits sont à l’échelle et le pas à pas montre chaque geste.','Yes, this is a beginner piece. The templates are full size and the step-by-step shows every move.')
+          : D(`Cette pièce est de niveau ${String(t(m.diff)).toLowerCase()}. Les gabarits et le pas à pas t’accompagnent, mais une première plaque simple aide à prendre la main.`,`This piece is ${String(t(m.diff)).toLowerCase()} level. The templates and the step-by-step guide you, but a simple first slab piece helps.`)],
+    [D('Quelle terre faut-il ?','Which clay do I need?'),
+     air ? D('Une argile autodurcissante suffit, elle sèche à l’air. Une terre classique convient si tu as accès à un four.','Air-dry clay is enough. A regular clay works if you have access to a kiln.')
+         : D('Un grès chamotté ou la terre de ton choix, à cuire ensuite. Le retrait de ta terre se règle dans l’atelier et les gabarits suivent.','A grogged stoneware or the clay of your choice, fired afterwards. You set your clay’s shrinkage in the workshop and the templates follow.')],
+    [D('Je peux la modifier autant que je veux ?','Can I change it as often as I like?'),
+     D(`Oui, sans limite : largeur, hauteur, épaisseur. À chaque réglage, l’aperçu, la planche${m.tuto?', les gabarits et le tutoriel':' et les gabarits'} se recalculent, et tu peux garder plusieurs versions dans ton carnet.${paid&&!has?' Tu peux l’essayer avant d’acheter, dans le bloc « Règle-la autant que tu veux ».':''}`,
+       `Yes, no limit: width, height, thickness. After each adjustment the preview, the sheet${m.tuto?', the templates and the tutorial':' and the templates'} are recomputed, and you can keep several versions in your shape book.${paid&&!has?' You can try it before buying, in the “Adjust it as often as you like” block.':''}`)],
+    ...(paid?[[D('Où je la retrouve ?','Where do I find it again?'),
+     D('Dans ton atelier : la pièce reste dans ta bibliothèque. Avec ta clé, tu la retrouves sur n’importe quel appareil (« J’ai déjà acheté », en haut du catalogue).','In your workshop: the piece stays in your library. With your key you get it back on any device (“I already bought”, at the top of the catalogue).')]]:[]),
+    [D('Je reçois quoi, et comment ?','What do I get, and how?'),
+     paid ? D('Après le paiement sur Gumroad, tu reçois une clé de licence. Tu la colles dans l’atelier : la pièce est débloquée, avec le PDF'+(m.tuto?' et le tutoriel 3D':'')+'.',
+              'After paying on Gumroad you receive a licence key. Paste it in the workshop: the piece is unlocked, with the PDF'+(m.tuto?' and the 3D tutorial':'')+'.')
+          : D('La pièce s’ajoute à ta bibliothèque, sans paiement ni compte.','The piece is added to your library, no payment or account.')],
+    [D('Un problème avec mon gabarit ?','Something wrong with my template?'),
+     D(`Écris-moi à <a href="mailto:${CONTACT_MAIL}">${CONTACT_MAIL}</a> : je suis disponible et je réponds vite.${paid?' Acheter un gabarit soutient aussi ce site : l’outil et les formes gratuites le restent.':''}`,
+       `Email me at <a href="mailto:${CONTACT_MAIL}">${CONTACT_MAIL}</a>: I’m available and reply fast.${paid?' Buying a template also supports this site: the tool and the free shapes stay free.':''}`)]
+  ];
+}
+/** « ce qui se passe » : la pièce rejoint l'atelier de l'acheteur, réglable à volonté (le message le plus mal compris de la fiche) */
+function ficheFlowRender(title, steps){
+  return `<div class="fv2-flow"><p class="fv2-flowh">${title}</p><ol>${steps.map((x,i)=>`<li><span class="fn">${i+1}</span><div><b>${x[0]}</b><p>${x[1]}</p></div></li>`).join('')}</ol></div>`;
+}
+function ficheFlowHTML(m, paid){
+  const free3=[D('Tu la règles à volonté','You adjust it at will'), D('Largeur, hauteur, épaisseur : autant de fois que tu veux, sans limite. L’aperçu et les gabarits se recalculent.','Width, height, thickness: as often as you like, no limit. The preview and the templates are recomputed.')];
+  return paid
+    ? ficheFlowRender(D('Après l’achat, dans ton atelier','After buying, in your workshop'),[
+        [D('Tu achètes','You buy'), D('Paiement sur Gumroad, une clé de licence t’arrive par email.','Payment on Gumroad, a licence key arrives by email.')],
+        [D('Elle s’ajoute à ton atelier','It is added to your workshop'), D('Tu colles ta clé : la pièce rejoint ta bibliothèque, sur tous tes appareils.','Paste your key: the piece joins your library, on all your devices.')],
+        [free3[0], D(free3[1].split(' L’aperçu')[0]+' Tu imprimes les gabarits quand tu veux.',free3[1].split(' The preview')[0]+' You print the templates whenever you want.')]])
+    : ficheFlowRender(D('Comment ça se passe','How it works'),[
+        [D('Tu l’ouvres','You open it'), D('Dans l’atelier, sans compte ni paiement.','In the workshop, no account or payment.')],
+        free3,
+        [D('Tu imprimes','You print'), D('Les gabarits à l’échelle, en A4 ou Letter, quand tu veux.','Full-size templates, on A4 or Letter, whenever you want.')]]);
+}
+function viewProduitV2(m){
+  const free=m.price===0, soon=!inShop(m), has=!free&&owns(m.id), canOpen=!soon&&(free||has);   // free : gratuite · has : achetée · soon : « bientôt »
+  const d=state.trial, S=setStats(d), multi=isSet(d), photos=PRODUCT_PHOTOS[m.id], paid=m.price>0;
+  const priceTxt = soon ? D('Bientôt','Soon') : free ? D('Gratuit','Free') : eur(m.pack?PACK.price:m.price);
+  const buyTxt = soon ? D('Me prévenir à la sortie','Notify me when it is out') : free ? D('Ajouter à mes formes','Add to my shapes')
+               : m.pack ? `${D('Débloquer le pack','Unlock the pack')} · ${eur(PACK.price)}` : `${D('Acheter','Buy')} · ${eur(m.price)}`;
+  const kind = isMaison(d.parts[0]) || isRelief(d.parts[0]);
+  const clay = m.air ? D('Argile autodurcissante','Air-dry clay') : D('Grès chamotté','Grogged stoneware');
+  const blurb = String(D(m.blurb, m.blurbEn||m.blurb)), lead = ficheFirst(blurb), rest = blurb.length>lead.length+3 ? blurb.slice(lead.length).trim() : '';
+  const ST = ficheSteps(m, d, S), FAQ = ficheFaq(m, has), FD = ficheDims(d);
+  const dl = FICHE_DEADLINE && m.lot==='noel' && !has ? new Date(FICHE_DEADLINE+'T12:00:00') : null;
+  const dlTxt = dl && dl>new Date() ? dl.toLocaleDateString(state.lang==='en'?'en-GB':'fr-FR',{day:'numeric',month:'long'}) : '';
+  const ctaHTML = (pos) => canOpen
+    ? `<button class="btn lg" data-open="${pos}">${D("Ouvrir dans l'atelier",'Open in the workshop')}</button>`
+    : soon ? `<button class="btn lg" data-soon="${pos}">${buyTxt}</button>`
+    : `<button class="btn lg" data-buy="${pos}">${buyTxt}</button>`;
+  const subNote = has ? D('dans ta bibliothèque','in your library') : soon ? D('pas encore en vente','not on sale yet') : free ? D('gratuite · sans compte','free · no account') : D('accès immédiat','instant access');
+  topbar(D('Catalogue','Catalogue'), `${t(m.family)} › ${t(m.name)}`);
+  $('#page').innerHTML=`
+  <div class="fv2">
+    <!-- 1 · premier écran : photo, promesse, faits, achat -->
+    <div class="fv2-hero">
+      <div class="fv2-gal">
+        ${photos?`<figure class="pphoto" style="--pr:${PHOTO_RATIO[m.id]||'4/3'}"><img id="pphoto" src="${photos[productPhoto]||photos[0]}" alt="${esc(t(m.name))}">
+            <figcaption>${D("Visuel d'illustration","Illustrative image")}</figcaption></figure>
+          ${photos.length>1?`<div class="pthumbs fv2-thumbs" id="pthumbs" style="--pr:${PHOTO_RATIO[m.id]||'4/3'}">${photos.map((src,i)=>`<button data-ph="${i}" aria-pressed="${i===productPhoto}" aria-label="${D('Photo','Photo')} ${i+1}"><img src="${src}" alt=""></button>`).join('')}</div>`:''}`
+        :shotHTML(d, D('Montée à la plaque, grès chamotté','Slab-built, grogged stoneware'))}
+      </div>
+      <div class="fv2-buy">
+        <div class="fv2-chips"><span class="pill">${esc(t(m.family))}</span><span class="pill">${esc(t(m.diff))}</span><span class="pill">${clay}</span>
+          ${m.lot==='noel'?`<span class="pill pay">${D('Noël','Christmas')}</span>`:''}${free&&!soon?`<span class="pill free">${D('Gratuite','Free')}</span>`:''}${soon?`<span class="pill pay">${D('Bientôt','Soon')}</span>`:''}${tutoPill(m)}${has?`<span class="pill ok">✓ ${D('dans ta bibliothèque','in your library')}</span>`:''}</div>
+        <h1>${esc(t(m.name))}</h1>
+        <p class="fv2-promise">${esc(lead)}</p>
+        ${rest?`<details class="fv2-more"><summary>${D('Lire la description','Read the description')}</summary><p>${esc(rest)}</p></details>`:''}
+        <div class="fv2-facts" role="list">
+          <div role="listitem"><span class="v">${U(FD.D)} × ${U(FD.H)}</span><span class="k">${kind?D('largeur × hauteur de départ, réglable','starting width × height, adjustable'):D('diamètre × hauteur de départ, réglable','starting diameter × height, adjustable')}</span></div>
+          <div role="listitem"><span class="v">${S.pieces} ${D(S.pieces>1?'gabarits':'gabarit','templates')}</span><span class="k">${multi?`${D('lot de','set of')} ${d.parts.length} ${D('formes','shapes')}, `:''}${D('recalculés à chaque réglage','recomputed at each adjustment')}</span></div>
+          <div role="listitem"><span class="v">${m.air?D('sans four','no kiln'):D('à cuire','to fire')}</span><span class="k">${m.air?D('l’argile sèche à l’air','the clay dries in the air'):D('four de potier, biscuit puis émail','kiln: bisque then glaze')}</span></div>
+        </div>
+        <div class="fv2-cta">
+          <div class="fv2-priceline"><span class="price">${priceTxt}</span><span class="tagsm">${has?'':soon?subNote:m.pack?`${D('le pack','the pack')} · ${MODELS.filter(x=>x.pack===m.pack).length} ${D('formes','shapes')}`:paid?D('paiement unique · accès immédiat','one-off payment · instant access'):D('gratuite · sans compte','free · no account')}</span></div>
+          ${ctaHTML('hero')}
+          ${!canOpen&&!soon?`<p class="fv2-cta-sub">${D('Elle s’ajoute à ton atelier : tu règles les cotes autant que tu veux.','It is added to your workshop: set the dimensions as often as you like.')}</p>`:''}
+          <button class="link fv2-go" data-go="fv2regle">${paid&&!has&&!soon?D('Régler les cotes avant d’acheter','Set the dimensions before buying'):D('Régler les cotes','Set the dimensions')} ↓</button>
+        </div>
+        ${!has&&!soon?ficheFlowHTML(m,paid):''}
+        ${dlTxt?`<p class="fv2-dead"><i aria-hidden="true"></i><span>${D(`Pour l’avoir avant Noël, commence-la avant le <b>${dlTxt}</b>.`,`To have it before Christmas, start it before <b>${dlTxt}</b>.`)}</span></p>`:''}
+        ${has||soon?'':lotOfferHTML(m)}
+        ${tutoClipsHTML(m)}
+        ${m.tuto?`<button class="ghost" data-tuto style="width:100%">${canOpen?D('Voir le tutoriel 3D','Open the 3D tutorial'):D('Aperçu du tutoriel 3D','Preview the 3D tutorial')} ↗</button>`:''}
+      </div>
+    </div>
+
+    <!-- 2 · règle ta pièce : aperçu 3D + cotes -->
+    <section class="fv2-s" id="fv2regle">
+      <p class="fv2-eye">${has?D('Ta pièce','Your piece'):free?D('Dans l’atelier','In the workshop'):D('Essaie avant d’acheter','Try before you buy')}</p>
+      <h2>${D('Règle-la autant que tu veux','Adjust it as often as you like')}</h2>
+      <p class="fv2-lead">${paid&&!has&&!soon?D('C’est l’outil de l’atelier, en essai : change les cotes, l’aperçu et les gabarits suivent. Une fois la pièce à toi, tu fais pareil sans limite et tu gardes tes réglages dans ton carnet.','This is the workshop tool, as a trial: change the dimensions and the preview and templates follow. Once the piece is yours you do the same with no limit and keep your settings in your shape book.'):D('Change les cotes : l’aperçu, la planche et les gabarits se recalculent, autant de fois que tu veux. Garde tes réglages dans ton carnet.','Change the dimensions: the preview, the sheet and the templates are recomputed, as often as you like. Keep your settings in your shape book.')}</p>
+      <div class="fv2-reg">
+        <div class="fv2-regl">
+          <div class="panel">
+            <div class="ph"><h3>${D('Aperçu','Preview')}</h3>
+              <div class="sp"><div class="tabs" id="tabs">
+                <button class="tab" data-tab="volume" aria-selected="${state.tab==='volume'}">${D('Volume 3D','3D view')}</button>
+                <button class="tab" data-tab="photo"  aria-selected="${state.tab==='photo'}">${D('Sur photo','On a photo')}</button>
+              </div></div></div>
+            ${multi?`<div class="partbar" id="partbar">
+              ${d.parts.map((p,i)=>`<button class="chip${!state.ensemble&&d.active===i?' on':''}" data-part="${i}"><b>${i+1}</b> ${esc(t(p.name))}</button>`).join('')}
+              <button class="chip${state.ensemble?' on':''}" data-part="ens">${D('Ensemble','Together')}</button></div>`:''}
+            <div class="pbody" id="preview"></div>
+          </div>
+        </div>
+        <div class="fv2-regr">
+          <div class="panel">
+            <div class="ph"><h3>${state.ensemble&&multi?D('Le lot','The set'):D('Tes cotes','Your dimensions')}</h3>
+              <span class="sp">${unitToggleHTML(multi&&!state.ensemble?esc(t(cur().name)):(canOpen?D('réglables','adjustable'):D('avant achat','before buying')))}</span></div>
+            <div class="pbody" id="dims"></div>
+          </div>
+          <div class="fv2-cta fv2-cta2">${ctaHTML('regle')}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · ce que tu reçois -->
+    <section class="fv2-s">
+      <p class="fv2-eye">${D('Dans le téléchargement','What is included')}</p>
+      <h2>${has?D('Ce que tu as','What you have'):D('Ce que tu reçois'+(paid?' pour '+eur(m.pack?PACK.price:m.price):''),'What you get'+(paid?' for '+eur(m.pack?PACK.price:m.price):''))}</h2>
+      <div class="fv2-cards">
+        <div class="fv2-card hl"><b>${D('Ta pièce dans l’atelier','Your piece in the workshop')}</b>
+          <p>${D('Elle reste dans ton atelier pour de bon'+(paid?', et ta clé la retrouve sur tous tes appareils':'')+'. Tu modifies les cotes autant que tu veux, sans limite.','It stays in your workshop for good'+(paid?', and your key brings it back on every device':'')+'. You change the dimensions as often as you like, no limit.')}</p></div>
+        <div class="fv2-card"><b>${D('Les gabarits et la planche','Templates and assembly sheet')}</b>
+          <p>${multi?`${D('Les','The')} ${d.parts.length} ${D('formes du lot, réglables séparément. ','shapes of the set, each adjustable. ')}`:''}${S.pieces} ${D('gabarits à l’échelle, retrait compensé, en A4 ou Letter, chacun repéré par sa lettre. Tu les réimprimes à chaque réglage.','full-size templates, shrinkage compensated, on A4 or Letter, each marked with its letter. Reprint them after every adjustment.')}</p></div>
+        <div class="fv2-card"><b>${m.tuto?D('Le tutoriel 3D pas à pas','The step-by-step 3D tutorial'):D('Le pas à pas','The step-by-step guide')}</b>
+          <p>${m.tuto?D('Tu tournes la pièce et tu vois chaque plaque se poser, recalculé à tes cotes et à ta terre.','Turn the piece and watch every slab go on, recomputed for your dimensions and clay.')
+                      :D('Les étapes écrites, du premier geste à la dernière finition, dans le PDF.','The written steps, from the first move to the last finishing touch, in the PDF.')}</p></div>
+      </div>
+      <div class="panel fv2-sheet">
+        <div class="ph"><h3>${D("Planche d'assemblage",'Assembly sheet')}</h3><span class="sp tagsm">${canOpen?D('incluse','included'):D('aperçu','preview')}</span></div>
+        <div class="pbody" id="sheetbox"></div>
+      </div>
+      <div class="shotwrap fv2-shots">
+        ${photos?shotHTML(d,D('Montée à la plaque, grès chamotté','Slab-built, grogged stoneware')):''}
+        ${shotHTML(d, multi?D('Les deux formes à la même échelle','Both shapes, same scale'):isRelief(d)?D('Le panneau et ses pièces, repérées','The panel and its lettered pieces'):D('Vue éclatée des sections','Exploded view'), !multi)}
+      </div>
+    </section>
+
+    <!-- 4 · étapes -->
+    <section class="fv2-s">
+      <p class="fv2-eye">${D('Du gabarit à la pièce','From template to piece')}</p>
+      <h2>${ST.head}</h2>
+      <ol class="fv2-steps" style="--n:${ST.list.length}">${ST.list.map((s,i)=>`<li><span class="n">${D('ÉTAPE','STEP')} ${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ol>
+      ${ST.note?`<p class="fv2-note">${ST.note}</p>`:''}
+    </section>
+
+    ${RETOURS[m.id]?(R=>`<section class="fv2-s">
+      <p class="fv2-eye">${D('Fait par d’autres','Made by others')}</p>
+      <h2>${D('Ce que ça donne','How it turns out')}</h2>
+      <div class="retour fv2-ret"><blockquote>« ${esc(D(R.quote.fr,R.quote.en))} »</blockquote>
+        <div class="who"><b>${esc(R.who)}</b>, ${D(R.role.fr,R.role.en)}</div>
+        <div class="rthumbs" id="rthumbs">${R.photos.map((p,i)=>`<button type="button" data-rp="${i}" aria-label="${D('Agrandir la photo','Enlarge photo')} ${i+1}"><img src="${p.src}" alt="${esc(D(p.fr,p.en))}" loading="lazy"></button>`).join('')}
+          <span class="n">${R.photos.length} ${D('photos','photos')}</span></div></div></section>`)(RETOURS[m.id]):''}
+
+    <!-- 5 · questions -->
+    <section class="fv2-s">
+      <p class="fv2-eye">${D('Avant de te lancer','Before you start')}</p>
+      <h2>${D('Les questions qu’on me pose','Questions I get asked')}</h2>
+      <div class="fv2-faq">${FAQ.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div>
+    </section>
+
+    <!-- 6 · achat final -->
+    <div class="fv2-end"><div><h2>${esc(t(m.name))}</h2><p>${has?D('Dans ta bibliothèque.','In your library.'):soon?D('Pas encore en vente : on te prévient le jour de la sortie.','Not on sale yet: we tell you the day it comes out.'):paid?D('Paiement unique, accès immédiat.','One-off payment, instant access.'):D('Gratuite, sans compte.','Free, no account.')}</p></div>${ctaHTML('fin')}</div>
+    <div class="ctabar fv2-bar" aria-label="${D('Achat','Purchase')}">
+      <div class="fv2-barp"><b class="price">${priceTxt}</b><span class="note">${subNote}</span></div>
+      ${ctaHTML('barre')}
+    </div>
+  </div>`;
+
+  /* --- câblage --- */
+  $('#tabs').onclick=e=>{ const b=e.target.closest('[data-tab]'); if(b){ state.tab=b.dataset.tab; viewProduit(); } };
+  $('#partbar')?.addEventListener('click',e=>{
+    const b=e.target.closest('[data-part]'); if(!b) return;
+    if(b.dataset.part==='ens') state.ensemble=true; else { state.ensemble=false; d.active=+b.dataset.part; }
+    viewProduit();
+  });
+  $('#rthumbs')?.addEventListener('click',e=>{ const b=e.target.closest('[data-rp]'); if(!b) return;
+    track('testimonial_gallery_open',{shape:m.id,photo:+b.dataset.rp+1,source:'fiche'}); openGallery(m.id,+b.dataset.rp); });
+  $('#pthumbs')?.addEventListener('click',e=>{ const b=e.target.closest('[data-ph]'); if(!b) return;
+    productPhoto=+b.dataset.ph; $('#pphoto').src=photos[productPhoto];
+    $('#pthumbs').querySelectorAll('[data-ph]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
+  $('#page').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{ track('fiche_cta',{shape:m.id,pos:b.dataset.buy}); m.pack?openPack(m):openBuy(m); });
+  $('#page').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openInAtelier(m));
+  $('#page').querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>openSoon(m.id));
+  $('#page').querySelectorAll('[data-tuto]').forEach(b=>b.onclick=()=>window.open(tutoURL(d,m),'_blank'));
+  $('#page').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ track('fiche_regle_click',{shape:m.id});
+    document.getElementById(b.dataset.go)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}); });
+  $('#page').querySelectorAll('[data-lot]').forEach(b=>b.onclick=()=>{ track('fiche_pack_ligne',{shape:m.id}); openLotPage(model(b.dataset.lot)); });
+  $('#page').querySelectorAll('.fv2-faq details').forEach(x=>x.addEventListener('toggle',()=>{ if(x.open) track('fiche_faq_open',{shape:m.id,q:x.querySelector('summary').textContent.slice(0,40)}); }));
+  wireTutoClips();
+  renderPreview(); renderDims();
+  renderSheetInto($('#sheetbox'), d, {locked:!canOpen, model:m});
+}
+
+/** Fiche du pack (lot de pièces) dans le même gabarit que les pièces : photos, promesse, faits, prix barré, contenu, étapes, questions, achat. */
+function viewPackProduitV2(pk){
+  if(lastProductView!==pk.id){ lastProductView=pk.id; packPhoto=0; track('product_view',{shape:pk.id, prix:pk.price, possede:owns(pk.id), source:PRODUCT_SRC, lot:true, fiche:'v2'}); }
+  const items=lotItems(pk).filter(x=>inShop(x)), n=items.length, sum=lotSum(pk), has=owns(pk.id);
+  const save=Math.round((sum-pk.price)*100)/100, pct=Math.round(save/sum*100), per=Math.round(pk.price/n*100)/100, launch=pk.price<=9.99;
+  const imgs=[{src:pk.photo,alt:t(pk.name)}].concat(items.map(x=>({src:(PRODUCT_PHOTOS[x.id]||[])[0],alt:t(x.name)})).filter(i=>i.src));
+  const steps=[
+    [D('Tu paies sur Gumroad','You pay on Gumroad'), D('Paiement sécurisé, dans un nouvel onglet.','Secure payment, in a new tab.')],
+    [D('Tu reçois ta clé par email','You get your key by email'), D('Une seule clé de licence, affichée aussi sur la page de confirmation.','A single licence key, also shown on the confirmation page.')],
+    [D('Tu la colles ici','You paste it here'), D(`Les ${n} pièces s’ouvrent d’un coup dans l’atelier, avec leurs planches et leurs gabarits.`,`All ${n} pieces unlock at once in the workshop, with their sheets and templates.`)]];
+  const faq=[
+    [D('Qu’est-ce que je reçois exactement ?','What exactly do I get?'),
+     D(`Les ${n} pièces dans l’atelier : tu règles les cotes, l’outil recalcule la planche d’assemblage et les gabarits à découper, retrait compris. Le tutoriel 3D de la maison lumineuse est inclus.`,
+       `All ${n} pieces in the workshop: you set the dimensions, the tool recomputes the assembly sheet and the cutting templates, shrinkage included. The light-up house 3D tutorial is included.`)],
+    [D('Comment j’imprime ?','How do I print?'), D('Les gabarits s’impriment en A4 ou Letter, à l’échelle 100 %, et se réutilisent autant de fois que tu veux.','Templates print on A4 or Letter at 100 % scale and can be reused as many times as you like.')],
+    [D('Je peux les retrouver sur un autre appareil ?','Can I get them back on another device?'), D('Oui. La même clé débloque tes pièces sur n’importe quel appareil : « J’ai déjà acheté », en haut du catalogue.','Yes. The same key unlocks your pieces on any device: “I already bought”, at the top of the catalogue.')],
+    [D('Je peux voir une pièce avant d’acheter ?','Can I look at a piece before buying?'), D('Oui. Chaque fiche te laisse régler les cotes et voir le volume 3D avant de payer.','Yes. Every piece page lets you set the dimensions and see the 3D volume before you pay.')],
+    [D('Un problème avec un gabarit ?','Something wrong with a template?'), D(`Écris-moi à <a href="mailto:${CONTACT_MAIL}">${CONTACT_MAIL}</a> : je suis disponible et je réponds vite. Acheter un gabarit soutient aussi ce site : l’outil et les formes gratuites le restent.`,
+       `Email me at <a href="mailto:${CONTACT_MAIL}">${CONTACT_MAIL}</a>: I’m available and reply fast. Buying a template also supports this site: the tool and the free shapes stay free.`)]];
+  const ctaHTML = pos => has
+    ? `<button class="btn lg" data-popen="${pos}">${D('Ouvrir une pièce','Open a piece')}</button>`
+    : `<button class="btn lg" data-pbuy="${pos}"${GC.waiver&&pos==='hero'?' id="pbuy"':''}>${D('Acheter le pack','Buy the pack')} · ${eur(pk.price)}</button>`;
+  topbar(D('Catalogue','Catalogue'), `${t(pk.name)}`);
+  $('#page').innerHTML=`
+  <div class="fv2">
+    <div class="fv2-hero">
+      <div class="fv2-gal">
+        <figure class="pphoto" style="--pr:3/2"><img id="ppimg" src="${imgs[packPhoto].src}" alt="${esc(imgs[packPhoto].alt)}"></figure>
+        <div class="pthumbs fv2-thumbs" id="ppthumbs" style="--pr:3/2">${imgs.map((i,k)=>`<button data-pp="${k}" aria-pressed="${k===packPhoto}" aria-label="${esc(i.alt)}"><img src="${i.src}" alt=""></button>`).join('')}</div>
+      </div>
+      <div class="fv2-buy">
+        <div class="fv2-chips"><span class="pill pay">${D('Pour les fêtes','For the holidays')}</span>${launch?`<span class="pill free">${D('Prix de lancement','Launch price')}</span>`:''}<span class="pill">${n} ${D('gabarits','templates')}</span>${has?`<span class="pill ok">✓ ${D('dans ta bibliothèque','in your library')}</span>`:''}</div>
+        <h1>${esc(t(pk.name))}</h1>
+        <p class="fv2-promise">${D(`Les ${n} pièces de saison en une seule fois : une clé, et chacune coûte ${eur(per)} au lieu de ${eur(items[0].price)}.`,`All ${n} seasonal pieces at once: one key, and each costs ${eur(per)} instead of ${eur(items[0].price)}.`)}</p>
+        <div class="fv2-facts" role="list">
+          <div role="listitem"><span class="v">${n} ${D('pièces','pieces')}</span><span class="k">${D('réglables, une planche chacune','adjustable, one sheet each')}</span></div>
+          <div role="listitem"><span class="v">${eur(per)}</span><span class="k">${D('la pièce','a piece')}</span></div>
+          <div role="listitem"><span class="v">−${pct} %</span><span class="k">${D(`tu économises ${eur(save)}`,`you save ${eur(save)}`)}</span></div>
+        </div>
+        <div class="fv2-cta">
+          <div class="fv2-priceline"><span class="price">${eur(pk.price)}</span><s class="tagsm">${eur(sum)}</s><span class="pill pay">−${pct} %</span></div>
+          ${(!has&&GC.waiver)?`<label class="waiver"><input type="checkbox" id="pwaiver">
+            <span>${D(`Je demande l'accès immédiat au contenu numérique et je <b>renonce à mon droit de rétractation</b> (art. L221-28 du Code de la consommation). J'ai lu les <a href="${LEGAL_CGV}" target="_blank" rel="noopener">conditions de vente</a>.`,
+                      `I ask for immediate access to the digital content and <b>waive my right of withdrawal</b> (French Consumer Code art. L221-28). I have read the <a href="${LEGAL_CGV}" target="_blank" rel="noopener">terms of sale</a>.`)}</span></label>`:''}
+          ${ctaHTML('hero')}
+          ${has?'':`<button type="button" class="link fv2-go" id="already2">${D('J’ai déjà mon lien','I already have my link')}</button>`}
+        </div>
+        ${has?'':ficheFlowRender(D('Après l’achat, dans ton atelier','After buying, in your workshop'),[
+          [D('Tu achètes le pack','You buy the pack'), D('Paiement sur Gumroad, une seule clé de licence par email.','Payment on Gumroad, a single licence key by email.')],
+          [D(`Les ${n} pièces s’ajoutent à ton atelier`,`The ${n} pieces are added to your workshop`), D('Tu colles ta clé : tout rejoint ta bibliothèque, sur tous tes appareils.','Paste your key: everything joins your library, on all your devices.')],
+          [D('Tu règles chaque pièce à volonté','You adjust each piece at will'), D('Cotes modifiables autant de fois que tu veux, sans limite. Les gabarits se recalculent, tu imprimes quand tu veux.','Dimensions you can change as often as you like, no limit. The templates are recomputed, print whenever you want.')]])}
+      </div>
+    </div>
+
+    <section class="fv2-s" id="fv2pack">
+      <p class="fv2-eye">${D('Dans le pack','In the pack')}</p>
+      <h2>${D(`${n} gabarits, une seule clé`,`${n} templates, one key`)}</h2>
+      <div class="plist fv2-plist">${items.map(x=>{ const ph=(PRODUCT_PHOTOS[x.id]||[])[0], own=!has&&owns(x.id);
+        return `<button type="button" class="prow" data-piece="${x.id}">
+          <span class="pth">${ph?`<img src="${ph}" alt="" loading="lazy">`:thumbSVG(newDraft(x),{W:120,H:90,tilt:.26})}</span>
+          <span class="ptx"><b>${esc(t(x.name))}</b><small>${cardDims(newDraft(x))} · ${t(x.diff)}${x.air?` · ${D('autodurcissante','air-dry')}`:''}</small></span>
+          <span class="ppr">${has||own?`<span class="pill ok">✓ ${D('à toi','yours')}</span>`:`<s>${eur(x.price)}</s>`}</span>
+          <span class="pgo" aria-hidden="true">${D('Voir','View')} →</span></button>`; }).join('')}
+        <div class="ptot"><span>${D('Une par une','One by one')}</span><s>${eur(sum)}</s></div>
+        <div class="ptot big"><span>${D('Le pack','The pack')}</span><b>${eur(pk.price)}</b></div></div>
+      <p class="fv2-note">${D('Un tutoriel 3D est inclus pour la maison lumineuse. Chaque fiche te laisse régler les cotes avant d’acheter.','A 3D tutorial is included for the light-up house. Every piece page lets you set the dimensions before buying.')}</p>
+    </section>
+
+    <section class="fv2-s">
+      <p class="fv2-eye">${D('Comment ça marche','How it works')}</p>
+      <h2>${D('Trois étapes','Three steps')}</h2>
+      <ol class="fv2-steps s3" style="--n:3">${steps.map((s,i)=>`<li><span class="n">${D('ÉTAPE','STEP')} ${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ol>
+    </section>
+
+    <section class="fv2-s">
+      <p class="fv2-eye">${D('Avant de te lancer','Before you start')}</p>
+      <h2>${D('Les questions qu’on me pose','Questions I get asked')}</h2>
+      <div class="fv2-faq">${faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div>
+    </section>
+
+    <div class="fv2-end"><div><h2>${esc(t(pk.name))}</h2><p>${has?D('Dans ta bibliothèque.','In your library.'):D(`${eur(pk.price)} au lieu de ${eur(sum)}, accès immédiat.`,`${eur(pk.price)} instead of ${eur(sum)}, instant access.`)}</p></div>${ctaHTML('fin')}</div>
+    <div class="ctabar fv2-bar" aria-label="${D('Achat','Purchase')}">
+      <div class="fv2-barp"><b class="price">${eur(pk.price)}</b><span class="note"><s>${eur(sum)}</s> · −${pct} %</span></div>
+      ${ctaHTML('barre')}
+    </div>
+  </div>`;
+  $('#ppthumbs').onclick=e=>{ const b=e.target.closest('[data-pp]'); if(!b) return; packPhoto=+b.dataset.pp; const i=imgs[packPhoto]; $('#ppimg').src=i.src; $('#ppimg').alt=i.alt;
+    $('#ppthumbs').querySelectorAll('[data-pp]').forEach(x=>x.setAttribute('aria-pressed', x===b)); };
+  $('#page').querySelectorAll('[data-piece]').forEach(b=>b.onclick=()=>{ track('pack_page_piece',{piece:b.dataset.piece}); PRODUCT_SRC='pack_page'; go('produit',b.dataset.piece); });
+  $('#page').querySelectorAll('[data-pbuy]').forEach(b=>b.onclick=()=>{
+    const w=$('#pwaiver'); if(GC.waiver && w && !w.checked){ w.scrollIntoView({behavior:'smooth',block:'center'}); w.closest('.waiver')?.classList.add('shake'); setTimeout(()=>w.closest('.waiver')?.classList.remove('shake'),700); return; }
+    track('buy_click',{shape:pk.id, prix:pk.price, source:PRODUCT_SRC, lot:true, page:'fiche', pos:b.dataset.pbuy, fiche:'v2'}); saveBuyCtx(pk); payGumroad(pk); });
+  $('#page').querySelectorAll('[data-popen]').forEach(b=>b.onclick=()=>$('#fv2pack').scrollIntoView({behavior:'smooth',block:'start'}));
+  $('#already2')?.addEventListener('click',()=>openUnlock(pk));
+  $('#page').querySelectorAll('.fv2-faq details').forEach(x=>x.addEventListener('toggle',()=>{ if(x.open) track('fiche_faq_open',{shape:pk.id,q:x.querySelector('summary').textContent.slice(0,40)}); }));
+}
+
 /** petite mention sur les fiches payantes : acheter, c'est aussi soutenir le site */
 const supportNoteHTML = () => `<p class="note supportnote"><span aria-hidden="true">♥</span> ${D('Prendre un gabarit payant, c’est aussi soutenir ce site : l’outil et les formes gratuites le restent.','Buying a paid template also supports this site: the tool and the free shapes stay free.')}</p>
   <p class="note supportnote"><span aria-hidden="true">✉</span> ${D('Un souci avec un gabarit ? Écris-moi à','Any problem with a template? Email me at')} <a href="mailto:${CONTACT_MAIL}">${CONTACT_MAIL}</a>${D(' : je suis disponible et je te réponds vite.',': I’m available and happy to help.')}</p>`;
@@ -9813,7 +10326,7 @@ const pdfHasTuto = st => { const m=st && model(st.modelId); return !!m && m.pric
 
 /** les étapes du tutoriel : [{t:titre, b:texte (paragraphes séparés par \n)}] */
 function pdfTutoSteps(st, plan){
-  if(kitGuideOK(st.parts[0])){ const g=kitGuideSteps(st.parts[0]); if(g.length) return g.map(x=>({t:x.t, b:x.b, p:x.p})); }
+  if(kitGuideOK(st)){ const g=kitGuideSteps(st); if(g.length) return g.map(x=>({t:x.t, b:x.b, p:x.p})); }
   const src=model(st.modelId), parts=st.parts, multi=parts.length>1, p=parts[0], S=setStats(st);
   const relief=isRelief(p), tore=isTore(p), maison=isMaison(p), sh=shapeOf(p), poly=sh==='poly', oval=sh==='oval';
   const galet=isTalon(p) && !!p.galet;     // espresso + plateau galet : tasse à talon, plateau et cuillère
