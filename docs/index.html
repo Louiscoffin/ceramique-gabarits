@@ -8025,10 +8025,10 @@ function viewProduitV2(m){
         <p class="fv2-promise">${esc(lead)}</p>
         ${rest?`<details class="fv2-more"><summary>${D('Lire la description','Read the description')}</summary><p>${esc(rest)}</p></details>`:''}
         <div class="fv2-cta">
-          ${buyable?'':`<div class="fv2-priceline"><span class="price">${priceTxt}</span><span class="tagsm">${has?'':soon?subNote:m.pack?`${D('le pack','the pack')} · ${MODELS.filter(x=>x.pack===m.pack).length} ${D('formes','shapes')}`:paid?D('paiement unique · accès immédiat','one-off payment · instant access'):D('gratuite · sans compte','free · no account')}</span></div>`}
+          ${`<div class="fv2-priceline"><span class="price">${priceTxt}</span><span class="tagsm">${has?'':soon?subNote:m.pack?`${D('le pack','the pack')} · ${MODELS.filter(x=>x.pack===m.pack).length} ${D('formes','shapes')}`:paid?D('paiement unique · accès immédiat','one-off payment · instant access'):D('gratuite · sans compte','free · no account')}</span></div>`}
           ${soon?'':outilNoteHTML()}
           ${ctaHTML('hero')}
-          ${!canOpen&&!soon?`<p class="fv2-cta-sub">${buyable?D('Paiement unique, accès immédiat. ','One-off payment, instant access. '):''}${D('Elle s’ajoute à ton atelier : tu règles les cotes autant que tu veux.','It is added to your workshop: set the dimensions as often as you like.')}</p>`:''}
+          ${!canOpen&&!soon?`<p class="fv2-cta-sub">${D('Elle s’ajoute à ton atelier : tu règles les cotes autant que tu veux.','It is added to your workshop: set the dimensions as often as you like.')}</p>`:''}
         </div>
         ${!has&&!soon?ficheFlowHTML(m,paid):''}
         ${dlTxt?`<p class="fv2-dead"><i aria-hidden="true"></i><span>${D(`Pour l’avoir avant Noël, commence-la avant le <b>${dlTxt}</b>.`,`To have it before Christmas, start it before <b>${dlTxt}</b>.`)}</span></p>`:''}
@@ -8186,7 +8186,7 @@ function viewPackProduitV2(pk){
           <div role="listitem"><span class="v">−${pct} %</span><span class="k">${D(`tu économises ${eur(save)}`,`you save ${eur(save)}`)}</span></div>
         </div>
         <div class="fv2-cta">
-          <div class="fv2-priceline">${has?`<span class="price">${eur(pk.price)}</span>`:''}<s class="tagsm">${eur(sum)}</s><span class="pill pay">−${pct} %</span>${has?'':`<span class="tagsm">${D('une seule fois · accès immédiat','one-off · instant access')}</span>`}</div>
+          <div class="fv2-priceline"><span class="price">${eur(pk.price)}</span><s class="tagsm">${eur(sum)}</s><span class="pill pay">−${pct} %</span>${has?'':`<span class="tagsm">${D('une seule fois · accès immédiat','one-off · instant access')}</span>`}</div>
           ${outilNoteHTML()}
           ${(!has&&GC.waiver)?`<label class="waiver"><input type="checkbox" id="pwaiver">
             <span>${D(`Je demande l'accès immédiat au contenu numérique et je <b>renonce à mon droit de rétractation</b> (art. L221-28 du Code de la consommation). J'ai lu les <a href="${LEGAL_CGV}" target="_blank" rel="noopener">conditions de vente</a>.`,
