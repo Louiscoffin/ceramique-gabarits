@@ -319,6 +319,9 @@ body.aside-ink .navb.fbsticker{color:var(--gc-encre)}
 .evq .evact .link{padding:6px;font-size:13px}
 .evq .evact .btn{width:100%}
 .evq .evoth[hidden]{display:none}
+.evq .evct{display:flex;align-items:center;gap:8px;margin:2px 0 8px;font-size:13.5px;color:var(--ink);cursor:pointer}
+.evq .evct input{width:18px;height:18px;accent-color:var(--terra);flex:none;margin:0}
+.evq .evctn[hidden]{display:none}
 .evq .act{display:flex;justify-content:flex-end;align-items:center;gap:14px}
 .evq .act .btn{width:auto;padding-left:22px;padding-right:22px}
 .evq .evoth input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
@@ -4636,7 +4639,7 @@ function renderAppFoot(){
       </div>
     </div>`;
   el.onclick = e => {
-    const a = e.target.closest('[data-ft]'); if(a){ track('footer_click',{link:a.dataset.ft, lang:state.lang}); return; }
+    const a = e.target.closest('[data-ft]'); if(a){ track('footer_click',{link:a.dataset.ft, lang:state.lang}); if(a.dataset.ft==='don') tipClick('footer'); return; }
     const g = e.target.closest('[data-ft-go]');
     if(g){ track('footer_click',{link:'nav-'+g.dataset.ftGo+(g.dataset.fam?':'+g.dataset.fam:''), lang:state.lang});
       if(g.dataset.fam){ state.filter.fam=g.dataset.fam; state.filter.view='all'; state.filter.lvl='Tout'; state.filter.q=''; }
@@ -4673,9 +4676,10 @@ function render(){
   { const nf=$('#navfb'), k=state.lang+'|'+(GC_FIXED?1:0);
     if(nf && nf.dataset.k!==k){ nf.dataset.k=k;
       nf.innerHTML = GC_FIXED ? '' : `<a class="navb fbsticker" id="fbNav" href="${avisUrl()}?source=outil-v2-${EDITION||'config'}" target="_blank" rel="noopener"
-        title="${D('2 minutes pour choisir ensemble la suite de l’outil','A 2-minute survey (in French) to shape what comes next')}">
-        <span class="ic" aria-hidden="true">✍️</span><span class="lab">${D('Donner mon avis','Give feedback')}</span><span class="min">2 min</span><span class="fb-cut" aria-hidden="true"><svg class="fb-line"><mask id="fbMask" maskUnits="userSpaceOnUse"><path class="fb-mask"/></mask><path class="fb-dash" mask="url(#fbMask)"/></svg><svg class="fb-sc" viewBox="0 0 20 14"><g class="bl-a"><circle cx="4" cy="3.5" r="2.5" fill="none" stroke="#23271F" stroke-width="1.5"/><path d="M6.2 5 19 11.2" stroke="#23271F" stroke-width="1.6" stroke-linecap="round"/></g><g class="bl-b"><circle cx="4" cy="10.5" r="2.5" fill="none" stroke="#23271F" stroke-width="1.5"/><path d="M6.2 9 19 2.8" stroke="#23271F" stroke-width="1.6" stroke-linecap="round"/></g></svg></span></a>`;
-      $('#fbNav')?.addEventListener('click',()=>avisClick('barre')); } }
+        title="${D('3 questions rapides pour choisir ensemble la suite de l’outil','3 quick questions to shape what comes next')}">
+        <span class="ic" aria-hidden="true">✍️</span><span class="lab">${D('Donner mon avis','Give feedback')}</span><span class="min">1 min</span><span class="fb-cut" aria-hidden="true"><svg class="fb-line"><mask id="fbMask" maskUnits="userSpaceOnUse"><path class="fb-mask"/></mask><path class="fb-dash" mask="url(#fbMask)"/></svg><svg class="fb-sc" viewBox="0 0 20 14"><g class="bl-a"><circle cx="4" cy="3.5" r="2.5" fill="none" stroke="#23271F" stroke-width="1.5"/><path d="M6.2 5 19 11.2" stroke="#23271F" stroke-width="1.6" stroke-linecap="round"/></g><g class="bl-b"><circle cx="4" cy="10.5" r="2.5" fill="none" stroke="#23271F" stroke-width="1.5"/><path d="M6.2 9 19 2.8" stroke="#23271F" stroke-width="1.6" stroke-linecap="round"/></g></svg></span></a>`;
+      /* le sondage vit dans l'outil (FR/EN) : le clic l'ouvre ; l'ancien lien Tally reste en secours (clic milieu, JS coupé) */
+      $('#fbNav')?.addEventListener('click',e=>{ if(e.metaKey||e.ctrlKey||e.shiftKey||e.button) return; e.preventDefault(); avisClick('barre'); askEvolution('barre'); }); } }
   $('#nav').querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{
     navVia = document.body.classList.contains('drawer-open') ? 'drawer' : 'sidebar';
     track('nav_click',{ via:navVia, to:b.dataset.nav }); drawer(false);
@@ -4717,7 +4721,7 @@ function render(){
     <button class="link" id="wipe" style="padding-left:0;display:block;margin-top:8px">${D('tout réinitialiser','reset everything')}</button>`;
   if(PROMO_DBG){ $('#sbfoot').insertAdjacentHTML('afterbegin', promoSwitchHTML()); promoWireSwitch(); }
   if($('#wipe')) $('#wipe').onclick=wipeAll;
-  $('#tipNav')?.addEventListener('click',()=>{ track('tip_click',{source:'barre'}); lsSet('gabarits-tip-fait', String(Date.now())); });
+  $('#tipNav')?.addEventListener('click',()=>tipClick('barre'));
   $('#newsFoot')?.addEventListener('click',()=>{ track('newsletter_click',{source:'footer'}); lsSet('gabarits-news-click','1'); $('#newsFoot')?.remove(); showNews('footer'); });
   if($('#dasw')) $('#dasw').onclick=e=>{
     const b=e.target.closest('[data-da]'); if(!b||b.dataset.da===state.da) return;
@@ -4813,7 +4817,6 @@ function avisClick(source){
 function avisNudge(){
   const b=$('#fbNav'); if(!b) return;
   if(!AVIS_DEMO && (avisRecent() || matchMedia('(prefers-reduced-motion:reduce)').matches)) return;
-  if(typeof AVIS_URL==='string' && state.lang==='en' && !AVIS_DEMO) return;      // le questionnaire n'existe qu'en français
   const r0=b.getBoundingClientRect();
   if(!b.offsetWidth || r0.right<=0 || document.body.classList.contains('sb-rail')) return;   // masqué, tiroir fermé ou barre repliée
   if(document.querySelector('#mask,#tourOv,#welcome') || document.hidden){ setTimeout(avisNudge,5000); return; }
@@ -4833,10 +4836,22 @@ function avisNudge(){
   avisNudges++;
   if(!AVIS_DEMO) track('feedback_nudge',{n:avisNudges});
 }
-const MSTONE_AT = 3, MSTONE_PAUSE_J = 15;
+/* palier de don : 1er à l'export MSTONE_FIRST (2), puis tous les MSTONE_AT (3) : 2, 5, 8, 11… (30/11 : avant 3, 6, 9… ; 2 fois plus de monde
+   atteint le 2e export que le 3e, et le taux de clic ne monte pas avec le nombre d'exports) */
+const MSTONE_FIRST = 2, MSTONE_AT = 3, MSTONE_PAUSE_J = 15;
+const isPalier = n => n>=MSTONE_FIRST && (n-MSTONE_FIRST)%MSTONE_AT===0;
 const lsGet = k => { try{ return localStorage.getItem(k) }catch(e){ return null } };
 const lsSet = (k,v) => { try{ localStorage.setItem(k,v) }catch(e){} };
 const tipRecent = () => { const t=+lsGet('gabarits-tip-fait')||0; return t>0 && Date.now()-t < MSTONE_PAUSE_J*864e5; };
+/* une demande de don déjà vue pendant cette visite (fenêtre de palier ou merci de la newsletter) : pas de deuxième de suite */
+const donVu = () => { try{ return !!sessionStorage.getItem('gabarits-don-vu'); }catch(e){ return false; } };
+const setDonVu = () => { try{ sessionStorage.setItem('gabarits-don-vu','1'); }catch(e){} };
+/** UN seul événement pour tous les clics « offrir un pain de terre » : source = milestone | barre | footer | newsletter_merci | catalogue | bandeau,
+    + numéro d'export, nombre de visites exportatrices et langue. Un clic pose la pause de 15 jours du palier, d'où qu'il vienne. */
+function tipClick(source, extra){
+  lsSet('gabarits-tip-fait', String(Date.now()));
+  track('tip_click', Object.assign({source, export_no:+lsGet('gabarits-exports')||0, session_no:+lsGet('gabarits-xsessions')||0, lang:state.lang}, extra||{}));
+}
 if(lsGet('gabarits-xsessions')===null)                 // les habitués ne repartent pas de zéro
   lsSet('gabarits-xsessions', String(Math.min(+lsGet('gabarits-exports')||0, MSTONE_AT-1)));
 let tipShown=false, msPending=0;
@@ -4847,13 +4862,9 @@ function afterExport(){
   const n=(+lsGet('gabarits-exports')||0)+1; lsSet('gabarits-exports', String(n));
   let sn=+lsGet('gabarits-xsessions')||0;
   try{ if(!sessionStorage.getItem('gabarits-xsession')){ sn++; sessionStorage.setItem('gabarits-xsession','1'); lsSet('gabarits-xsessions', String(sn)); } }catch(e){}
-  const palier = n%MSTONE_AT===0 && !tipRecent() && !exportIsPaid();      // 3e, 6e, 9e export (impression, PDF, SVG)
+  const palier = isPalier(n) && !tipRecent() && !exportIsPaid() && !donVu();      // 2e, 5e, 8e export… (impression, PDF, SVG)
   if($('#mask')){ if(palier) msPending=n; return; }      // une modale est ouverte : le palier attend qu'elle se ferme
-  /* sondage de sortie : proposé tout seul au 2e export (le 1er = newsletter, le 3e = don, donc rien d'autre ce jour-là) ;
-     un visiteur qui a déjà un historique le reçoit au premier export qui n'est ni un palier de don ni la newsletter.
-     Une seule fois (gabarits-evol-auto), jamais après y avoir répondu (gabarits-evol), une fois par visite. */
-  if(n>=2 && !palier && evolFree() && !lsGet('gabarits-evol-auto') && !(n%2===1 && !lsGet('gabarits-news-sub'))){
-    lsSet('gabarits-evol-auto','1'); track('evolution_auto',{export_no:n}); askEvolution('export'); return; }
+  /* le sondage ne s'ouvre plus tout seul (30/11) : seulement au clic sur « Donner mon avis » dans la barre latérale */
   if(palier) showMilestone(n);
   else if(n%2===1 && !lsGet('gabarits-news-sub')) showNews('auto_export');
   else payAfterExport();
@@ -4890,7 +4901,7 @@ function maybeThanks(){
   track('tip_shown', {source:'bandeau'});
   toastAction(D('Cet outil t’a fait gagner du temps ? Offre-moi un pain de terre, montant libre.',
                 'Did this tool save you time? Buy me a block of clay, any amount.'),
-    D('🏺 offrir','🏺 tip'), ()=>{ track('tip_click',{source:'bandeau'}); lsSet('gabarits-tip-fait', String(Date.now())); window.open(BMAC_URL,'_blank'); }, 13000);
+    D('🏺 offrir','🏺 tip'), ()=>{ tipClick('bandeau'); window.open(BMAC_URL,'_blank'); }, 13000);
 }
 function flyFrom(el){
   const r=(el||document.body).getBoundingClientRect(), f=document.createElement('span');
@@ -4916,6 +4927,7 @@ const MS_ART = `<svg class="msart" viewBox="0 0 260 150" aria-hidden="true">
     <g transform="translate(149 36) scale(1.6)"><path class="msh h3" d="M0 3 C0 -1 5 -1 5 2 C5 -1 10 -1 10 3 C10 6 5 9 5 10 C5 9 0 6 0 3 Z"/></g>
   </g></svg>`;
 function showMilestone(n){
+  setDonVu();
   track('milestone_shown', {export_no:n, session_no:+lsGet('gabarits-xsessions')||0, shape:state.draft.modelId});
   const ord = state.lang==='en' ? (n%10===1&&n%100!==11?'st':n%10===2&&n%100!==12?'nd':n%10===3&&n%100!==13?'rd':'th') : (n===1?'er':'e');
   const m=modal(`<div class="mh"><span></span><button class="x" data-close aria-label="${D('Fermer','Close')}">×</button></div>
@@ -4952,14 +4964,13 @@ function showMilestone(n){
     const tick=now=>{ const k=Math.min(1,Math.max(0,(now-t0)/dur)); c.textContent=Math.round(n*(1-Math.pow(1-k,3)));
       if(k<1 && c.isConnected) requestAnimationFrame(tick); };
     requestAnimationFrame(tick); }
-  m.querySelector('#msTip').onclick=()=>{ track('tip_click',{source:'milestone', export_no:n});
-    lsSet('gabarits-news-off','1'); lsSet('gabarits-tip-fait', String(Date.now()));
+  m.querySelector('#msTip').onclick=()=>{ tipClick('milestone', {export_no:n});
+    lsSet('gabarits-news-off','1');
     m.querySelector('.msm2').classList.add('merci');
     setTimeout(closeModal, 900); };
   m.querySelector('#msTea')?.addEventListener('click',()=>{ track('milestone_theiere_click',{export_no:n}); closeModal(); PRODUCT_SRC='palier_'+n; go('produit','theiere'); });
-  m.querySelector('#msLater').onclick=e=>{ track('milestone_dismiss',{via:'plus_tard'}); flyFrom(e.currentTarget); askEvolution('milestone'); };
+  m.querySelector('#msLater').onclick=e=>{ track('milestone_dismiss',{via:'plus_tard'}); flyFrom(e.currentTarget); closeModal(); };
   m.querySelector('.mh .x').addEventListener('click',()=>track('milestone_dismiss',{via:'croix'}));
-  m.querySelector('.mh .x').onclick=()=>askEvolution('milestone');
 }
 /* ---- teasers de la sortie (comme la vue 3D et le tour de la V1) ----
    Une fonction pas encore sortie reste visible, marquée « bientôt » ; au clic,
@@ -5030,18 +5041,19 @@ const SONDAGE_DEMO = /[?&]sondage\b/.test(location.search);
 /** le sondage peut-il s'ouvrir ? pas déjà répondu, pas déjà ouvert pendant cette visite */
 function evolFree(){ try{ return !lsGet('gabarits-evol') && !sessionStorage.getItem('gabarits-evol-q'); }catch(e){ return !lsGet('gabarits-evol'); } }
 function askEvolution(source){
-  let deja=false; try{ deja = !SONDAGE_DEMO && (!!lsGet('gabarits-evol') || !!sessionStorage.getItem('gabarits-evol-q')); }catch(e){}
+  const manual = source==='barre';       // ouvert à la demande (lien de la barre) : toujours possible, même après une réponse
+  let deja=false; try{ deja = !SONDAGE_DEMO && !manual && (!!lsGet('gabarits-evol') || !!sessionStorage.getItem('gabarits-evol-q')); }catch(e){}
   if(deja){ closeModal(); return; }
   try{ sessionStorage.setItem('gabarits-evol-q','1'); }catch(e){}
   const sid=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now().toString(36)).slice(0,36);
   const opts=EVOL_OPTS.map(o=>o).sort(()=>Math.random()-.5);
-  const hasNote=!SONDAGE_DEMO && !!lsGet('gabarits-note');
+  const hasNote=!SONDAGE_DEMO && !manual && !!lsGet('gabarits-note');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   track('evolution_shown', {source});
   const m=modal(`<div class="mh"><span class="evhl"><button class="evback" id="evBack" hidden aria-label="${D('Revenir à la question précédente','Back to the previous question')}">‹ ${D('Retour','Back')}</button><span class="evstep" id="evStep"></span></span><button class="x" data-close aria-label="${D('Fermer','Close')}">×</button></div>
     <div class="mb evq"><div class="evartwrap">${EV_ART}<img class="evmac" src="${EV_PHOTO}" alt="Louis" width="88" height="88"></div><div id="evBody"></div></div>`, {cls:'modal'});
   const body=m.querySelector('#evBody'), stepEl=m.querySelector('#evStep'), art=m.querySelector('.evart'), wrap=m.querySelector('.evartwrap'), backB=m.querySelector('#evBack');
-  const ans={note:0, ks:[], autre:'', mot:''};          // déjà répondu : on le retrouve en revenant en arrière
+  const ans={note:0, ks:[], autre:'', mot:'', contact:''};          // déjà répondu : on le retrouve en revenant en arrière
   let cur=hasNote?2:1;
   m.querySelector('.mh .x').onclick=()=>{ track('evolution_dismiss',{source, step:cur}); closeModal(); };
   /* l'illustration avance avec les étapes : 1 trace · 2 émaille · 3 pied · 4 cœurs */
@@ -5089,13 +5101,14 @@ function askEvolution(source){
     step(1);
     render(`<p class="evlead" style="--i:0">${source==='export'
         ? D('Ton gabarit est prêt 🙂','Your template is ready 🙂')
+        : manual ? D('Merci de prendre une minute 🙂','Thanks for taking a minute 🙂')
         : D('Pas de souci 🙂','No worries 🙂')} ${D('Ton avis est <b>essentiel</b> : c’est lui qui donne la direction des prochaines évolutions de l’atelier.','Your feedback is <b>essential</b>: it is what sets the direction for the workshop’s future.')}</p>
       <p class="evh" style="--i:1;margin:0 0 8px">${D('Trois questions rapides, la dernière est facultative.','Three quick questions, the last is optional.')}</p>
       <h3 style="--i:2">${D('Quelle note donnes-tu à Gabarits Céramique ?','How would you rate Gabarits Céramique?')}</h3>
       <div class="evstars" style="--i:3" role="group" aria-label="${D('Note de 1 à 5','Rating from 1 to 5')}">${[1,2,3,4,5].map(i=>`<button class="evstar" data-n="${i}" aria-label="${i}/5">★</button>`).join('')}</div>
       <div class="evends" style="--i:4"><span>${D('bof','meh')}</span><span>${D('top','great')}</span></div>
-      <div class="evlater" style="--i:5"><button class="link" id="evLater">${D('Répondre plus tard','Answer later')}</button></div>`);
-    body.querySelector('#evLater').onclick=()=>{
+      ${manual ? '' : `<div class="evlater" style="--i:5"><button class="link" id="evLater">${D('Répondre plus tard','Answer later')}</button></div>`}`);
+    if(body.querySelector('#evLater')) body.querySelector('#evLater').onclick=()=>{
       track('evolution_later',{source});
       if(!SONDAGE_DEMO){          // le sondage pourra se rouvrir à un prochain export : 2 fois de plus au plus, puis plus jamais tout seul
         const k=(+lsGet('gabarits-evol-later')||0)+1; lsSet('gabarits-evol-later', String(k));
@@ -5163,17 +5176,30 @@ function askEvolution(source){
     render(`<h3 style="--i:0">${D('Un mot pour moi ?','Anything you’d like to tell me?')}</h3>
       <p class="evh" style="--i:1;margin:0 0 8px">${D('Ce qui t’a manqué, gêné, plu, ou une idée de pièce. Facultatif.','What was missing, annoying, great, or an idea for a piece. Optional.')}</p>
       <textarea id="evText" style="--i:2" rows="3" maxlength="500" placeholder="${D('Écris librement…','Write freely…')}"></textarea>
-      <div class="evact" style="--i:3"><button class="link" id="evSkip">${D('Passer','Skip')}</button><button class="btn" id="evGo">${D('Envoyer','Send')}</button></div>`);
+      <label class="evct" style="--i:3"><input type="checkbox" id="evCt"><span>${D('Je veux bien être recontacté·e si besoin','You can contact me if needed')}</span></label>
+      <div class="evoth" id="evCtBox" style="--i:3" hidden><input type="email" id="evMail" maxlength="120" autocomplete="email" placeholder="${D('ton@email.fr','you@email.com')}" aria-label="${D('Ton email','Your email')}"></div>
+      <p class="evh evctn" id="evCtNote" style="--i:3;margin:0 0 6px" hidden>${D('Utilisé seulement pour te répondre à propos de ton retour.','Used only to reply about your feedback.')}</p>
+      <div class="evact" style="--i:4"><button class="link" id="evSkip">${D('Passer','Skip')}</button><button class="btn" id="evGo">${D('Envoyer','Send')}</button></div>`);
+    const ct=body.querySelector('#evCt'), ctBox=body.querySelector('#evCtBox'), ctNote=body.querySelector('#evCtNote'), mail=body.querySelector('#evMail');
+    const ctShow=()=>{ ctBox.hidden=ctNote.hidden=!ct.checked; if(ct.checked) mail.focus(); };
+    ct.onchange=ctShow;
     body.querySelector('#evSkip').onclick=end;
     body.querySelector('#evGo').onclick=()=>{
       const v=body.querySelector('#evText').value.trim(); ans.mot=v;
+      let email='';
+      if(ct.checked){
+        email=mail.value.trim(); ans.contact=email;
+        if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ mail.focus(); mail.style.borderColor='var(--terra-d)'; return; }   // l'email est demandé : on ne perd pas la case cochée
+      } else ans.contact='';
       if(v){ track('open_feedback',{text:v.slice(0,500), source}); logSurvey(sid,{mot:v.slice(0,500)}); }
+      if(email){ track('survey_contact_optin',{source}); logSurvey(sid,{contact:email.slice(0,120)}); }   // l'adresse va dans la Sheet, jamais dans PostHog
       end();
     };
     body.querySelector('#evText').value=ans.mot;
+    if(ans.contact){ ct.checked=true; mail.value=ans.contact; ctShow(); }
     later(()=>body.querySelector('#evText')?.focus(), 350);
   };
-  backB.onclick=()=>{ track('evolution_back',{from:cur, source}); if(cur===3){ ans.mot=(body.querySelector('#evText')?.value||'').trim(); s2(); } else if(cur===2) s1(); };
+  backB.onclick=()=>{ track('evolution_back',{from:cur, source}); if(cur===3){ ans.mot=(body.querySelector('#evText')?.value||'').trim(); ans.contact=body.querySelector('#evCt')?.checked ? (body.querySelector('#evMail')?.value||'').trim() : ''; s2(); } else if(cur===2) s1(); };
   (hasNote?s2:s1)();
 }
 if(SONDAGE_DEMO) addEventListener('load',()=>setTimeout(()=>{ document.querySelector('#tourOv')?.remove(); askEvolution('demo'); },1200));
@@ -5220,9 +5246,8 @@ function showNews(source, teaser){
       <div style="margin-top:8px"><button class="link" id="newsLater" style="padding-left:0">${D('Plus tard','Later')}</button></div>
     </div>`, {cls:'modal'});
   wireTeaserShop(m, source);
-  m.querySelector('#newsLater').onclick=()=>{ track('newsletter_later',{source}); askEvolution('newsletter'); };
+  m.querySelector('#newsLater').onclick=()=>{ track('newsletter_later',{source}); closeModal(); };
   m.querySelector('.mh .x')?.addEventListener('click',()=>track('newsletter_dismiss',{source}));
-  if(m.querySelector('.mh .x')) m.querySelector('.mh .x').onclick=()=>askEvolution('newsletter');
   m.querySelector('#newsForm').onsubmit=e=>{
     e.preventDefault();
     const inp=m.querySelector('#newsEmail'), email=inp.value.trim();
@@ -5233,9 +5258,9 @@ function showNews(source, teaser){
              'This tool is <b>free</b> and will stay that way. If you’d like to go further, you can buy me a <b>block of clay</b>: any amount, it helps keep the project alive and add the shapes you need.')}</p>
       <div class="act"><button class="link" data-close>${D('Une autre fois','Maybe later')}</button>
         <a class="btn" id="newsTip" href="${BMAC_URL}" target="_blank" rel="noopener">${D('🏺 offrir un pain de terre','🏺 buy me a block of clay')}</a></div>`;
-    track('tip_shown',{source:'newsletter_merci'});
+    track('tip_shown',{source:'newsletter_merci'}); setDonVu();
     m.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{ track('tip_skip',{source:'newsletter_merci'}); closeModal(); });
-    m.querySelector('#newsTip').onclick=()=>{ track('tip_click',{source:'newsletter_merci'}); setTimeout(closeModal,600); };
+    m.querySelector('#newsTip').onclick=()=>{ tipClick('newsletter_merci'); setTimeout(closeModal,600); };
   };
 }
 /* POST de formulaire vers Brevo dans une iframe cachée : pas de CORS, pas de redirection */
@@ -7480,6 +7505,7 @@ function viewCatalogue(){
     $('#nlBand').innerHTML=`<b class="nlt">${D('Merci, tu es bien inscrit·e !','Thanks, you’re in!')}</b>
       <span class="nld">${D('Ton gabarit arrive par email dans quelques instants. L’outil est <b>gratuit</b> et le restera : si tu veux aller plus loin, tu peux offrir un <a href="'+BMAC_URL+'" target="_blank" rel="noopener">pain de terre</a>.',
         'Your template is on its way by email. The tool is <b>free</b> and will stay that way: if you’d like to go further, you can buy me a <a href="'+BMAC_URL+'" target="_blank" rel="noopener">block of clay</a>.')}</span>`;
+    $('#nlBand a[href="'+BMAC_URL+'"]')?.addEventListener('click',()=>tipClick('catalogue'));
   });
   $('#ideaHero')?.addEventListener('click', ()=>{ track('idea_click', {source:'bandeau'}); openIdea(); });
   $('#restore').onclick=()=>openRestore();
