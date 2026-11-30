@@ -322,6 +322,7 @@ body.aside-ink .navb.fbsticker{color:var(--gc-encre)}
 .evq .evct{display:flex;align-items:center;gap:8px;margin:2px 0 8px;font-size:13.5px;color:var(--ink);cursor:pointer}
 .evq .evct input{width:18px;height:18px;accent-color:var(--terra);flex:none;margin:0}
 .evq .evctn[hidden]{display:none}
+.evq .evctn a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .evq .act{display:flex;justify-content:flex-end;align-items:center;gap:14px}
 .evq .act .btn{width:auto;padding-left:22px;padding-right:22px}
 .evq .evoth input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
@@ -578,7 +579,7 @@ main{min-width:0;display:flex;flex-direction:column}
 .pill{border:1px solid var(--line);border-radius:2px;padding:2px 8px;font-size:11px;letter-spacing:.02em;color:var(--ink2);background:var(--card);white-space:nowrap}
 .pill.ok{border-color:var(--ok);color:var(--terra-d);background:var(--wash)}
 .pill.pay{border-color:var(--glaze);color:var(--glaze)}
-.pill.free{border-color:var(--ok);color:var(--terra-d);background:rgba(95,138,120,.10)}
+.pill.free,.pill.air{border-color:var(--ok);color:var(--terra-d);background:rgba(95,138,120,.10)}
 .pill.tuto{border-color:var(--terra);color:var(--terra);display:inline-flex;align-items:center;gap:4px}
 .pill.tuto:before{content:"";width:0;height:0;border-left:5px solid currentColor;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
 .tagsm{font-family:var(--gc-font-cotes);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
@@ -1223,6 +1224,11 @@ body.da-epure .pphoto{border:1px solid var(--line);border-radius:8px}
 .pheb2{display:flex;gap:6px;flex-wrap:wrap}
 .pprice{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.pprice s{font-size:15px;color:var(--ink2)}
 .pproof{margin:0;text-align:center}
+.fv2-proof{margin:0;font-size:13px;color:var(--ink2);display:flex;gap:7px;align-items:baseline}
+.fv2-proof>span{color:var(--terra-d)}
+.fv2-proof{font-size:12px}
+.fv2-barproof{display:none}
+.fv2-proof b{color:var(--ink);font-weight:600}
 .supportnote{margin:0;font-size:11.5px;line-height:1.4;color:var(--ink2);text-align:center}.supportnote span{color:var(--terra)}.supportnote a{color:inherit;text-decoration:underline;overflow-wrap:anywhere}
 .supportnote+.supportnote{margin-top:4px}
 /* ===== fiche produit v2 (viewProduitV2) : une colonne ≤ 1080 px, barre d'achat fixe ≤ 860 px, empilé ≤ 540 px ===== */
@@ -1320,6 +1326,9 @@ body.da-epure .pphoto{border:1px solid var(--line);border-radius:8px}
 @media (max-width:860px){
   .fv2 .fv2-bar{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px}
   .fv2-bar .btn.lg{width:100%}
+  .fv2-cta .fv2-proof{display:none}   /* la barre fixe porte déjà la note */
+  .fv2 .fv2-bar.solo{grid-template-columns:minmax(0,1fr)}
+  .fv2-barproof{display:flex;grid-column:1/-1;justify-content:center;margin:-2px 0 -4px;font-size:11.5px}
   .fv2-barp{display:grid;gap:1px}.fv2-barp .price{font-size:24px}
   .fv2-cards{grid-template-columns:minmax(0,1fr)}
   .fv2-cta2{display:none}                 /* la barre fixe fait déjà le travail sous les cotes */
@@ -1630,7 +1639,7 @@ body.da-epure .navb.on .ic svg{stroke:var(--terra)}
 body.da-epure .chip,body.da-epure .pill,body.da-epure .navb .badge{border-radius:999px;border-color:var(--line)}
 body.da-epure .chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 body.da-epure .pill.pay{color:var(--ink2);border-color:var(--line)}   /* le prix ne crie plus */
-body.da-epure .pill.ok,body.da-epure .pill.free{background:none;color:var(--ink2);border-color:var(--line)}
+body.da-epure .pill.ok,body.da-epure .pill.free,body.da-epure .pill.air{background:none;color:var(--ink2);border-color:var(--line)}
 body.da-epure .pill.tuto{border-color:var(--terra);color:var(--terra)}
 
 /* saisie et lignes de cotes : filet simple, plus d'air */
@@ -5178,7 +5187,7 @@ function askEvolution(source){
       <textarea id="evText" style="--i:2" rows="3" maxlength="500" placeholder="${D('Écris librement…','Write freely…')}"></textarea>
       <label class="evct" style="--i:3"><input type="checkbox" id="evCt"><span>${D('Je veux bien être recontacté·e si besoin','You can contact me if needed')}</span></label>
       <div class="evoth" id="evCtBox" style="--i:3" hidden><input type="email" id="evMail" maxlength="120" autocomplete="email" placeholder="${D('ton@email.fr','you@email.com')}" aria-label="${D('Ton email','Your email')}"></div>
-      <p class="evh evctn" id="evCtNote" style="--i:3;margin:0 0 6px" hidden>${D('Utilisé seulement pour te répondre à propos de ton retour.','Used only to reply about your feedback.')}</p>
+      <p class="evh evctn" id="evCtNote" style="--i:3;margin:0 0 6px" hidden>${D(`Utilisé seulement pour te répondre à propos de ton retour. Il reste dans un tableau privé : pas dans la mesure d’audience, pas dans une liste d’envoi. Pour le faire effacer, écris à <a href="mailto:${CONTACT_MAIL}">${CONTACT_MAIL}</a>.`,`Used only to reply about your feedback. It stays in a private sheet: not in analytics, not on a mailing list. To have it erased, write to <a href="mailto:${CONTACT_MAIL}">${CONTACT_MAIL}</a>.`)}</p>
       <div class="evact" style="--i:4"><button class="link" id="evSkip">${D('Passer','Skip')}</button><button class="btn" id="evGo">${D('Envoyer','Send')}</button></div>`);
     const ct=body.querySelector('#evCt'), ctBox=body.querySelector('#evCtBox'), ctNote=body.querySelector('#evCtNote'), mail=body.querySelector('#evMail');
     const ctShow=()=>{ ctBox.hidden=ctNote.hidden=!ct.checked; if(ct.checked) mail.focus(); };
@@ -7695,11 +7704,12 @@ function cardHTML(m){
     <div class="thumb${CARD_FIT[m.id]?' fit':''}">${cardThumb(m,st)}</div>
     <div class="meta">
       <h3>${esc(t(m.name))}</h3>
-      <div class="sub">${cardDims(st)} · ${t(m.diff)}${m.air?` · <b class="airtag">${D('autodurcissante','air-dry')}</b>`:''}</div>
+      <div class="sub">${cardDims(st)} · ${t(m.diff)}</div>
       <div class="row">
         ${has?`<span class="pill ok">${m.price===0?D('incluse','included'):'✓ '+D('à toi','yours')}</span>`
              :`<span class="pill pay">${m.pack?D('pack','pack')+' '+eur(PACK.price):eur(m.price)}</span>`}
         <span class="pill">${S.pieces} ${D('pièces','pieces')}</span>
+        ${m.air?`<span class="pill air">${D('autodurcissante','air-dry')}</span>`:''}
         ${tutoPill(m)}
       </div>
     </div></button>`;
@@ -7900,6 +7910,12 @@ const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 let FICHEV2 = (()=>{ const q=(location.search.match(/[?&]fiche=(ancien|v2)(&|$)/)||[])[1];
   if(q){ try{ localStorage.setItem('gc-fiche',q); }catch(e){} return q==='v2'; }
   try{ return localStorage.getItem('gc-fiche')!=='ancien'; }catch(e){ return true; } })();
+/* note de l'outil (sondage de sortie, moyenne des notes 1-5, ligne de test exclue) : relevée le 30/11/2026, 277 avis du 5 au 30/11.
+   À remettre à jour à la main (feuille « Sondage », colonne Note). */
+const OUTIL_NOTE = {fr:'4,76', en:'4.76', n:277};
+function outilNoteHTML(cls){
+  return `<p class="${cls||'fv2-proof'}"><span aria-hidden="true">★</span> ${D(`Outil noté <b>${OUTIL_NOTE.fr} / 5</b> · ${OUTIL_NOTE.n} avis`,`Tool rated <b>${OUTIL_NOTE.en} / 5</b> · ${OUTIL_NOTE.n} reviews`)}</p>`;
+}
 const FICHE_DEADLINE = null;   // ex. '2026-12-20' : rappel d'échéance sur les pièces de Noël (à n'allumer qu'une fois le temps de séchage confirmé)
 /** la promesse = les premières phrases du texte, jusqu'à ~60 signes (« Série Tasses n°1b. » seul ne dit rien) */
 const ficheFirst = s => { const x=String(s||'').trim(); let end=0;
@@ -7985,6 +8001,7 @@ function viewProduitV2(m){
   const ST = ficheSteps(m, d, S), FAQ = ficheFaq(m, has), FD = ficheDims(d);
   const dl = FICHE_DEADLINE && m.lot==='noel' && !has ? new Date(FICHE_DEADLINE+'T12:00:00') : null;
   const dlTxt = dl && dl>new Date() ? dl.toLocaleDateString(state.lang==='en'?'en-GB':'fr-FR',{day:'numeric',month:'long'}) : '';
+  const buyable = paid&&!has&&!soon;   // prix dans le bouton, pas à côté
   const ctaHTML = (pos) => canOpen
     ? `<button class="btn lg" data-open="${pos}">${D("Ouvrir dans l'atelier",'Open in the workshop')}</button>`
     : soon ? `<button class="btn lg" data-soon="${pos}">${buyTxt}</button>`
@@ -8002,21 +8019,16 @@ function viewProduitV2(m){
         :shotHTML(d, D('Montée à la plaque, grès chamotté','Slab-built, grogged stoneware'))}
       </div>
       <div class="fv2-buy">
-        <div class="fv2-chips"><span class="pill">${esc(t(m.family))}</span><span class="pill">${esc(t(m.diff))}</span><span class="pill">${clay}</span>
+        <div class="fv2-chips"><span class="pill">${esc(t(m.family))}</span><span class="pill">${esc(t(m.diff))}</span><span class="pill${m.air?' air':''}">${clay}</span>
           ${m.lot==='noel'?`<span class="pill pay">${D('Noël','Christmas')}</span>`:''}${free&&!soon?`<span class="pill free">${D('Gratuite','Free')}</span>`:''}${soon?`<span class="pill pay">${D('Bientôt','Soon')}</span>`:''}${tutoPill(m)}${has?`<span class="pill ok">✓ ${D('dans ta bibliothèque','in your library')}</span>`:''}</div>
         <h1>${esc(t(m.name))}</h1>
         <p class="fv2-promise">${esc(lead)}</p>
         ${rest?`<details class="fv2-more"><summary>${D('Lire la description','Read the description')}</summary><p>${esc(rest)}</p></details>`:''}
-        <div class="fv2-facts" role="list">
-          <div role="listitem"><span class="v">${U(FD.D)} × ${U(FD.H)}</span><span class="k">${kind?D('largeur × hauteur de départ, réglable','starting width × height, adjustable'):D('diamètre × hauteur de départ, réglable','starting diameter × height, adjustable')}</span></div>
-          <div role="listitem"><span class="v">${S.pieces} ${D(S.pieces>1?'gabarits':'gabarit','templates')}</span><span class="k">${multi?`${D('lot de','set of')} ${d.parts.length} ${D('formes','shapes')}, `:''}${D('recalculés à chaque réglage','recomputed at each adjustment')}</span></div>
-          <div role="listitem"><span class="v">${m.air?D('sans four','no kiln'):D('à cuire','to fire')}</span><span class="k">${m.air?D('l’argile sèche à l’air','the clay dries in the air'):D('four de potier, biscuit puis émail','kiln: bisque then glaze')}</span></div>
-        </div>
         <div class="fv2-cta">
-          <div class="fv2-priceline"><span class="price">${priceTxt}</span><span class="tagsm">${has?'':soon?subNote:m.pack?`${D('le pack','the pack')} · ${MODELS.filter(x=>x.pack===m.pack).length} ${D('formes','shapes')}`:paid?D('paiement unique · accès immédiat','one-off payment · instant access'):D('gratuite · sans compte','free · no account')}</span></div>
+          ${buyable?'':`<div class="fv2-priceline"><span class="price">${priceTxt}</span><span class="tagsm">${has?'':soon?subNote:m.pack?`${D('le pack','the pack')} · ${MODELS.filter(x=>x.pack===m.pack).length} ${D('formes','shapes')}`:paid?D('paiement unique · accès immédiat','one-off payment · instant access'):D('gratuite · sans compte','free · no account')}</span></div>`}
+          ${soon?'':outilNoteHTML()}
           ${ctaHTML('hero')}
-          ${!canOpen&&!soon?`<p class="fv2-cta-sub">${D('Elle s’ajoute à ton atelier : tu règles les cotes autant que tu veux.','It is added to your workshop: set the dimensions as often as you like.')}</p>`:''}
-          <button class="link fv2-go" data-go="fv2regle">${paid&&!has&&!soon?D('Régler les cotes avant d’acheter','Set the dimensions before buying'):D('Régler les cotes','Set the dimensions')} ↓</button>
+          ${!canOpen&&!soon?`<p class="fv2-cta-sub">${buyable?D('Paiement unique, accès immédiat. ','One-off payment, instant access. '):''}${D('Elle s’ajoute à ton atelier : tu règles les cotes autant que tu veux.','It is added to your workshop: set the dimensions as often as you like.')}</p>`:''}
         </div>
         ${!has&&!soon?ficheFlowHTML(m,paid):''}
         ${dlTxt?`<p class="fv2-dead"><i aria-hidden="true"></i><span>${D(`Pour l’avoir avant Noël, commence-la avant le <b>${dlTxt}</b>.`,`To have it before Christmas, start it before <b>${dlTxt}</b>.`)}</span></p>`:''}
@@ -8104,8 +8116,9 @@ function viewProduitV2(m){
 
     <!-- 6 · achat final -->
     <div class="fv2-end"><div><h2>${esc(t(m.name))}</h2><p>${has?D('Dans ta bibliothèque.','In your library.'):soon?D('Pas encore en vente : on te prévient le jour de la sortie.','Not on sale yet: we tell you the day it comes out.'):paid?D('Paiement unique, accès immédiat.','One-off payment, instant access.'):D('Gratuite, sans compte.','Free, no account.')}</p></div>${ctaHTML('fin')}</div>
-    <div class="ctabar fv2-bar" aria-label="${D('Achat','Purchase')}">
-      <div class="fv2-barp"><b class="price">${priceTxt}</b><span class="note">${subNote}</span></div>
+    <div class="ctabar fv2-bar${buyable?' solo':''}" aria-label="${D('Achat','Purchase')}">
+      ${soon?'':outilNoteHTML('fv2-proof fv2-barproof')}
+      ${buyable?'':`<div class="fv2-barp"><b class="price">${priceTxt}</b><span class="note">${subNote}</span></div>`}
       ${ctaHTML('barre')}
     </div>
   </div>`;
@@ -8173,7 +8186,8 @@ function viewPackProduitV2(pk){
           <div role="listitem"><span class="v">−${pct} %</span><span class="k">${D(`tu économises ${eur(save)}`,`you save ${eur(save)}`)}</span></div>
         </div>
         <div class="fv2-cta">
-          <div class="fv2-priceline"><span class="price">${eur(pk.price)}</span><s class="tagsm">${eur(sum)}</s><span class="pill pay">−${pct} %</span></div>
+          <div class="fv2-priceline">${has?`<span class="price">${eur(pk.price)}</span>`:''}<s class="tagsm">${eur(sum)}</s><span class="pill pay">−${pct} %</span>${has?'':`<span class="tagsm">${D('une seule fois · accès immédiat','one-off · instant access')}</span>`}</div>
+          ${outilNoteHTML()}
           ${(!has&&GC.waiver)?`<label class="waiver"><input type="checkbox" id="pwaiver">
             <span>${D(`Je demande l'accès immédiat au contenu numérique et je <b>renonce à mon droit de rétractation</b> (art. L221-28 du Code de la consommation). J'ai lu les <a href="${LEGAL_CGV}" target="_blank" rel="noopener">conditions de vente</a>.`,
                       `I ask for immediate access to the digital content and <b>waive my right of withdrawal</b> (French Consumer Code art. L221-28). I have read the <a href="${LEGAL_CGV}" target="_blank" rel="noopener">terms of sale</a>.`)}</span></label>`:''}
@@ -8215,7 +8229,8 @@ function viewPackProduitV2(pk){
 
     <div class="fv2-end"><div><h2>${esc(t(pk.name))}</h2><p>${has?D('Dans ta bibliothèque.','In your library.'):D(`${eur(pk.price)} au lieu de ${eur(sum)}, accès immédiat.`,`${eur(pk.price)} instead of ${eur(sum)}, instant access.`)}</p></div>${ctaHTML('fin')}</div>
     <div class="ctabar fv2-bar" aria-label="${D('Achat','Purchase')}">
-      <div class="fv2-barp"><b class="price">${eur(pk.price)}</b><span class="note"><s>${eur(sum)}</s> · −${pct} %</span></div>
+      ${has?'':outilNoteHTML('fv2-proof fv2-barproof')}
+      <div class="fv2-barp">${has?`<b class="price">${eur(pk.price)}</b>`:''}<span class="note"><s>${eur(sum)}</s> · −${pct} %</span></div>
       ${ctaHTML('barre')}
     </div>
   </div>`;
@@ -8302,7 +8317,7 @@ function viewPackProduit(pk){
             <li>${D('tutoriel 3D de la maison lumineuse','light-up house 3D tutorial')}</li>
             <li>${D('achat unique, à vie, sur tous tes appareils','one-off purchase, for life, on all your devices')}</li>
           </ul>
-          <p class="note pproof">★ ${D('Notre outil est noté <b>4,82 / 5</b> par ses utilisateurs (92 avis).','Our tool is rated <b>4.82 / 5</b> by its users (92 reviews).')}</p>
+          ${outilNoteHTML('note pproof')}
         </div></div>
       </div>
     </div>`;
