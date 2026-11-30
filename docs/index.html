@@ -4597,9 +4597,9 @@ function renderAppFoot(){
         <div class="afcta">
           ${subbed ? '' : `<button class="afcard afnl" type="button" data-ft-news title="${D('Un email quand une nouveauté sort (très peu), et un gabarit PDF exclusif en cadeau','An email when something new comes out (very few), plus an exclusive PDF template as a gift')}">
             <span class="ic" aria-hidden="true">💌</span><span class="lab">${D('Recevoir les nouveautés','Get the news')}</span><span class="min">🎁 ${D('un gabarit offert','a free template')}</span></button>`}
-          <a class="afcard afsup" href="${esc(BMAC_URL)}" data-ft="don" ${ext} title="${D('L’outil est gratuit : un don aide à le faire vivre','The tool is free: a tip helps keep it alive')}">
+          <a class="afcard afsup" href="${esc(BMAC_URL)}" data-ft="don" ${ext} title="${D('Ça paie l’hébergement, mes outils et le temps passé sur l’outil','It pays for hosting, my tools and the time I put into the tool')}">
             ${ph ? `<img class="sbph" src="${ph}" alt="Louis" width="34" height="34">` : ''}
-            <span class="sbtxt">${D('Outil gratuit, fait avec 🤎','Free tool, made with 🤎')}<br><span class="lab">${D('offrez-moi un pain de terre ☕','buy me a block of clay ☕')}</span> <span class="min">${D('(montant libre)','(any amount)')}</span></span></a>
+            <span class="sbtxt">${D('Fait par Louis, gratuit pour de bon 🤎','Made by Louis, free for good 🤎')}<br><span class="lab">${D('offre-moi un pain de terre 🏺','buy me a block of clay 🏺')}</span> <span class="min">${D('(montant libre)','(any amount)')}</span></span></a>
         </div>
       </div>
     </div>
@@ -4692,9 +4692,9 @@ function render(){
       title="${D('Un email quand une nouveauté sort (très peu), et un gabarit PDF exclusif en cadeau','An email when something new comes out (very few), plus an exclusive PDF template as a gift')}">
       <span class="ic" aria-hidden="true">💌</span><span class="lab">${D('Recevoir les nouveautés','Get the news')}</span><span class="min">🎁 ${D('un gabarit offert','a free template')}</span></button>`}
     <a class="link sbsup" id="tipNav" href="${BMAC_URL}" target="_blank" rel="noopener"
-      title="${D('L’outil est gratuit : un don aide à le faire vivre','The tool is free: a tip helps keep it alive')}">
+      title="${D('Ça paie l’hébergement, mes outils et le temps passé sur l’outil','It pays for hosting, my tools and the time I put into the tool')}">
       <img class="sbph" src="${(()=>{try{return EV_PHOTO}catch(e){return ''}})()}" alt="Louis" width="26" height="26">
-      <span class="sbtxt">${D('Outil gratuit, fait avec 🤎','Free tool, made with 🤎')}<br><span class="lab">${D('offrez-moi un pain de terre ☕','buy me a block of clay ☕')}</span> <span class="min">${D('(montant libre)','(any amount)')}</span></span></a></div>`;
+      <span class="sbtxt">${D('Fait par Louis, gratuit pour de bon 🤎','Made by Louis, free for good 🤎')}<br><span class="lab">${D('offre-moi un pain de terre 🏺','buy me a block of clay 🏺')}</span> <span class="min">${D('(montant libre)','(any amount)')}</span></span></a></div>`;
   $('#sbfoot').innerHTML = !FEATURES.proto ? `${GC_FIXED ? `<b>${esc(GC.footTitle ? D(GC.footTitle.fr, GC.footTitle.en) : D('Version de test','Test version'))}</b>
     ${GC.foot ? esc(D(GC.foot.fr, GC.foot.en)) : ''}` : ''}
     ${fbLinks}
@@ -4921,18 +4921,18 @@ function showMilestone(n){
   const m=modal(`<div class="mh"><span></span><button class="x" data-close aria-label="${D('Fermer','Close')}">×</button></div>
     <div class="mb msm2">
       ${MS_ART}
-      <h3>${D('Vous avez créé','You’ve made')} <span class="mscount" data-to="${n}">0</span> ${D('gabarits','templates')} 🎉</h3>
-      <p class="lead">${D('Autant de patrons que vous n’avez pas eu à tracer à la main, retrait de cuisson compris.',
+      <h3>${D('Tu as créé','You’ve made')} <span class="mscount" data-to="${n}">0</span> ${D('gabarits','templates')} 🎉</h3>
+      <p class="lead">${D('Autant de patrons que tu n’as pas eu à tracer à la main, retrait de cuisson compris.',
         'That’s that many patterns you didn’t have to draw by hand, firing shrinkage included.')}</p>
-      <p class="lead">${D('Je développe cet outil seul, sur mon temps libre. Tout ce que vous utilisez aujourd’hui <b>restera gratuit</b>, sans publicité.',
+      <p class="lead">${D('Je fais cet outil seul, sur mon temps libre. Ce que tu utilises aujourd’hui <b>reste gratuit</b>, sans pub.',
         'I build this tool on my own, in my spare time. Everything you use today <b>will stay free</b>, with no ads.')}</p>
-      <p class="lead">${D('S’il vous a fait gagner du temps, un café m’aide à le faire connaître et à ajouter de nouvelles formes. 🤎',
-        'If it saved you time, a coffee helps me spread the word and add new shapes. 🤎')}</p>
+      <p class="lead">${D('S’il t’a fait gagner du temps, un pain de terre m’aide à payer l’hébergement et les outils, et le temps passé à le faire évoluer et à le faire connaître. 🤎',
+        'If it saved you time, a block of clay helps me pay for hosting and tools, and for the time I spend improving the tool and getting it known. 🤎')}</p>
       <div class="act">
-        <a class="btn mscta" id="msTip" href="${BMAC_URL}" target="_blank" rel="noopener">${D('☕ Offrir un café (ou un pain de terre)','☕ Buy me a coffee (or a block of clay)')}</a>
+        <a class="btn mscta" id="msTip" href="${BMAC_URL}" target="_blank" rel="noopener">${D('🏺 Offrir un pain de terre','🏺 Buy me a block of clay')}</a>
         <span class="tagsm">${D('Montant libre, sans minimum','Any amount, no minimum')}</span>
         ${(()=>{ const tm=model('theiere'); return tm && inShop(tm) && !owns(tm.id)
-          ? `<button class="link msalt" id="msTea" type="button">${D('Pas du genre café ? Faites-vous une théière 🫖','Not a coffee person? Make yourself a teapot 🫖')}</button>` : ''; })()}
+          ? `<button class="link msalt" id="msTea" type="button">${D('Pas pour cette fois ? Fais-toi plutôt une théière 🫖','Not this time? Make yourself a teapot instead 🫖')}</button>` : ''; })()}
         <button class="link" id="msLater">${D('Pas cette fois','Not this time')}</button>
       </div></div>`, {cls:'modal msmodal'});
   /* confettis de terre (céladon, biscuit, encre), tirés une fois */
@@ -5229,8 +5229,8 @@ function showNews(source, teaser){
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ inp.focus(); inp.style.borderColor='var(--terra-d)'; return; }
     subscribeNews(email, source);
     m.querySelector('#newsBody').innerHTML=`<h3 style="font-size:17px;margin:0 0 6px">${D('Merci, tu es bien inscrit·e !','Thanks, you’re in!')}</h3>
-      <p>${D('L’outil est <b>gratuit</b> et le restera. Si tu veux aller plus loin, tu peux m’offrir un <b>pain de terre</b> : montant libre, ça aide à faire vivre le projet.',
-             'This tool is <b>free</b> and will stay that way. If you’d like to go further, you can buy me a <b>block of clay</b>: any amount, it helps keep the project alive.')}</p>
+      <p>${D('L’outil est <b>gratuit</b> et le reste. Si tu veux aller plus loin, tu peux m’offrir un <b>pain de terre</b> : montant libre, ça paie l’hébergement et les outils.',
+             'This tool is <b>free</b> and stays that way. If you’d like to go further, you can buy me a <b>block of clay</b>: any amount, it pays for hosting and tools.')}</p>
       <div class="act"><button class="link" data-close>${D('Une autre fois','Maybe later')}</button>
         <a class="btn" id="newsTip" href="${BMAC_URL}" target="_blank" rel="noopener">${D('🏺 offrir un pain de terre','🏺 buy me a block of clay')}</a></div>`;
     track('tip_shown',{source:'newsletter_merci'});
@@ -8205,7 +8205,7 @@ function viewPackProduitV2(pk){
 }
 
 /** petite mention sur les fiches payantes : acheter, c'est aussi soutenir le site */
-const supportNoteHTML = () => `<p class="note supportnote"><span aria-hidden="true">♥</span> ${D('Prendre un gabarit payant, c’est aussi soutenir ce site : l’outil et les formes gratuites le restent.','Buying a paid template also supports this site: the tool and the free shapes stay free.')}</p>
+const supportNoteHTML = () => `<p class="note supportnote"><span aria-hidden="true">♥</span> ${D('Un gabarit payant, c’est une pièce en plus, avec son tutoriel 3D. L’acheter aide aussi à payer l’hébergement et les outils. L’outil et les formes gratuites le restent.','A paid template is an extra piece with its 3D tutorial. Buying one also helps pay for hosting and tools. The tool and the free shapes stay free.')}</p>
   <p class="note supportnote"><span aria-hidden="true">✉</span> ${D('Un souci avec un gabarit ? Écris-moi à','Any problem with a template? Email me at')} <a href="mailto:${CONTACT_MAIL}">${CONTACT_MAIL}</a>${D(' : je suis disponible et je te réponds vite.',': I’m available and happy to help.')}</p>`;
 /** « Voir le pack » : la fiche du pack (et plus la petite fenêtre de paiement) */
 function openLotPage(pk){ track('pack_page_open',{prix:pk.price, source:PRODUCT_SRC}); go('produit', pk.id); }
