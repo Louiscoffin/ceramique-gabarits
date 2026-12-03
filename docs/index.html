@@ -156,6 +156,7 @@ aside{
 /* thème et langue : réglages d'ambiance, au pied de la barre */
 .sbprefs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:auto;padding:10px 8px 2px}
 .sbprefs .themesw,.sbprefs .langsw{margin-left:0}
+.sbprefs .tourbtn{flex:0 0 100%;text-align:left;margin-top:2px}
 .edsw{width:100%;display:flex;flex-direction:column;gap:5px;padding:9px 9px 10px;margin-bottom:4px;
   border:1px dashed var(--line);border-radius:4px;background:var(--card)}
 .edsw .sblab{margin-top:0}
@@ -1527,6 +1528,30 @@ body.da-epure .pphoto{border:1px solid var(--line);border-radius:8px}
   padding:3px 9px;font:inherit;font-size:12px}
 .toast .tbtn:hover{background:color-mix(in srgb,var(--paper) 18%,transparent)}
 .toast{width:max-content;max-width:calc(100vw - 24px)} .toast .tbtn{white-space:nowrap;flex:none}
+/* toast : un seul élément réutilisé, entrée/sortie 150 ms, petite pulsation si le message change */
+.toast{animation:toastin .15s ease-out}
+.toast.bump{animation:toastbump .25s ease-out}
+.toast.out{opacity:0;transform:translate(-50%,6px);transition:opacity .15s,transform .15s}
+@keyframes toastin{from{opacity:0;transform:translate(-50%,8px)}}
+@keyframes toastbump{40%{transform:translate(-50%,-2px) scale(1.03)}}
+/* bouton de copie : icône copier -> coche (fondu croisé + flou), anneau de confirmation une fois */
+.swap{display:inline-grid;width:1.15em;height:1.15em;margin-right:7px;vertical-align:-.2em}
+.swap svg{grid-area:1/1;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .18s,transform .18s,filter .18s}
+.swap .i-ok{opacity:0;transform:scale(.5);filter:blur(4px)}
+[data-state="done"] .swap .i-copy{opacity:0;transform:scale(.5);filter:blur(4px)}
+[data-state="done"] .swap .i-ok{opacity:1;transform:none;filter:none}
+.is-done{position:relative}
+.is-done::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid var(--ok);pointer-events:none;animation:confirmring .4s ease-out forwards}
+@keyframes confirmring{from{opacity:.85;transform:scale(1)}to{opacity:0;transform:scale(1.1,1.35)}}
+/* écran tactile : cibles de 44 px (loi de Fitts). :where() = aucune spécificité, les règles existantes gardent la main sur display. */
+@media (pointer:coarse){
+  :where(.btn,.tab,.chip,.copybtn,.toast .tbtn){min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .toast .tbtn{padding-left:14px;padding-right:14px}
+}
+/* mouvement réduit : coupe globale (les blocs ciblés plus haut restent valables) */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+}
 /* le pied de sidebar dit déjà « Prototype » : le bandeau flottant se
    posait sur le bouton de sortie, on le retire. */
 .protoflag{display:none;position:fixed;right:12px;bottom:12px;z-index:90;background:var(--ink);color:var(--paper);font-size:10px;
@@ -1671,9 +1696,11 @@ body.da-epure .protoflag{border-radius:6px}
 }
 
 /* ---- visite guidée : un projecteur posé sur chaque zone de l'écran ---- */
-.tourbtn{border:1px solid var(--line);background:none;border-radius:6px;padding:3px 9px;font:inherit;font-size:11px;
-  color:var(--ink2);cursor:pointer;line-height:1.5}
-.tourbtn:hover{color:var(--ink);background:var(--wash)}
+.tourbtn{border:0;background:none;border-radius:6px;padding:3px 4px;font:inherit;font-size:11px;
+  color:var(--ink2);opacity:.7;cursor:pointer;line-height:1.5}
+.tourbtn:hover,.tourbtn:focus-visible{color:var(--ink);opacity:1;background:var(--wash)}
+.tourbtn span{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:2px}
+.tourbtn:hover span{text-decoration-color:currentColor}
 .tourbtn b{font-weight:700;margin-right:3px}
 @media (min-width:861px){ body.sb-rail .tourbtn span{display:none} body.sb-rail .tourbtn b{margin:0} }
 #tourOv{position:fixed;inset:0;z-index:200}
@@ -1820,7 +1847,7 @@ body.sb-rail .navpay{display:none}
 main.homemode .page{max-width:none;padding:10px 14px 14px}
 main.homemode .appfoot{display:none}
 #accHost{height:calc(100vh - var(--tbh,58px) - 26px);min-height:520px}
-@media (max-width:860px){ #accHost{height:auto;min-height:0} main.homemode .page{padding:12px 14px 28px} #nav [data-nav=visite]{display:none} }
+@media (max-width:860px){ #accHost{height:auto;min-height:0} main.homemode .page{padding:12px 14px 28px} }
 </style>
 <!-- ===================== Référencement (SEO + IA) =====================
      Version FR en dur ; le script ci-dessous bascule titre, description et canonical
@@ -4566,12 +4593,9 @@ const NAV = () => [
    s: state.route==='produit' ? D('← retour','← back')
                               : D('ajouter des formes','add shapes')},
   {id:'emporte',   t:D('Emporte-pièces','Cutters'), s:D('gabarits à découper','outlines to cut'), fx:D('emporte-pièces','cutters')},
-  {id:'tuto',      t:D('Tutoriel','Tutorial'),     s:D('pas à pas, à tes cotes ↗','step by step, at your size ↗')},
-  ...(FEATURES.accueil ? [{id:'visite', t:D('Visite guidée','Guided tour'), s:D('lieu par lieu','place by place')}] : [])
 ].map(n => n.id==='emporte' && !FEATURES.emporte && GC.teasers ? {...n, soon:'emporte'} : n)
  
- .filter(n => (n.id!=='catalogue' || FEATURES.catalogue) && (n.id!=='libre' || FEATURES.libre3d) && (n.id!=='emporte' || FEATURES.emporte || n.soon)
-           && (n.id!=='tuto' || draftTuto()));
+ .filter(n => (n.id!=='catalogue' || FEATURES.catalogue) && (n.id!=='libre' || FEATURES.libre3d) && (n.id!=='emporte' || FEATURES.emporte || n.soon));
 /* ---------- Pied de page : ressources · à propos · contact · réseaux ----------
    Mêmes destinations que le footer du site (www.gabarits-ceramique.com), en
    anglais quand l'outil est en anglais. Le contact est une adresse, pas une page :
@@ -4853,8 +4877,10 @@ function renderSbPrefs(){
       <button data-l="fr" class="${state.lang!=='en'?'on':''}">FR</button>
       <button data-l="en" class="${state.lang==='en'?'on':''}">EN</button>
     </span>
-    ${FEATURES.visite && !(FEATURES.accueil && state.route==='accueil') ? `<button class="tourbtn" id="tourBtn" title="${D('Visite guidée','Guided tour')}"><b>?</b><span>${D('Visite guidée','Guided tour')}</span></button>` : ''}`;
-  if($('#tourBtn')) $('#tourBtn').onclick=()=>{ drawer(false); startTour(); };
+    ${FEATURES.visite ? `<button class="tourbtn" id="tourBtn" title="${D('Visite guidée','Guided tour')}"><b>?</b><span>${D('Visite guidée','Guided tour')}</span></button>` : ''}`;
+  if($('#tourBtn')) $('#tourBtn').onclick=()=>{ drawer(false);
+    if(FEATURES.accueil && state.route==='accueil' && innerWidth>860 && typeof ACC!=='undefined'){ track('tour_open',{source:'nav-accueil'}); return ACC.tour(); }
+    track('tour_open',{source:'nav'}); startTour(); };
   if($('#themesw')) $('#themesw').onclick=e=>{
     const b=e.target.closest('[data-th]'); if(!b||b.dataset.th===state.theme) return;
     state.theme=b.dataset.th; applyTheme(); persist(); render();
@@ -5466,20 +5492,38 @@ function drawer(open){
   $('#burger')?.setAttribute('aria-expanded', String(!!open));
   if(open) $('#side').querySelector('.navb')?.focus?.();
 }
+/* un seul toast, réutilisé : il change de contenu et fait un petit rebond au lieu de disparaître puis réapparaître */
+function toastBox(ms){
+  let d=document.querySelector('.toast');
+  if(d && d.classList.contains('out')){ d.remove(); d=null; }
+  if(!d){ d=document.createElement('div'); d.className='toast'; d.setAttribute('role','status'); document.body.appendChild(d); }
+  else { d.classList.remove('bump'); void d.offsetWidth; d.classList.add('bump'); }
+  clearTimeout(d._t);
+  d._t=setTimeout(()=>{ d.classList.add('out'); setTimeout(()=>d.remove(),180); }, ms);
+  return d;
+}
 function toast(msg,ms){
-  document.querySelectorAll('.toast').forEach(t=>t.remove());
-  const d=document.createElement('div'); d.className='toast'; d.textContent=msg;
-  document.body.appendChild(d); setTimeout(()=>d.remove(), ms||2600);
+  const d=toastBox(ms||2600); d.textContent=msg;
 }
 /* toast avec une action : sert de filet quand le téléchargement est bloqué
    (aperçu en bac à sable, navigateur restrictif) */
 function toastAction(msg, label, fn, ms){
-  document.querySelectorAll('.toast').forEach(t=>t.remove());
-  const d=document.createElement('div'); d.className='toast';
+  const d=toastBox(ms||9000);
   d.innerHTML=`<span>${esc(msg)}</span> <button class="tbtn">${esc(label)}</button>`;
-  document.body.appendChild(d);
-  d.querySelector('.tbtn').onclick=()=>{ fn(); d.remove(); };
-  setTimeout(()=>d.remove(), ms||9000);
+  d.querySelector('.tbtn').onclick=()=>{ fn(); clearTimeout(d._t); d.remove(); };
+}
+
+/* bouton de copie : icône copier -> coche, libellé qui change, largeur figée pour ne pas sauter */
+const ICO_COPY='<svg class="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+const ICO_OK='<svg class="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function copyBtnHTML(label){ return `<span class="swap" aria-hidden="true">${ICO_COPY}${ICO_OK}</span><span class="swl" aria-live="polite">${esc(label)}</span>`; }
+function copyDone(btn, doneLabel){
+  const l=btn.querySelector('.swl'); if(!l) return;
+  if(!btn.dataset.idle){ btn.dataset.idle=l.textContent; btn.style.minWidth=btn.offsetWidth+'px'; }
+  btn.dataset.state='done'; l.textContent=doneLabel;
+  btn.classList.remove('is-done'); void btn.offsetWidth; btn.classList.add('is-done');
+  clearTimeout(btn._t);
+  btn._t=setTimeout(()=>{ btn.dataset.state='idle'; l.textContent=btn.dataset.idle; btn.classList.remove('is-done'); },1700);
 }
 function modal(html, opts){
   $('#mask')?.remove();
@@ -8722,11 +8766,11 @@ function fakeGumroad(m){
       <div style="font-size:12px;color:#666">Clé de licence :</div>
       <div class="gkey" id="gkey">${key}</div>
       <div style="display:flex;gap:8px">
-        <button class="copybtn" id="gcopy">Copier le lien</button>
+        <button class="copybtn" id="gcopy">${copyBtnHTML('Copier le lien')}</button>
         <button class="gpay" style="margin:0;flex:1" id="gback">Revenir à l'atelier</button>
       </div>
       <div class="gnote">Prototype : aucun paiement réel n'est effectué. Le retour dans l'atelier débloque la forme sans rien coller ; le lien reçu par email sert sur un autre appareil.</div>`;
-    $('#gcopy').onclick=()=>{ navigator.clipboard?.writeText(link).catch(()=>{}); toast('Lien copié'); };
+    $('#gcopy').onclick=e=>{ navigator.clipboard?.writeText(link).catch(()=>{}); copyDone(e.currentTarget,'Lien copié'); };
     /* Retour automatique : c'est la redirection de fin d'achat qui ramène le
        lien. Le collage manuel reste pour « J'ai déjà acheté » (autre appareil). */
     $('#gback').onclick=()=>grantPurchase(m, link);
@@ -12128,10 +12172,10 @@ async function libreShareModal(){
     <div class="mb lshare">${burl?`<img src="${burl}" alt="" class="lshimg">`:''}
       <p class="note">${D('Le lien rouvre ta sculpture dans l’atelier libre, modifiable. Rien n’est envoyé à un serveur : tout est dans l’adresse.','The link reopens your sculpture in the free workshop, editable. Nothing is sent to a server: it is all in the address.')}</p>
       <input class="lshurl" id="lshurl" readonly value="${esc(url)}" aria-label="${D('Lien','Link')}">
-      <div class="lbtns"><button class="btn sm" id="lshCopy">${D('Copier le lien','Copy the link')}</button>
+      <div class="lbtns"><button class="btn sm" id="lshCopy">${copyBtnHTML(D('Copier le lien','Copy the link'))}</button>
         <button class="ghost sm" id="lshImg"${blob?'':' disabled'}>${D('Télécharger l’image','Download the image')}</button>
         ${navigator.share?`<button class="ghost sm" id="lshNative">${D('Partager…','Share…')}</button>`:''}</div></div>`);
-  m.querySelector('#lshCopy').onclick=async()=>{ try{ await navigator.clipboard.writeText(url); toast(D('Lien copié','Link copied')); }catch(e){ const i=m.querySelector('#lshurl'); i.select(); document.execCommand&&document.execCommand('copy'); toast(D('Lien copié','Link copied')); } track('libre_share',{how:'link'}); };
+  m.querySelector('#lshCopy').onclick=async ev=>{ const b=ev.currentTarget; try{ await navigator.clipboard.writeText(url); copyDone(b,D('Lien copié','Link copied')); }catch(e){ const i=m.querySelector('#lshurl'); i.select(); document.execCommand&&document.execCommand('copy'); copyDone(b,D('Lien copié','Link copied')); } track('libre_share',{how:'link'}); };
   m.querySelector('#lshImg').onclick=()=>{ const a=document.createElement('a'); a.href=burl; a.download=(L.name||'sculpture-libre').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-')+'.png'; document.body.appendChild(a); a.click(); a.remove(); track('libre_share',{how:'image'}); };
   m.querySelector('#lshNative')?.addEventListener('click',async()=>{ try{ const f=blob&&new File([blob],'sculpture.png',{type:'image/png'});
     await navigator.share(f&&navigator.canShare&&navigator.canShare({files:[f]})?{title:L.name||'Sculpture libre',text:url,files:[f]}:{title:L.name||'Sculpture libre',url}); track('libre_share',{how:'native'}); }catch(e){} });
@@ -13563,7 +13607,7 @@ document.addEventListener('keydown',e=>{
    Événements : welcome_shown · welcome_ok · welcome_tour · welcome_dismiss (la visite garde tour_start / tour_skip / tour_done). */
 function tourHintTarget(){
   const vis=e=>{ if(!e) return null; const r=e.getBoundingClientRect(); return r.width>0&&r.height>0 ? e : null; };
-  if(innerWidth>860) return vis(document.querySelector('#nav [data-nav=visite]')) || vis(document.getElementById('tourBtn')) || vis(document.getElementById('burger'));
+  if(innerWidth>860) return vis(document.getElementById('tourBtn')) || vis(document.getElementById('burger'));
   return vis(document.getElementById('burger'));
 }
 /* après « Plus tard » : un anneau qui pulse et une bulle disent où retrouver la visite guidée */
