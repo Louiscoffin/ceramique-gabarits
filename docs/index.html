@@ -363,6 +363,8 @@ body.aside-ink .navb.fbsticker{color:var(--gc-encre)}
 .waiver a{color:var(--terra)}
 .newsm ul{margin:8px 0 12px 18px;padding:0;font-size:13px;line-height:1.55}
 .newsm form{display:flex;gap:8px;flex-wrap:wrap}.newsm input[type=email]{flex:1;min-width:180px}
+.cutwish form{flex-direction:column;align-items:stretch}.cwl{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--ink-soft,var(--ink))}
+.cutwish input[type=text]{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:14px;padding:10px 14px;border-radius:8px}.cutwish input[type=text]:focus{outline:none;border-color:var(--gc-action)}.cutwish .btn{align-self:flex-start}
 .newsm input[type=email],.nlcard input[type=email]{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:14px;padding:10px 14px}
 .newsm input[type=email]{border-radius:8px}
 .newsm input[type=email]:focus,.nlcard input[type=email]:focus{outline:none;border-color:var(--gc-action)}
@@ -1070,6 +1072,29 @@ body.da-epure .lsCard{border:1px solid var(--line);border-radius:8px}body.da-epu
 .cutsh:hover{border-color:var(--ink2);color:var(--ink)}
 .cutsh.on{border-color:var(--terra);color:var(--terra-d);background:var(--wash)}
 .cutsh.on svg{stroke:var(--terra)}
+.cutsh.lock{position:relative;cursor:pointer;background:transparent}
+.cutsh.lock>svg,.cutsh.lock>.csl{filter:blur(2.4px);opacity:.5;transition:filter .15s,opacity .15s}
+.cutsh.lock:hover>svg,.cutsh.lock:hover>.csl{filter:blur(1.2px);opacity:.75}
+
+.cutrim{display:flex;align-items:flex-start;gap:9px;margin:2px 0 8px;font-size:13px;line-height:1.35;cursor:pointer}
+.cutrim input{margin-top:2px;accent-color:var(--terra)}
+.cutrimnote{margin:-2px 0 10px;font-size:12px;color:var(--ink2);line-height:1.4}
+.cutdemo{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:-4px 0 14px;font-size:12.5px;color:var(--ink2);line-height:1.4}
+.cutdemo .cdtx{flex:1 1 200px;min-width:0;font-weight:700;color:var(--ink)}
+.cutbar{flex-wrap:wrap}
+.cutfb{flex:1 0 100%;display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin:0 0 8px;font-size:12px;color:var(--ink2);line-height:1.2}
+.cutfb .cfl{font-weight:600;color:var(--ink)}
+.cutfb .cfs{display:inline-flex}
+.cutfb .cfs button,.cwstars button{appearance:none;-webkit-appearance:none;background:none;border:0;border-radius:0;box-shadow:none;min-width:0;min-height:0;width:auto;height:auto;margin:0;padding:0 1px;font-family:inherit;font-size:19px;line-height:1;color:color-mix(in srgb,var(--ink2) 38%,transparent);cursor:pointer;transition:color .1s,transform .1s}
+.cutfb .cfs:hover button,.cwstars:hover button{color:var(--terra)}
+.cutfb .cfs button:hover~button,.cwstars button:hover~button{color:color-mix(in srgb,var(--ink2) 38%,transparent)}
+.cutfb .cfs button.on,.cwstars button.on{color:var(--terra)}
+.cutfb .cfs button:hover,.cwstars button:hover{transform:scale(1.18)}
+.cutfb{justify-content:center}.cutfb .link{padding:0;font-size:12.5px}
+.cwstars{display:inline-flex;margin:2px 0 8px}.cwstars button{font-size:26px}
+.cutwish textarea{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:14px;padding:10px 14px;border-radius:8px;resize:vertical;min-height:84px}
+.cutwish textarea:focus{outline:none;border-color:var(--gc-action)}
+.cutdemo .cutcta{flex:0 0 auto;padding:7px 14px;font-size:12.5px;white-space:nowrap}
 .sep{border:none;border-top:1.5px dashed var(--line);margin:14px 0}
 /* un réglage = un intitulé, sa valeur (saisissable en mm) et sa réglette */
 .prm2{margin-bottom:12px}
@@ -4620,9 +4645,9 @@ const NAV = () => [
    s: state.route==='produit' ? D('← retour','← back')
                               : D('ajouter des formes','add shapes')},
   {id:'emporte',   t:D('Emporte-pièces','Cutters'), s:D('gabarits à découper','outlines to cut'), fx:D('emporte-pièces','cutters')},
-].map(n => n.id==='emporte' && !FEATURES.emporte && GC.teasers ? {...n, soon:'emporte'} : n)
+].map(n => n.id==='emporte' && !FEATURES.emporte && GC.teasers ? {...n, demo:true} : n)
  
- .filter(n => (n.id!=='catalogue' || FEATURES.catalogue) && (n.id!=='libre' || FEATURES.libre3d) && (n.id!=='emporte' || FEATURES.emporte || n.soon));
+ .filter(n => (n.id!=='catalogue' || FEATURES.catalogue) && (n.id!=='libre' || FEATURES.libre3d) && (n.id!=='emporte' || FEATURES.emporte || n.demo));
 /* ---------- Pied de page : ressources · à propos · contact · réseaux ----------
    Mêmes destinations que le footer du site (www.gabarits-ceramique.com), en
    anglais quand l'outil est en anglais. Le contact est une adresse, pas une page :
@@ -4749,7 +4774,6 @@ function accOpen(id){
   track('accueil_open',{ to:id, lang:state.lang });
   if(accPhoneSoon(id)) return showTeaser(id);   // sur téléphone, atelier libre et emporte-pièces sont « bientôt » : fenêtre « me prévenir »
   if(id==='tuto'){ if(draftTuto()){ track('tuto_open',{shape:state.draft.modelId, source:'accueil'}); return window.open(tutoURL(state.draft, draftTuto()),'_blank'); } return go('catalogue'); }
-  if(id==='emporte' && !FEATURES.emporte) return showTeaser('emporte');
   if(id==='avis'){ avisClick('accueil'); return askEvolution('accueil'); }
   if(id==='don'){ tipClick('accueil'); return window.open(BMAC_URL,'_blank'); }
   go(id);
@@ -4796,6 +4820,7 @@ function render(){
     let badge='';
     if(n.id==='carnet' && state.carnet.length) badge=`<span class="badge">${state.carnet.length}</span>`;
     if(n.soon) badge=`<span class="badge soon">${D('bientôt','soon')}</span>`;
+    else if(n.demo) badge=`<span class="badge soon">${D('démo','demo')}</span>`;
     if(n.id==='catalogue'){
       const nw = MODELS.filter(m=>inShop(m) && m.novelty && !owns(m.id)).length;
       if(nw) badge=`<span class="badge hot">${nw} ${D('nouv.','new')}</span>`;
@@ -5116,8 +5141,8 @@ function showMilestone(n){
    la newsletter avec son cadeau, précédée de ce qui arrive. Jamais bloquant. */
 const TEASERS = {
   emporte:    { t:D('Les emporte-pièces arrivent bientôt','Cutters are coming soon'),
-                p:D('13 formes (étoile, fleur, galet, cœur…), trous de suspension, plusieurs exemplaires par planche, SVG à l’échelle pour une découpeuse ou une imprimante 3D.',
-                    '13 shapes (star, flower, pebble, heart…), hanging holes, several copies per sheet, scale SVG for a cutting machine or a 3D printer.') },
+                p:D('14 formes (étoile, fleur, trèfle, galet, cœur…), trous de suspension, plusieurs exemplaires par planche, SVG à l’échelle pour une découpeuse ou une imprimante 3D. Avec l’abonnement.',
+                    '14 shapes (star, flower, clover, pebble, heart…), hanging holes, several copies per sheet, scale SVG for a cutting machine or a 3D printer. With the subscription.') },
   contenance: { t:D('La contenance arrive bientôt','Capacity is coming soon'),
                 p:D('Le volume de ta pièce en cl, recalculé à chaque cote, et la pièce réglée directement par sa contenance : « je veux 25 cl ».',
                     'Your piece’s volume in cl, recomputed at every change, and the piece set directly by its capacity: “I want 25 cl”.') },
@@ -5129,6 +5154,110 @@ const TEASERS = {
                     'Pieces that belong together, adjusted side by side: cup & saucer, bowl & plate, with a shared assembly sheet.') }
 };
 const SOON_TAG = () => `<span class="soontag">${D('bientôt','soon')}</span>`;
+/* ---- Emporte-pièces : suivi + inscription « forme verrouillée » (4/12) ----
+   Chaque clic sur une forme floutée part à PostHog (`cutter_locked_click`) ET dans la Sheet « Gabarits · emporte-pièces »
+   (onglet « Clics », sans email). La modale demande ensuite l'email (obligatoire) et, facultatif, la forme souhaitée :
+   onglet « Inscriptions ». Aucune newsletter : l'email ne sert qu'à prévenir de la sortie des emporte-pièces.
+   Script : v2/emporte-liste/apps-script.gs. En aperçu local, rien n'est écrit dans la vraie Sheet (tampon window.__gcEmporte). */
+const EMPORTE_URL = 'https://script.google.com/macros/s/AKfycbx0jCXD_nRgnLERSHZFXMLfsB3kMKJUg8GeTMmj26B65Z0TebLdBMk42IOwnb_GFLXqgw/exec';   // Sheet « Gabarits · emporte-pièces (clics et inscriptions) » (gabarits.ceramique@gmail.com), script v2/emporte-liste/apps-script.gs
+const CUT_VISIT = Math.random().toString(36).slice(2,10);
+function logEmporte(type, fields){
+  const body=Object.assign({ type, visite:CUT_VISIT, langue:state.lang, version:EDITION||'config', page:location.pathname }, fields);
+  if(!EMPORTE_URL || (!/(^|\.)gabarits-ceramique\.com$/.test(location.hostname) && !/[?&]survey=live\b/.test(location.search))){
+    (window.__gcEmporte=window.__gcEmporte||[]).push(body); return; }
+  try{ fetch(EMPORTE_URL, { method:'POST', mode:'no-cors', body:new URLSearchParams(body) }); }catch(e){}
+}
+/* propriétés communes des événements de l'emporte-pièces */
+function cutProps(c, extra){
+  c=c||state.cut||{};
+  return Object.assign({ shape:'emporte_'+c.shape, kind:'emporte', size_mm:Math.round(c.size||0), air:!!c.air, rim:!!c.rim,
+    copies:c.copies||1, demo:!FEATURES.emporte }, extra||{});
+}
+function cutterLockedClick(shape){
+  const nom=(CUT_SHAPES().find(s=>s.id===shape)||{}).t;
+  track('cutter_locked_click', { locked_shape:shape, demo:true, already_subscribed:!!lsGet('gabarits-cut-email') });
+  logEmporte('clic', { forme:shape });
+  askCutterWish(shape, nom?t(nom):shape);
+}
+function askCutterWish(shape, nom){
+  const dejaEmail=lsGet('gabarits-cut-email');
+  track('cutter_signup_shown', { locked_shape:shape, already_subscribed:!!dejaEmail });
+  const m=modal(`<div class="mh"><h3>${nom?D('Cette forme arrive avec l’abonnement','This shape is coming with the subscription'):D('Les autres formes arrivent avec l’abonnement','The other shapes are coming with the subscription')}</h3><button class="x" data-close aria-label="${D('Fermer','Close')}">×</button></div>
+    <div class="mb newsm cutwish" id="cwBody">
+      <p style="font-size:13.5px;line-height:1.55;margin:0 0 10px">${nom?D(`La forme <b>${esc(nom)}</b> et toutes les autres formes de l’emporte-pièces ne sont pas encore ouvertes : seul le <b>trèfle</b> est en démo. Dis-moi que ça t’intéresse et je te préviens à la sortie.`,
+        `The <b>${esc(nom)}</b> shape and all the other cutter shapes aren’t open yet: only the <b>clover</b> is a demo. Tell me you’re interested and I’ll let you know when they’re out.`)
+        :D('Seul le <b>trèfle</b> est en démo : les autres formes de l’emporte-pièces arrivent avec l’abonnement. Dis-moi que ça t’intéresse et je te préviens à la sortie.',
+        'Only the <b>clover</b> is a demo: the other cutter shapes come with the subscription. Tell me you’re interested and I’ll let you know when they’re out.')}</p>
+      <form id="cwForm" novalidate>
+        ${dejaEmail?`<p class="soonfine" style="margin:0 0 8px;width:100%">✓ ${D('Tu es déjà sur la liste : tu seras prévenu·e.','You’re already on the list: you’ll be told.')}</p>`
+          :`<label class="cwl">${D('Ton email','Your email')}<input type="email" id="cwEmail" placeholder="${D('ton@email.fr','you@email.com')}" autocomplete="email" required></label>`}
+        <label class="cwl"><span>${D('Quelle forme aimerais-tu y voir ? <i>(facultatif)</i>','Which shape would you like to see? <i>(optional)</i>')}</span>
+          <input type="text" id="cwWish" maxlength="120" placeholder="${D('ex. : un cœur, une tortue, une lettre…','e.g. a heart, a turtle, a letter…')}"></label>
+        <button class="btn" type="submit">${dejaEmail?D('Envoyer ma suggestion','Send my suggestion'):D('Me prévenir à la sortie','Tell me when it’s out')}</button>
+      </form>
+      <p class="soonfine" style="margin:8px 0 0">${D('Ton email sert uniquement à te prévenir de la sortie des emporte-pièces : pas de newsletter, pas de revente.','Your email is only used to tell you when the cutters are out: no newsletter, no resale.')}</p>
+      <div style="margin-top:8px"><button class="link" data-close style="padding-left:0">${D('Non merci','No thanks')}</button></div>
+    </div>`, {cls:'modal'});
+  m.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>track('cutter_signup_dismiss',{ locked_shape:shape })));
+  m.querySelector('#cwForm').onsubmit=e=>{
+    e.preventDefault();
+    const inp=m.querySelector('#cwEmail'), email=dejaEmail||(inp&&inp.value.trim())||'';
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ if(inp){ inp.focus(); inp.style.borderColor='var(--terra-d)'; } return; }
+    const wish=m.querySelector('#cwWish').value.trim().slice(0,120);
+    lsSet('gabarits-cut-email', email);
+    logEmporte('inscription', { email, forme:shape, souhait:wish });
+    track('cutter_signup_submit', { locked_shape:shape, wish_given:!!wish, wish, repeat:!!dejaEmail });
+    m.querySelector('#cwBody').innerHTML=`<h3 style="font-size:17px;margin:0 0 6px">${D('Merci, c’est noté !','Thanks, noted!')}</h3>
+      <p style="font-size:13.5px;line-height:1.55">${wish?D(`Je prends en compte ta suggestion (« ${esc(wish)} »). `,`I’ve noted your suggestion (“${esc(wish)}”). `):''}${D('Tu seras prévenu·e à la sortie des emporte-pièces. En attendant, le <b>trèfle</b> est à toi : règle sa taille et télécharge-le.','You’ll hear when the cutters are out. Meanwhile the <b>clover</b> is yours: set its size and download it.')}</p>
+      <div class="act"><button class="btn" data-close>${D('Retour au trèfle','Back to the clover')}</button></div>`;
+    m.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal());
+  };
+}
+/* ---- avis sur l'emporte-pièces : note de 1 à 5 + question ouverte « comment l'améliorer ? » (4/12) ----
+   Un seul bouton « Donner mon avis » au-dessus des boutons d'export : il ouvre une petite fenêtre (note en étoiles + question ouverte facultative).
+   Un clic sur une étoile envoie la note tout de suite (`cutter_rating` + onglet « Avis »), le commentaire complète la même ligne (une ligne par visite). */
+function cutFbHTML(){
+  return `<div class="cutfb" id="cutFb">${window.__cutRating?`<span>✓ ${D('Merci pour ton avis','Thanks for your feedback')}</span>`
+    :`<button class="link" type="button" id="cutFbOpen">${D('Donner mon avis','Give feedback')}</button>`}</div>`;
+}
+function wireCutFb(){
+  const o=$('#cutFbOpen'); if(o) o.onclick=()=>askCutFeedback(0, 'bouton');
+}
+function askCutFeedback(rating, from){
+  rating=rating||0;
+  const setRating=(n,first)=>{ window.__cutRating=n; if(!first) return;
+    track('cutter_rating', cutProps(state.cut,{rating:n, from})); logEmporte('avis', { note:n, commentaire:'' }); };
+  if(rating && from==='etoiles') setRating(rating,true);
+  track('cutter_feedback_open', { from, rating });
+  const m=modal(`<div class="mh"><h3>${D('Ton avis sur l’emporte-pièces','Your feedback on the cutter')}</h3><button class="x" data-close aria-label="${D('Fermer','Close')}">×</button></div>
+    <div class="mb newsm cutwish" id="cfBody">
+      <form id="cfForm" novalidate>
+        <span class="cwl">${D('Ta note','Your rating')}</span>
+        <div class="cwstars" id="cfStars" role="group">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" class="${n<=rating?'on':''}" aria-label="${n}/5">★</button>`).join('')}</div>
+        <label class="cwl"><span>${D('Comment pourrait-on l’améliorer ? <i>(facultatif)</i>','How could we improve it? <i>(optional)</i>')}</span>
+          <textarea id="cfText" maxlength="500" placeholder="${D('ex. : plus de formes, un réglage de l’épaisseur, une autre taille de papier…','e.g. more shapes, a thickness setting, another paper size…')}"></textarea></label>
+        <button class="btn" type="submit">${D('Envoyer','Send')}</button>
+      </form>
+      <p class="soonfine" style="margin:8px 0 0">${D('Anonyme : je lis tout, merci.','Anonymous: I read everything, thank you.')}</p>
+    </div>`, {cls:'modal'});
+  let note=rating;
+  m.querySelectorAll('#cfStars [data-n]').forEach(b=>b.onclick=()=>{
+    note=+b.dataset.n; m.querySelectorAll('#cfStars [data-n]').forEach(x=>x.classList.toggle('on',+x.dataset.n<=note));
+    if(note!==window.__cutRating) setRating(note,true); });
+  m.querySelector('#cfForm').onsubmit=e=>{
+    e.preventDefault();
+    const text=m.querySelector('#cfText').value.trim().slice(0,500);
+    if(!note && !text){ m.querySelector('#cfStars button').focus(); return; }
+    window.__cutRating=note||window.__cutRating||0;
+    logEmporte('avis', { note:note||'', commentaire:text });
+    track('cutter_feedback_submit', cutProps(state.cut,{ rating:note||0, comment_given:!!text, comment:text }));
+    m.querySelector('#cfBody').innerHTML=`<h3 style="font-size:17px;margin:0 0 6px">${D('Merci, c’est noté !','Thanks, noted!')}</h3>
+      <p style="font-size:13.5px;line-height:1.55">${D('Ton retour m’aide à choisir les prochaines évolutions de l’emporte-pièces.','Your feedback helps me decide what to improve next in the cutter.')}</p>
+      <div class="act"><button class="btn" data-close>${D('Fermer','Close')}</button></div>`;
+    m.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal());
+    const fb=$('#cutFb'); if(fb){ fb.outerHTML=cutFbHTML(); wireCutFb(); }
+  };
+}
 function showTeaser(k){
   const T=TEASERS[k]; if(!T) return;
   track('teaser_click', {feature:k});
@@ -12887,6 +13016,7 @@ const CUT_SHAPES = () => [
   {id:'fleur',   t:D('Fleur','Flower'),        p:['branches','branchLen']},
   {id:'feston',  t:D('Festonné','Scalloped'),  p:['branches','branchLen']},
   {id:'galet',   t:D('Galet','Pebble'),        p:['branches','branchLen','seed']},
+  {id:'trefle',  t:D('Trèfle','Clover'),       p:[]},   // 4/12 : la coupelle trèfle (épingle Pinterest « sans four »), lien ?forme=trefle
   {id:'coeur',   t:D('Cœur','Heart'),          p:[]},
   {id:'goutte',  t:D('Goutte','Teardrop'),     p:[]},
   {id:'feuille', t:D('Feuille','Leaf'),        p:['branchLen']}
@@ -12895,7 +13025,7 @@ const CUT_SHAPES = () => [
 const CUT_RATIO0 = {ovale:.68, rect:.68, arche:.8, losange:.72};
 const cutDef = c => CUT_SHAPES().find(s=>s.id===(c&&c.shape)) || CUT_SHAPES()[0];
 const cutHas = (c,k) => cutDef(c).p.includes(k);
-const cutName = c => `${D('Emporte-pièce','Cutter')} ${t(cutDef(c).t).toLowerCase()}`;
+const cutName = c => c&&c.shape==='trefle' ? D('Coupelle trèfle','Clover dish') : `${D('Emporte-pièce','Cutter')} ${t(cutDef(c).t).toLowerCase()}`;
 
 const ellipsePts = (a,b,N) => { const P=[]; N=N||180;
   for(let i=0;i<N;i++){ const th=2*Math.PI*i/N; P.push([a*Math.cos(th), b*Math.sin(th)]); } return P; };
@@ -12970,6 +13100,16 @@ function cutOuter(c){
       const A=len(.6), base=R-A; P=[];
       for(let i=0;i<360;i++){ const th=2*Math.PI*i/360;
         const rr=base+A*Math.pow(Math.abs(Math.cos(b*th/2)), .55);
+        P.push([rr*Math.cos(th), rr*Math.sin(th)]); }
+      break;
+    }
+    case 'trefle': {                                  // quatre lobes ronds : union de 4 cercles (r = .47 R), creux adoucis, centre plein
+      const r=R*.47, d=R-r, N=360, rh=[]; P=[];
+      for(let i=0;i<N;i++){ const th=2*Math.PI*i/N; let rho=0;
+        for(let k=0;k<4;k++){ const dt=th-k*Math.PI/2, sn=d*Math.sin(dt), q=r*r-sn*sn; if(q>=0) rho=Math.max(rho, d*Math.cos(dt)+Math.sqrt(q)); }
+        rh.push(rho); }
+      const W=6;                                        // moyenne glissante ±6° : arrondit les creux sans toucher les lobes
+      for(let i=0;i<N;i++){ let a=0; for(let k=-W;k<=W;k++) a+=rh[(i+k+N)%N]; const rr=a/(2*W+1), th=2*Math.PI*i/N;
         P.push([rr*Math.cos(th), rr*Math.sin(th)]); }
       break;
     }
@@ -13091,7 +13231,7 @@ function cutRecapVals(c){
   const n=cutPlan(c).sheets.length, F=cutStats(c), G=cutStats(gabCut(c));
   const copies=Math.max(1, c.copies|0 || 1);
   return {
-    cfdim:`${uNum(F.w)} × ${U(F.h)}`, cgdim:`${uNum(G.w)} × ${U(G.h)}`, cper:U(G.per),
+    cfdim:`${uNum(F.w)} × ${U(F.h)}`, cgdim:`${uNum(G.w)} × ${U(G.h)}`, cper:U(G.per), cbande:c.rim?`${uNum(G.per)} × ${U(Math.max(5,c.rimH||15)/(1-state.shrink))}`:'',
     choles:`${G.holes.length} · ${U(G.perAll-G.per)} ${D('de contour','of outline')}`,
     cargile:uMass(G.area/100*(c.thick/10)*CLAY_DENSITY),     // découpe crue : gabarit × plaque abaissée
     shr:`${Math.round(state.shrink*100)} %`, shk:`${fmt(100/(1-state.shrink))} %`,
@@ -13111,6 +13251,9 @@ function cutRecapHTML(c){
     rItem({id:'cper', k:D('Contour','Outline'), v:v.cper,
       det:`<p>${D('La longueur de bande à cintrer pour fabriquer l’emporte-pièce lui-même.',
                   'The length of strip to bend to make the cutter itself.')}</p>`}),
+    ...(c.rim ? [rItem({id:'cbande', k:D('Bande de rebord','Rim strip'), v:v.cbande,
+      det:`<p>${D('Longueur = tout le contour à découper ; hauteur = celle du rebord fini, agrandie du retrait. Une seule bande, à poser debout sur le bord.',
+                  'Length = the whole outline to cut; height = the finished rim, enlarged for shrinkage. One strip, to stand on the edge.')}</p>`})] : []),
     ...(G.holes.length ? [rItem({id:'choles', k:D('Perçages','Holes'), v:v.choles})] : []),
     rItem({id:'cargile', k:D('Argile par découpe','Clay per cut'), v:v.cargile, calc:true,
       det:`<p class="fml">${D(`surface du gabarit × plaque de ${U(c.thick)} × ${fmt(CLAY_DENSITY)} g/cm³`,
@@ -13153,6 +13296,7 @@ const CUT_PRM = {
   hole:     {min:0,  max:c=>Math.max(4, Math.round(c.size*0.6)),  kind:'mm'},
   hang:     {min:0,  max:20,  kind:'mm'},
   thick:    {min:2,  max:20,  kind:'mm'},
+  rimH:     {min:5,  max:60,  kind:'mm'},
   copies:   {min:1,  max:16,  kind:'int'}
 };
 const prmMax = (c,k) => typeof CUT_PRM[k].max==='function' ? CUT_PRM[k].max(c) : CUT_PRM[k].max;
@@ -13175,8 +13319,11 @@ function prmRow(c, k, lab){
   </div>`;
 }
 function viewEmporte(){
-  const c=state.cut, G=cutStats(gabCut(c)), fits = G.w<=PG.W && G.h+LBL<=PG.H;
-  const shapes=CUT_SHAPES();
+  const c=state.cut; if(c.rim && c.rimH==null) c.rimH=15;
+  if(!window.__cutViewed){ window.__cutViewed=1; track('cutter_view', cutProps(c)); }   // une fois par visite (l'écran se redessine à chaque réglage)
+  const G=cutStats(gabCut(c)), fits = G.w<=PG.W && G.h+LBL<=PG.H && !c.rim;   // avec la bande de rebord, une seule feuille ne suffit plus : le PDF
+  const demo=!FEATURES.emporte;   // en sortie : le trèfle est une démo ouverte, les autres formes sont floutées « bientôt » (elles viendront avec l'abonnement)
+  const shapes=demo ? [...CUT_SHAPES().filter(s=>s.id==='trefle'), ...CUT_SHAPES().filter(s=>s.id!=='trefle')] : CUT_SHAPES();
   const lenLab={etoile:D('Longueur des branches','Point length'),
     fleur:D('Profondeur des pétales','Petal depth'), feston:D('Profondeur des festons','Scallop depth'),
     galet:D('Irrégularité','Irregularity'), feuille:D('Renflement','Bulge')}[c.shape]||D('Longueur','Length');
@@ -13213,8 +13360,11 @@ function viewEmporte(){
           <div class="pbody">
             <div class="fgrp cclay" role="group" aria-label="${D('Terre','Clay')}"><span class="lvllab">${D('Terre','Clay')}</span>
               ${[[false,D('À cuire','Kiln-fired')],[true,D('Autodurcissante','Air-dry')]].map(([k,l])=>`<button class="chip${!!c.air===k?' on':''}" data-cclay="${k?1:0}" aria-pressed="${!!c.air===k}">${l}</button>`).join('')}</div>
-            <div class="cutgrid">${shapes.map(s=>`
-              <button class="cutsh${s.id===c.shape?' on':''}" data-cs="${s.id}">${cutThumb(s.id)}${t(s.t)}</button>`).join('')}</div>
+            
+            <div class="cutgrid">${shapes.map(s=>{ const lk=demo && s.id!=='trefle';
+              return `<button class="cutsh${s.id===c.shape?' on':''}${lk?' lock':''}" data-cs="${s.id}"${lk?` data-lock="1" aria-label="${esc(t(s.t))} · ${D('bientôt','soon')}"`:''}>${cutThumb(s.id)}${lk?`<span class="csl">${t(s.t)}</span>`:t(s.t)}</button>`; }).join('')}</div>
+            ${demo?`<div class="cutdemo"><span class="cdtx">${D('Démo : seul le trèfle est ouvert. Les autres formes arrivent bientôt, avec l’abonnement.','Demo: only the clover is open. The other shapes are coming soon, with the subscription.')}</span>
+              <button class="ghost cutcta" id="cutNotify" type="button">${D('Être prévenu·e','Notify me')}</button></div>`:''}
             ${prm('size',D('Taille hors-tout','Overall size'))}
             ${prm('ratio',D('Proportion h / l','Proportion h / w'))}
             ${cutHas(c,'sides')?prm('sides',D('Côtés','Sides')):''}
@@ -13227,6 +13377,11 @@ function viewEmporte(){
             ${prm('hole',D('Trou central Ø','Centre hole Ø'))}
             ${prm('hang',D('Trou de suspension Ø','Hanging hole Ø'))}
             ${prm('thick',D('Épaisseur de plaque','Slab thickness'))}
+            <hr class="sep">
+            <label class="cutrim"><input type="checkbox" id="cRim"${c.rim?' checked':''}><span><b>${D('Ajouter une bande de rebord','Add a rim strip')}</b></span></label>
+            ${c.rim?`${prm('rimH',D('Hauteur de la bande','Strip height'))}
+            <p class="cutrimnote">${D(`Une seule bande, aussi longue que tout le contour (${uNum(cutStats(gabCut(c)).per)} ${uLab()}) : on la pose debout sur le bord de la plaque et on la soude à la barbotine pour faire un rebord.`,
+              `A single strip as long as the whole outline (${uNum(cutStats(gabCut(c)).per)} ${uLab()}): stand it on the edge of the slab and join it with slip to make a rim.`)}</p>`:''}
           </div>
         </div>
         <div class="panel${state.fold.recapc?' closed':''}">
@@ -13239,7 +13394,8 @@ function viewEmporte(){
               : `<span class="sp"><span class="tagsm">${D('finie → à découper','finished → to cut')}</span></span>`}</div>
           <div class="pbody" id="cutrecap">${cutRecapHTML(c)}</div>
         </div>
-        <div class="act actbar">
+        <div class="act actbar cutbar">
+          ${cutFbHTML()}
           <button class="ghost svgb" id="cSvg" title="${D('Exporter en SVG','Export as SVG')}">SVG</button>
           <button class="ghost" id="cPrint"${fits?'':' disabled'}>${D('Imprimer 1:1','Print 1:1')}</button>
           <button class="btn" id="cExport">${D('Télécharger le PDF','Download the PDF')}</button>
@@ -13255,8 +13411,11 @@ function viewEmporte(){
   $('#page').querySelectorAll('[data-fold]').forEach(b=>b.onclick=()=>{
     state.fold[b.dataset.fold]=!state.fold[b.dataset.fold]; persist(); viewEmporte();
   });
-  $('#page').querySelectorAll('[data-cclay]').forEach(b=>b.onclick=()=>{ state.cut.air=b.dataset.cclay==='1'; persist(); viewEmporte(); });
+  $('#page').querySelectorAll('[data-cclay]').forEach(b=>b.onclick=()=>{ state.cut.air=b.dataset.cclay==='1'; track('cutter_param', cutProps(state.cut,{param:'clay'})); persist(); viewEmporte(); });
+  wireCutFb();
+  $('#cutNotify')?.addEventListener('click',()=>{ track('cutter_cta_click',{from:'demo_banner'}); askCutterWish('', ''); });
   $('#page').querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>{
+    if(b.dataset.lock) return cutterLockedClick(b.dataset.cs);
     state.cut.shape=b.dataset.cs;
     state.cut.ratio=CUT_RATIO0[b.dataset.cs]||1;   // la proportion qui rend la forme reconnaissable
     persist(); viewEmporte();
@@ -13278,17 +13437,18 @@ function viewEmporte(){
     const k=inp.dataset.c, P=CUT_PRM[k]; if(!P) return;
     if(inp.type==='range'){
       inp.oninput=()=>{ setPrm(k, P.kind==='pct' ? +inp.value/100 : +inp.value); syncBox(k); refresh(); };
-      inp.onchange=()=>{ persist(); viewEmporte(); };
+      inp.onchange=()=>{ track('cutter_param', cutProps(state.cut,{param:k})); persist(); viewEmporte(); };
     }else{
       inp.onchange=()=>{ const raw=parseFloat(String(inp.value).replace(',','.'));
         if(isFinite(raw)) setPrm(k, P.kind==='mm' ? uMm(raw) : raw);
-        persist(); viewEmporte(); };
+        track('cutter_param', cutProps(state.cut,{param:k})); persist(); viewEmporte(); };
     }
   });
   $('#cshrink').oninput=e=>{ state.shrink=e.target.value/100; refresh(); };
   $('#cshrink').onchange=()=>{ persist(); viewEmporte(); };
   $('#cpapersw').onclick=e=>{ const b=e.target.closest('[data-p]'); if(!b||b.dataset.p===state.paper) return;
     applyPaper(b.dataset.p); persist(); viewEmporte(); };
+  $('#cRim').onchange=e=>{ state.cut.rim=e.target.checked; if(state.cut.rim && state.cut.rimH==null) state.cut.rimH=15; track('cutter_param', cutProps(state.cut,{param:'rim'})); persist(); viewEmporte(); };
   $('#kNew').onclick=newCutter;
   $('#kRename').onclick=renameCutter;
   $('#kSave').onclick=()=>saveCutter();
@@ -13308,14 +13468,20 @@ function cutPlan(c){
     fini:{ desc:`${uNum(F.w)} × ${U(F.h)}` } };
   const copies=Math.max(1, Math.min(16, c.copies|0 || 1));
   const list=Array.from({length:copies},(_,i)=>({...it, tag:copies>1?`EP${i+1}`:'EP'}));
+  if(c.rim){                                      // la bande de rebord : une seule bande, longue comme le contour à découper, haute de rimH finie (agrandie du retrait comme le reste)
+    const k=1/(1-state.shrink), L=G.per, hh=Math.max(5, c.rimH||15)*k;
+    list.push({ tag:'B', count:1, rot:0, g:geomOf({kind:'bande', w:L, hh}),
+      q:{ name:D('Bande de rebord','Rim strip'), desc:`${uNum(L)} × ${U(hh)}` },
+      fini:{ desc:`${uNum(F.per)} × ${U(Math.max(5, c.rimH||15))}` } });
+  }
   const sheets=packTemplates(list);
-  if(copies===1 && sheets.length===1 && sheets[0].kind==='flat'){   // un seul exemplaire qui tient : centré, comme avant
+  if(copies===1 && !c.rim && sheets.length===1 && sheets[0].kind==='flat'){   // un seul exemplaire qui tient : centré, comme avant
     const e=sheets[0].items[0]; e.x=Math.max(0, Math.floor((PG.W-e.M.fw)/2));
   }
   return {sheets};
 }
 function printCutter(c){
-  lastExportId=null; track('export_print', {shape:'emporte_'+c.shape, kind:'emporte', paper:state.paper});
+  lastExportId=null; track('export_print', cutProps(c,{paper:state.paper}));
   const G=cutStats(gabCut(c)), F=cutStats(c);
   let ps=$('#pagesize');
   if(!ps){ ps=document.createElement('style'); ps.id='pagesize'; document.head.appendChild(ps); }
@@ -13344,7 +13510,7 @@ function printCutter(c){
 }
 async function exportCutterPDF(c){
   if(pdfBusy) return;
-  lastExportId=null; track('export_pdf', {shape:'emporte_'+c.shape, kind:'emporte', paper:state.paper, fix:printFix()}); queueAfterExport(1400);
+  lastExportId=null; track('export_pdf', cutProps(c,{paper:state.paper, fix:printFix()})); queueAfterExport(1400);
   pdfBusy=true; const ui=pdfBtn();
   try{
     if(!await ensurePdfLibs()){ toast(D('Impossible de charger la librairie PDF : vérifie la connexion','Could not load the PDF library: check your connection')); return; }
@@ -13371,10 +13537,10 @@ async function exportCutterPDF(c){
    Le carnet accueille aussi les emporte-pièces : une entrée porte
    kind:'cut' et ses paramètres, au lieu des parties d'une pièce.
    --------------------------------------------------------------- */
-const cutAuto  = c => `${t(cutDef(c).t)} ${uNum(c.size)} ${uLab()}`;
+const cutAuto  = c => `${c.shape==='trefle'?D('Coupelle trèfle','Clover dish'):t(cutDef(c).t)} ${uNum(c.size)} ${uLab()}`;
 const cutLabel = c => c.name || cutAuto(c);
 function saveCutter(asNew){
-  track('piece_saved', {shape:'emporte_'+state.cut.shape, kind:'emporte'});
+  track('piece_saved', cutProps(state.cut,{mise_a_jour:!asNew && !!state.cut.savedId}));
   const c=state.cut;
   const entry={ id:(!asNew&&c.savedId)||uid(), kind:'cut', name:cutLabel(c),
     cut:{...c, name:cutLabel(c), savedId:undefined}, updated:Date.now() };
@@ -13398,7 +13564,7 @@ function renameCutter(){
   inp.onkeydown=e=>{ if(e.key==='Enter') ok(); };
 }
 function newCutter(){
-  state.cut={shape:'etoile', size:80, sides:6, branches:6, branchLen:18, round:4,
+  state.cut={shape:FEATURES.emporte?'etoile':'trefle', size:FEATURES.emporte?80:130, sides:6, branches:FEATURES.emporte?6:4, branchLen:18, round:4,
              ratio:1, rot:0, seed:7, hole:0, hang:0, copies:1, thick:5};
   persist(); viewEmporte(); toast(D('Nouvel emporte-pièce','New cutter'));
 }
@@ -13522,7 +13688,7 @@ function exportPieceSVG(st, nu){
   setTimeout(()=>URL.revokeObjectURL(url), 60000);
 }
 function exportCutterSVG(c, nu){
-  lastExportId=null; track('export_svg', {shape:'emporte_'+c.shape, kind:'emporte', variante:nu?'contour':'cotes'}); queueAfterExport(600);
+  lastExportId=null; track('export_svg', cutProps(c,{variante:nu?'contour':'cotes'})); queueAfterExport(600);
   const blob=new Blob([cutSVGDoc(c,nu)], {type:'image/svg+xml;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const slug=(cutLabel(c)||'emporte-piece').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
@@ -14112,7 +14278,10 @@ function readUrl(){
     const k=raw.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z-]/g,'');
     const id=SHAPE_ALIASES[k.replace(/-/g,'')] || (model(k)&&!model(k).extra ? k : k.replace(/-/g,''));   // les alias de la V1 d'abord : ?forme=mug → Tasse & mug
     const m=model(id);
-    if(m && shown(m) && owns(m.id)){ state.draft=newDraft(m); state.route='atelier'; state.tab='volume';
+    if(/^(trefle|clover|coupelletrefle|cloverdish)$/.test(k.replace(/-/g,''))){      // la coupelle trèfle : le gabarit gratuit de l'épingle « sans four », ouvert dans l'outil de découpe (même en sortie, où le reste des emporte-pièces est « bientôt »)
+      state.cut={shape:'trefle', size:130, sides:6, branches:4, branchLen:18, round:4, ratio:1, rot:0, seed:7, hole:0, hang:0, copies:1, thick:5, air:true};
+      state.route='emporte'; res.shape='trefle'; track('shape_selected', {shape:'emporte_trefle', source:'url'}); }
+    else if(m && shown(m) && owns(m.id)){ state.draft=newDraft(m); state.route='atelier'; state.tab='volume';
       res.shape=id; track('shape_selected', {shape:id, source:'url'}); }
     else if(m && inShop(m)){ state.route='produit'; state.productId=m.id; res.shape=id;
       /* lien d'un article du site : ?utm_source=blog&utm_medium=article&utm_campaign=<slug> → source « article_<slug> »
