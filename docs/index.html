@@ -1105,6 +1105,12 @@ body.da-epure .lsCard{border:1px solid var(--line);border-radius:8px}body.da-epu
 .prm2 input[type=range]{display:block;width:100%;accent-color:var(--terra)}
 .cutstage{padding:10px}
 .cutstage svg{display:block;width:100%;height:auto;max-height:min(54vh,470px)}
+/* Emporte-pièces : l'aperçu suit le défilement (la colonne de réglages est plus haute que la fenêtre).
+   Sous la barre du haut collante ; le dessin est borné pour que le panneau tienne toujours dans la fenêtre. */
+@media (min-width:1081px){
+  .acols>.panel.cutprevp{position:sticky;top:calc(var(--tbh,58px) + 16px);align-self:start}
+  .cutprevp .cutstage svg{max-height:max(200px,min(54vh,470px,calc(100vh - var(--tbh,58px) - 230px)))}
+}
 .act{display:flex;gap:8px;flex-wrap:wrap}
 .act .btn,.act .ghost{flex:1;min-width:120px;text-align:center}
 .photo{position:relative;border-radius:3px;overflow:hidden;border:1.5px dashed var(--line);min-height:320px;
@@ -1895,6 +1901,13 @@ body.sb-rail .navpay{display:none}
 main.homemode .page{max-width:none;padding:10px 14px 14px}
 main.homemode .appfoot{display:none}
 #accHost{height:calc(100vh - var(--tbh,58px) - 26px);min-height:520px}
+/* Accueil sur ordinateur : la barre sidebar suffit, le bandeau « Accueil » est retiré pour gagner de la hauteur
+   (sur mobile il reste : il porte le burger). --tbh retombe à 0 pour que la scène prenne toute la fenêtre. */
+@media (min-width:1081px){
+  main.homemode #topbar{display:none}
+  main.homemode{--tbh:0px}
+  main.homemode #accHost{height:calc(100vh - 28px)}
+}
 @media (max-width:860px){ #accHost{height:auto;min-height:0} main.homemode .page{padding:12px 14px 28px} }
 </style>
 <!-- ===================== Référencement (SEO + IA) =====================
@@ -13319,6 +13332,11 @@ function prmRow(c, k, lab){
   </div>`;
 }
 function viewEmporte(){
+  /* En sortie (démo) seul le trèfle est ouvert : si l'état gardé (réglages précédents, pièce du carnet, valeur par défaut)
+     pointe une forme verrouillée, on retombe sur le trèfle. Une pièce enregistrée n'est pas écrasée : on détache la copie de travail. */
+  if(!FEATURES.emporte && state.cut.shape!=='trefle'){
+    state.cut={shape:'trefle', size:130, sides:6, branches:4, branchLen:18, round:4, ratio:1, rot:0, seed:7, hole:0, hang:0, copies:1, thick:5, air:!!state.cut.air};
+    persist(); }
   const c=state.cut; if(c.rim && c.rimH==null) c.rimH=15;
   if(!window.__cutViewed){ window.__cutViewed=1; track('cutter_view', cutProps(c)); }   // une fois par visite (l'écran se redessine à chaque réglage)
   const G=cutStats(gabCut(c)), fits = G.w<=PG.W && G.h+LBL<=PG.H && !c.rim;   // avec la bande de rebord, une seule feuille ne suffit plus : le PDF
@@ -13336,7 +13354,7 @@ function viewEmporte(){
      <button class="btn sm" id="kSave">${c.savedId?D('Enregistrer','Save'):D('Enregistrer dans le carnet','Save to shape book')}</button>`);
   $('#page').innerHTML=`
     <div class="acols">
-      <div class="panel">
+      <div class="panel cutprevp">
         <div class="ph"><h3>${D('Aperçu','Preview')}</h3>
           <span class="sp tagsm">${D('plein : fini · pointillé : à découper','solid: finished · dashed: to cut')}</span></div>
         <div class="pbody">
