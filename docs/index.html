@@ -2562,7 +2562,7 @@ if(PH_LIVE){
        parcours à l'écran est enregistré, sur 1 session sur 5 (quota gratuit PostHog : 5 000/mois). */
     session_recording:{ maskAllInputs:true, maskTextSelector:'[data-ph-mask]', recordBody:false, recordHeaders:false },
     enable_recording_console_log:false,
-    loaded:ph=>{ try{ ph.register(Object.assign({ app:'v2', edition:(typeof EDITION!=='undefined'&&EDITION)||'config' }, window.AB_NAV?{ab_nav:window.AB_NAV}:{}));
+    loaded:ph=>{ try{ ph.register({ app:'v2', edition:(typeof EDITION!=='undefined'&&EDITION)||'config' });
                       if(!PH_LOCAL && Math.random()<0.2) ph.startSessionRecording(); }catch(e){} } },
     PH_LOCAL ? { api_host:location.origin+'/__posthog', disable_compression:true,
                  before_send:ev=>{ window.__phSent.push([ev.event, ev.properties]); return ev; } } : {})); }catch(e){} };
@@ -2571,9 +2571,8 @@ if(PH_LIVE){
 const trackQueue=[]; let trackTimer=null, trackTries=0;
 function track(event, props){
   props=Object.assign({ app:'v2', edition:(typeof EDITION!=='undefined'&&EDITION)||'config' }, props||{});
-  /* test A/B de la navigation mobile (23/11) : la variante et le temps écoulé accompagnent TOUS les événements */
-  try{ if(window.AB_NAV){ props.ab_nav=window.AB_NAV; if(window.AB_FORCED) props.ab_forced=1; }
-       props.since_load_s=Math.round(performance.now()/100)/10; }catch(e){}
+  /* le temps écoulé depuis le chargement accompagne TOUS les événements */
+  try{ props.since_load_s=Math.round(performance.now()/100)/10; }catch(e){}
   window.__gcEvents.push([event, props]);
   if(!PH_LIVE) return;
   try{
@@ -5799,22 +5798,13 @@ const closeModal = () => {
    visiteur ne change pas d'interface d'une visite à l'autre. PostHog tourne sans cookie (persistence:'memory') : une visite
    = une unité d'analyse ; une personne qui revient reste dans son groupe. Tous les événements portent ab_nav + since_load_s.
    ?ab=tabbar|burger force une variante (non gardée, ab_forced=1) ; ?promo=… désactive le test (comparaison manuelle). */
-const AB_NAV_KEY = 'gabarits-ab-nav';
-(function(){
-  try{
-    if(/[?&]promo\b/.test(location.search) || !matchMedia('(max-width:860px)').matches) return;
-    const f=(location.search.match(/[?&]ab=(tabbar|burger)\b/)||[])[1];
-    let v=f||lsGet(AB_NAV_KEY), returning=!!(!f && (v==='tabbar'||v==='burger'));
-    if(v!=='tabbar' && v!=='burger'){ v=(crypto.getRandomValues(new Uint8Array(1))[0]&1)?'tabbar':'burger'; }
-    if(!f) lsSet(AB_NAV_KEY, v);
-    window.AB_NAV=v; if(f) window.AB_FORCED=1;
-    track('ab_exposed',{ returning, vw:innerWidth, vh:innerHeight, route:null });
-  }catch(e){}
-})();
+/* TEST TERMINÉ — barre du bas retenue pour tous les téléphones (clics « acheter », exports et fiches équivalents entre les deux
+   variantes, la barre donne en plus un accès direct au catalogue). Tirage 50/50, ?ab= et événement ab_exposed retirés ; on nettoie
+   seulement la variante gardée par le test dans le navigateur. Doc : v2/AB-NAV-MOBILE.md. */
+try{ localStorage.removeItem('gabarits-ab-nav'); }catch(e){}
 let navVia=null;   // d'où vient le dernier changement d'écran : tabbar | drawer | sidebar | other
 const PROMO_ALL = ['shelf','export','nav','chip','tabbar','merci','pdf'];
-const PROMO_DEFAULT = window.AB_NAV==='burger' ? ['shelf','nav','merci','pdf']
-                                              : ['shelf','nav','tabbar','merci','pdf'];   // en ligne depuis le 14/11 (tabbar : test A/B 24/11, mobile) ; carte 'export' retirée le 29/11 (1 clic / 285, bilan J+20) ; ?promo=none les éteint, ?promo=… en choisit (?promo=export la rejoue)
+const PROMO_DEFAULT = ['shelf','nav','tabbar','merci','pdf'];   // en ligne depuis le 14/11 (tabbar : retenue pour tous les téléphones après le test A/B 24/11→9/12) ; carte 'export' retirée le 29/11 (1 clic / 285, bilan J+20) ; ?promo=none les éteint, ?promo=… en choisit (?promo=export la rejoue)
 const PROMO_DBG = /[?&]promo\b/.test(location.search);
 const PROMO = new Set((()=>{ const v=(location.search.match(/[?&]promo=([^&]*)/)||[])[1];
   if(v==null) return PROMO_DEFAULT; if(v==='all') return PROMO_ALL; return v.split(',').filter(k=>PROMO_ALL.includes(k)); })());
