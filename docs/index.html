@@ -1909,6 +1909,106 @@ main.homemode .appfoot{display:none}
   main.homemode #accHost{height:calc(100vh - 28px)}
 }
 @media (max-width:860px){ #accHost{height:auto;min-height:0} main.homemode .page{padding:12px 14px 28px} }
+/* ===================== revue UX / CRO (27/12) : un bloc par changement, chacun s'éteint seul (body.ux-<clé>) ===================== */
+/* 3 · choisir sa forme dès l'arrivée */
+.uxgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.uxshape{display:grid;justify-items:center;gap:4px;padding:8px 6px 10px;border:1.5px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;line-height:1.2;cursor:pointer;text-align:center}
+.uxshape:hover,.uxshape:focus-visible{border-color:var(--ink);background:var(--wash)}
+.uxshape svg{display:block;width:100%;height:auto;max-height:74px}
+.uxfoot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:12px}
+.uxfoot .link{min-height:44px;font-size:13px}
+.uxpickm .mb>p{margin:0 0 12px;font-size:14px;line-height:1.45;color:var(--ink2)}
+.uxstart{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;margin-top:12px;padding:10px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
+.uxstart h3{font-size:17px;max-width:7em;line-height:1.15;margin:0}
+.uxstart .uxgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.uxstart .uxshape{grid-template-columns:auto auto;align-items:center;justify-content:center;gap:8px;padding:4px 6px;font-size:13px;text-align:left}
+.uxstart .uxshape svg{width:40px;height:40px}
+.uxstart .uxshape{column-gap:4px}
+.uxstart .art{display:none}
+.uxstart .uxshape span::first-letter{text-transform:uppercase}
+.uxstart .link{font-size:13px;white-space:nowrap}
+main.homemode .uxstart~*{display:none}
+@media (min-width:861px){ body.ux-arrivee main.homemode #accHost{height:calc(100vh - var(--tbh,58px) - 26px - 88px);min-height:440px} }
+@media (min-width:1081px){ body.ux-arrivee main.homemode #accHost{height:calc(100vh - 28px - 92px)} }
+@media (max-width:1180px){ .uxstart{grid-template-columns:minmax(0,1fr) auto} .uxstart .uxgrid{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr))} .uxstart h3{max-width:none} body.ux-arrivee main.homemode #accHost{min-height:440px} }
+@media (max-width:860px){ .uxstart{margin:0 0 12px;padding:12px} .uxstart .uxshape{grid-template-columns:1fr;justify-items:center;text-align:center} body.ux-arrivee main.homemode #accHost{min-height:0} }
+/* 2 · fiche : l'essentiel en haut */
+.fv2-has{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;font-weight:600;color:var(--ink)}
+.fv2-has li{display:flex;align-items:center;gap:7px}
+.fv2-has li::before{content:"";flex:none;width:11px;height:6px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg) translate(1px,-2px)}
+.fv2-try{width:100%;padding:11px 18px;font-size:15px;min-height:46px}
+.fv2-buy{position:relative}
+.fv2-share{position:absolute;right:0;top:-3px;border:0;background:none;padding:4px 2px;font:inherit;font-size:13px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.fv2-share::after{content:"";position:absolute;inset:-8px}
+.fv2-share:hover{color:var(--ink)}
+body.ux-retour .fv2-chips{padding-right:84px}
+.fv2-fold{border:1.5px solid var(--line);border-radius:3px;background:var(--card);margin-top:14px}
+.fv2-buy .fv2-fold{margin-top:0}
+.fv2-fold>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:0 14px;font-weight:600;font-size:14.5px}
+.fv2-fold>summary::-webkit-details-marker{display:none}
+.fv2-fold>summary::after{content:"+";font-family:var(--gc-font-cotes);color:var(--terra)}
+.fv2-fold[open]>summary::after{content:"–"}
+.fv2-fold>.in{padding:0 14px 14px}
+.fv2-fold .fv2-flow{border:0;padding:0}
+@media (max-width:860px){
+  body.ux-fiche .fv2-hero{gap:14px}
+  body.ux-fiche .fv2-buy{gap:12px}
+  body.ux-fiche .fv2-cta .btn[data-buy="hero"],body.ux-fiche .fv2-cta .btn[data-buy="hero"]+.fv2-cta-sub{display:none}   /* « Acheter » est déjà dans la barre fixe */
+  body.ux-fiche .fv2-end{display:none}
+  body.ux-fiche .fv2-s{margin-top:34px}
+  body.ux-fiche .fv2-card{padding:12px 14px}
+  body.ux-fiche .fv2-thumbs{display:none}   /* les flèches et le compteur suffisent */
+  body.ux-fiche .fv2-promise{font-size:15px;line-height:1.4}
+  body.ux-fiche .fv2-chips .pill:nth-child(3){display:none}   /* la terre est dans les questions */
+  body.ux-fiche .fv2-chips .pill.air{display:inline-block}
+  body.ux-fiche .fv2-has{font-size:13.5px;gap:5px 14px}
+}
+/* 7 · catalogue : la suite des « bientôt » à la demande */
+.uxmore{display:block;margin:14px auto 6px;min-height:44px;padding:0 20px}
+/* 8 · un seul bouton vert plein dans l'atelier : le PDF */
+/* 10 · cibles tactiles de 44 px */
+@media (max-width:860px){
+  body.ux-tactile :is(.ghost.sm,.btn.sm,.cattab,.tab,.chip,.navb,.shmore,.search,#langsw button,.tourbtn){min-height:44px}
+  body.ux-tactile .stage .viewbtns{gap:4px}
+  body.ux-tactile .stage .viewbtns button{width:44px;height:44px;font-size:17px}
+  body.ux-tactile .stage .viewbtns svg{width:20px;height:20px;margin:auto}
+  body.ux-tactile #stage{padding-top:60px}
+  body.ux-tactile .unitsw button{min-height:44px;min-width:44px;font-size:13px;padding:0 12px}
+  body.ux-tactile .drow{grid-template-columns:20px 1fr 84px 84px}
+  body.ux-tactile .drow .num{min-height:44px}
+  body.ux-tactile .drow .num input{min-height:40px}
+  body.ux-tactile .burger{min-width:44px;min-height:44px;justify-content:center;align-items:center}
+  body.ux-tactile :is(.mh .x,.drawerx){min-width:44px;min-height:44px}
+  body.ux-tactile .infodot{position:relative}
+  body.ux-tactile .infodot::after{content:"";position:absolute;inset:-11px}
+  body.ux-tactile .link{min-height:44px}
+  body.ux-tactile .afl,body.ux-tactile .afcol a{min-height:40px;display:flex;align-items:center}
+  body.ux-tactile .phnav{width:44px;height:44px}
+  body.ux-tactile :is(#aPrint,#aSvg,#bkLoad,.pall,.afbase a,.afbase button){min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  body.ux-tactile .afbase :is(a,button){padding:0 4px}
+  body.ux-tactile .fv2 details:not(.fv2-fold)>summary{min-height:44px;align-items:center}
+  body.ux-tactile .fv2 details.fv2-more>summary{display:inline-flex}
+  body.ux-tactile :is(.fold,.rk,.rpivb){position:relative}
+  body.ux-tactile :is(.fold,.rk,.rpivb)::after{content:"";position:absolute;inset:-8px}
+}
+/* panneau de revue : localhost seulement */
+#uxrev{position:fixed;left:12px;bottom:12px;z-index:400;font-size:13px;color:#F4F2E8}
+#uxrev button,#uxrev a{font:inherit;color:inherit}
+#uxrev .pill0{background:#23271F;border:0;border-radius:22px;padding:0 16px;min-height:44px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+#uxrev .box{width:min(430px,calc(100vw - 24px));max-height:min(74vh,640px);overflow:auto;background:#23271F;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.35);padding:14px}
+#uxrev .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}#uxrev .hd b{flex:1;font-size:15px}
+#uxrev .hd button{background:none;border:1px solid #565A4D;border-radius:6px;min-height:36px;padding:0 10px;cursor:pointer}
+#uxrev .r{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:4px 8px;align-items:center;padding:10px 0;border-top:1px solid #3d4238}
+#uxrev .r .no{font-family:var(--gc-font-cotes);color:#8FBFAA}
+#uxrev .r .tt{font-weight:600}
+#uxrev .r .ds{grid-column:2/-1;color:#c9cbbd;font-size:12px;line-height:1.4}
+#uxrev .r .do{grid-column:2/-1;display:flex;gap:6px;flex-wrap:wrap}
+#uxrev .sg{display:inline-flex;border:1px solid #565A4D;border-radius:6px;overflow:hidden}
+#uxrev .sg button,#uxrev .do>button{background:none;border:0;min-height:34px;padding:0 10px;cursor:pointer}
+#uxrev .do>button{border:1px solid #565A4D;border-radius:6px}
+#uxrev .sg button.on,#uxrev .do>button.on{background:#8FBFAA;color:#23271F}
+@media (max-width:860px){ #uxrev{bottom:auto;top:4px;left:auto;right:8px} #uxrev .pill0{min-height:34px;padding:0 12px;font-size:12px;opacity:.92} }
+@media print{ #uxrev{display:none} }
 </style>
 <!-- ===================== Référencement (SEO + IA) =====================
      Version FR en dur ; le script ci-dessous bascule titre, description et canonical
@@ -2554,7 +2654,7 @@ window.__gcEvents = [];
 if(PH_LIVE){
   const ph=document.createElement('script');
   ph.src='https://eu-assets.i.posthog.com/static/array.js';
-  ph.onload=()=>{ try{ posthog.init(PH_KEY, Object.assign({ api_host:'https://eu.i.posthog.com', defaults:'2026-05-30',
+  ph.onload=()=>{ try{ posthog.init(PH_KEY, Object.assign({ api_host:'https://eu.i.posthog.com', defaults:'2026-05-30', capture_pageview:true,
     persistence:'memory', person_profiles:'never', disable_session_recording:true, disable_surveys:true,
     property_denylist:['$ip','$initial_referrer','$initial_referring_domain'],
     /* replays anonymisés, sans bandeau : tous les champs de saisie sont masqués (email, clé de
@@ -2643,6 +2743,24 @@ const FEATURES = Object.assign({
   visite:true       // visite guidée (bouton « ? Visite guidée » ; lancée seule si GC_CONFIG.tourAuto)
 }, BETA && GC_FIXED ? {} : (GC.features||{}));
 { const qa=(location.search.match(/[?&]accueil=([01])(&|$)/)||[])[1]; if(qa) FEATURES.accueil = qa==='1'; }
+/* ===================== revue UX / CRO (27/12) =====================
+   Chaque changement est un réglage : UX.has('fiche')… Tous allumés sur cette branche. En local, le panneau « Revue »
+   (en bas à gauche, en haut à droite sur téléphone) les bascule un par un ; ?ux=none|all|fiche,retour en choisit. */
+const UX_KEYS = ['fiche','arrivee','retour','confiance','catalogue','boutons','cote','tactile','pastille','langue'];
+const UX_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const UX = new Set((()=>{ if(!UX_LOCAL) return UX_KEYS;
+  const q=(location.search.match(/[?&]ux=([^&]*)/)||[])[1];
+  if(q) return q==='all' ? UX_KEYS : q==='none' ? [] : q.split(',').filter(k=>UX_KEYS.includes(k));
+  let off=[]; try{ off=JSON.parse(localStorage.getItem('gc-ux-off'))||[]; }catch(e){}
+  return UX_KEYS.filter(k=>!off.includes(k)); })());
+const uxBody = () => UX_KEYS.forEach(k=>document.body.classList.toggle('ux-'+k, UX.has(k)));
+/* pages légales : le lien n'apparaît en ligne qu'une fois la page publiée (LEGAL_LIVE) ; en local il ouvre le brouillon */
+const LEGAL_LIVE = false;
+const cgvUrl = () => UX_LOCAL ? 'legal/cgv.html' : LEGAL_CGV;
+const showCgv = () => UX.has('confiance') && (UX_LOCAL || LEGAL_LIVE);
+/** pastille « nouveautés » : le même compte partout (menu, accueil, barre du bas) = pièces en vente que tu n'as pas */
+const shopCount = () => UX.has('pastille') ? MODELS.filter(m=>inShop(m) && !m.soonOnly && m.price>0 && !owns(m.id)).length
+                                           : MODELS.filter(m=>inShop(m) && m.novelty && !owns(m.id)).length;
 const ONLY = !BETA && Array.isArray(GC.only) && GC.only.length ? GC.only : null;
 const HIDE = !BETA && Array.isArray(GC.hide) ? GC.hide : [];
 const shown = m => !!m && !m.retire && !m.soonOnly && (!ONLY || ONLY.includes(m.id)) && (FEATURES.lots || !m.parts) && !HIDE.includes(m.id);
@@ -3919,7 +4037,7 @@ function buildSVG(dm, opt){
   /* La cote de hauteur se pose à droite de tout, anse comprise : sa place est
      réservée en px, sinon « H 66 » sortait du cadre ou passait sous l'anse. */
   const dimTxt=`H ${uNum(Ht)} ${uLab()}`;
-  const padR = pad + (o.dimline && !expl ? 16+7+dimTxt.length*5.6+4 : 0);
+  const dFs=dimFs(o), padR = pad + (o.dimline && !expl ? dimPad(dimTxt,dFs) : 0);
   let wx0=-Dm/2-earW*0.15;
   const kk=ratioOf(dm);
   // talon (bol-tasse) : une rondelle sous le fond, en retrait
@@ -4107,7 +4225,7 @@ function buildSVG(dm, opt){
     s+=`<line x1="${dx}" y1="${y1}" x2="${dx}" y2="${y2}" stroke="${P.thin}" stroke-width=".8"/>`;
     s+=`<line x1="${dx-4}" y1="${y1}" x2="${dx+4}" y2="${y1}" stroke="${P.thin}" stroke-width=".8"/>`;
     s+=`<line x1="${dx-4}" y1="${y2}" x2="${dx+4}" y2="${y2}" stroke="${P.thin}" stroke-width=".8"/>`;
-    s+=`<text x="${dx+7}" y="${(y1+y2)/2}" style="font-size:9px;fill:${P.thin}" dominant-baseline="central">${dimTxt}</text>`;
+    s+=dimLabel(dx,(y1+y2)/2,dimTxt,P,dFs);
   }
 
   // ---- poignées de manipulation directe
@@ -4186,6 +4304,14 @@ function galet3D(dm){
   return { cup:c.cup, tray, spoon, R:Math.max(...pts.map(p=>Math.hypot(p[0],p[1]))),
            yMin:Math.min(tray?tray.y0:0, floorY), yMax:Math.max(tray?tray.y1:0, spoon?spoon.y1:0) };
 }
+/** taille du texte des cotes sur la 3D : le dessin (660 de large) est réduit de moitié sur téléphone, on compense pour garder 12 px à l'écran.
+    Sur téléphone le chiffre se lit à la verticale, le long du trait : la pièce garde sa taille. Planche et PDF : inchangés. */
+function dimFs(o){ if(!UX.has('cote') || !o.handles) return 9;
+  const w=$('#stage svg')?.getBoundingClientRect().width || Math.min(innerWidth-50, 640); return Math.round(Math.max(11, Math.min(26, 12*o.W/Math.max(200,w)))); }
+const dimPad = (txt,fs) => fs>14 ? 16+fs+8 : 16+7+txt.length*fs*.622+4;
+const dimLabel = (x,y,txt,P,fs) => fs>14
+  ? `<text transform="translate(${x+fs*.75},${y}) rotate(-90)" text-anchor="middle" style="font-size:${fs}px;fill:${P.ink}" dominant-baseline="central">${txt}</text>`
+  : `<text x="${x+7}" y="${y}" style="font-size:${fs}px;fill:${P.thin}" dominant-baseline="central">${txt}</text>`;
 function orbitSVG(dm, o){
   const P=o.pal, lv=profile(dm), Ht=totalH(dm), expl=o.mode==='exploded' && !(dm.galet && !galetCfg(dm).cup), e=dm.thick, kk=ratioOf(dm);
   const cY=Math.cos(o.orbit.yaw), sY=Math.sin(o.orbit.yaw), cP=Math.cos(o.orbit.pitch), sP=Math.sin(o.orbit.pitch);
@@ -4209,7 +4335,7 @@ function orbitSVG(dm, o){
   if(TG) yMax=Math.max(topY+thLidH(dm)+(expl?gap*1.9+dm.sections[2].h+4:0), TG.ya+off(0)+TG.L*TG.sa+TG.rtO);
   const yc=(yMin+yMax)/2, Rs=Math.hypot(Rh, (yMax-yMin)/2);
   const dimTxt=`H ${uNum(Ht)} ${uLab()}`, pad=16;
-  const padX=pad+(o.dimline && !expl ? 16+7+dimTxt.length*5.6+4 : 0);
+  const dFs=dimFs(o), padX=pad+(o.dimline && !expl ? dimPad(dimTxt,dFs) : 0);
   let W2=o.W, H2=o.H, sc=Math.min((W2-2*padX)/(2*Rh), (H2-2*pad)/(2*Rs))*(o.zoom||1);
   const pan=o.pan||{x:0,y:0};
   let wx0=(PAD-W2/2-pan.x)/sc, wy1=yc*cP+(H2/2+pan.y-PAD)/sc;
@@ -4381,12 +4507,12 @@ function orbitSVG(dm, o){
     s+=`<line x1="${dx}" y1="${y1}" x2="${dx}" y2="${y2}" stroke="${P.thin}" stroke-width=".8"/>`
       +`<line x1="${dx-4}" y1="${y1}" x2="${dx+4}" y2="${y1}" stroke="${P.thin}" stroke-width=".8"/>`
       +`<line x1="${dx-4}" y1="${y2}" x2="${dx+4}" y2="${y2}" stroke="${P.thin}" stroke-width=".8"/>`
-      +`<text x="${dx+7}" y="${(y1+y2)/2}" style="font-size:9px;fill:${P.thin}" dominant-baseline="central">${dimTxt}</text>`;
+      +dimLabel(dx,(y1+y2)/2,dimTxt,P,dFs);
   }
 
   // ---- les règles du service : Ø de la tasse, longueur et largeur du plateau, longueur de la cuillère (même style que la hauteur)
   if(o.dimline && !expl && (GL || dm.galet)){
-    const f=n=>n.toFixed(1), TXT=`style="font-size:9px;fill:${P.thin}" stroke="var(--card)" stroke-width="3" paint-order="stroke" text-anchor="middle" dominant-baseline="central"`;
+    const f=n=>n.toFixed(1), TXT=`style="font-size:${dFs}px;fill:${P.thin}" stroke="var(--card)" stroke-width="3" paint-order="stroke" text-anchor="middle" dominant-baseline="central"`;
     const rule=(A,B,txt)=>{
       const dx=B[0]-A[0], dy=B[1]-A[1], l=Math.hypot(dx,dy)||1, nx=-dy/l*4, ny=dx/l*4;
       s+=`<line x1="${f(A[0])}" y1="${f(A[1])}" x2="${f(B[0])}" y2="${f(B[1])}" stroke="${P.thin}" stroke-width=".8"/>`
@@ -4756,6 +4882,7 @@ function renderAppFoot(){
           ${A('site', F.home, D('Le site','Website'))}
           ${A('mentions', F.legal, D('Mentions légales','Legal notice'))}
           ${A('confidentialite', F.privacy, D('Confidentialité','Privacy'))}
+          ${showCgv()?A('cgv', cgvUrl(), D('Conditions de vente','Terms of sale')):''}
         </div>
         <button type="button" data-ft-top>${D('Haut de page','Back to top')} ↑</button>
       </div>
@@ -4774,12 +4901,135 @@ function renderAppFoot(){
    l'accueil a sa propre séquence d'entrée ; prefers-reduced-motion est coupé par la règle globale. */
 function pageEnter(){ const p=$('#page'); if(!p) return; p.classList.remove('pgin'); void p.offsetWidth; p.classList.add('pgin'); }
 function go(route, productId){
-  const from=state.route, prevProd=state.productId;
+  const from=state.route, prevProd=state.productId, navKey0=navKey();
   if(route!==from || route==='produit') track('screen_view',{ route, from, via:navVia||'other', shape:route==='produit'?(productId!==undefined?productId:state.productId):undefined });
   navVia=null;
   state.route=route; if(productId!==undefined) state.productId=productId;
+  if(navKey0!==navKey()) navKeepScroll();
   window.scrollTo(0,0); render();
   if((route!==from || (productId!==undefined && productId!==prevProd)) && route!=='accueil') pageEnter();
+}
+/* ---------- 4 · bouton Retour : chaque page a son adresse (#catalogue, #produit/theiere…) ----------
+   render() appelle navSync() : si la page a changé, on ajoute une étape à l'historique. Le Retour ferme d'abord la fenêtre
+   ouverte ; sinon il revient à la page d'avant, au même endroit. PostHog ne compte une page vue que si le chemin change : le # ne crée rien. */
+const navKey = () => state.route+'|'+(state.route==='produit'?state.productId:'');
+const navUrl = () => { const u=new URL(location.href); ['forme','shape','page'].forEach(k=>u.searchParams.delete(k));
+  return u.pathname+u.search+'#'+(state.route==='produit'?'produit/'+state.productId:state.route); };
+const NAV_HASH = /^#(accueil|atelier|libre|carnet|catalogue|emporte|produit\/[\w-]+)$/;
+let navReady=false, navBack=false;
+/** '#produit/theiere' → {r:'produit', p:'theiere'} ; null si l'adresse ne mène nulle part */
+function navParse(h){
+  const x=NAV_HASH.exec(h||''); if(!x) return null;
+  const [r,p]=x[1].split('/');
+  if(r==='produit'){ const m=model(p); return FEATURES.catalogue && m && (inShop(m) || (m.lot && m.extra && lotLive(m))) ? {r,p} : null; }
+  return NAV().some(n=>n.id===r && !n.demo) ? {r} : null;
+}
+const navHome = () => ({ r: FEATURES.accueil && matchMedia('(min-width:861px)').matches ? 'accueil' : 'atelier' });
+function navSync(){
+  if(!navReady || !UX.has('retour')) return;
+  const k=navKey(); if(history.state && history.state.gc===k) return;
+  history.pushState({gc:k, y:0}, '', navUrl());
+}
+function navKeepScroll(){ if(navReady && !navBack && UX.has('retour') && history.state) history.replaceState({...history.state, y:scrollY}, ''); }
+function navStart(){
+  navReady=true; if(!UX.has('retour')) return;
+  try{ history.scrollRestoration='manual'; }catch(e){}
+  history.replaceState({gc:navKey(), y:0}, '', location.href);
+}
+addEventListener('popstate', e=>{
+  if(!UX.has('retour')) return;
+  if(/^#libre=/.test(location.hash)) return location.reload();
+  const over = $('#mask') || document.body.classList.contains('drawer-open') || (typeof TOUR!=='undefined' && TOUR);
+  if(over){ if($('#mask')) closeModal(); else if(document.body.classList.contains('drawer-open')) drawer(false); else endTour(false);
+    history.pushState({gc:navKey(), y:scrollY}, '', navUrl()); return; }
+  const to=navParse(location.hash) || navHome(), y=(e.state&&e.state.y)||0;
+  if(!e.state) history.replaceState({gc:to.r+'|'+(to.p||''), y:0}, '');
+  navVia='retour'; navBack=true;
+  try{ go(to.r, to.p); } finally{ navBack=false; }
+  const k=navKey(); requestAnimationFrame(()=>{ if(navKey()===k) scrollTo(0,y); });   // déjà reparti ailleurs : on ne touche pas au défilement
+});
+/** lien à partager : l'adresse de la fiche, sans les paramètres de suivi */
+async function shareProduct(m){
+  const url=location.origin+location.pathname+(state.lang==='en'?'?lang=en':'')+'#produit/'+m.id;
+  track('fiche_partage',{shape:m.id});
+  if(coarse() && navigator.share){ try{ await navigator.share({title:t(m.name), url}); return; }catch(e){ if(e.name==='AbortError') return; } }
+  try{ await navigator.clipboard.writeText(url); toast(D('Lien copié','Link copied')); }catch(e){ toast(url,8000); }
+}
+
+/* ---------- 3 · « Que veux-tu fabriquer ? » ----------
+   Six formes = 8 exports sur 10 (PostHog, décembre). Téléphone : une fenêtre au premier passage. Ordinateur : une rangée sous la scène, toujours là. */
+const START_SHAPES = [['bol','Un','bol','A','bowl'],['tasse','Une','tasse','A','mug'],['assiette','Une','assiette','A','plate'],
+  ['cylindre','Un','vase','A','vase'],['bouteille','Une','bouteille','A','bottle'],['boite','Une','boîte','A','box']];
+function startGridHTML(){
+  return `<div class="uxgrid">${START_SHAPES.filter(([id])=>model(id)&&shown(model(id))).map(([id,af,fr,ae,en])=>
+    `<button type="button" class="uxshape" data-start="${id}">${thumbSVG(newDraft(model(id)),{W:150,H:112,tilt:.26})}<span><i class="art" style="font-style:normal">${D(af,ae)} </i>${D(fr,en)}</span></button>`).join('')}</div>`;
+}
+function wireStart(root, source){
+  root.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{
+    if(state.draft && state.draft.dirty && !state.draft.savedId
+       && !confirm(D('La pièce en cours n’est pas enregistrée. Continuer ?','The current piece is not saved. Continue?'))) return;
+    const id=b.dataset.start; track('arrivee_choix',{shape:id, source}); track('shape_selected',{shape:id, source:'arrivee'});
+    state.draft=newDraft(model(id)); state.ensemble=false; state.editing='draft'; state.tab='volume'; persist();
+    closeModal(); go('atelier'); });
+  root.querySelector('[data-startall]')?.addEventListener('click',()=>{ track('arrivee_choix',{shape:'toutes', source}); closeModal();
+    state.filter.view='free'; state.filter.fam='Tout'; state.filter.lvl='Tout'; state.filter.q=''; go('catalogue'); });
+  root.querySelector('[data-starttour]')?.addEventListener('click',()=>{ track('tour_open',{source:'arrivee'}); closeModal(); startTour(); });
+}
+function startDialog(){
+  if($('#mask') || TOUR) return;
+  try{ localStorage.setItem(TOUR_SEEN,'1'); }catch(e){}
+  track('arrivee_shown',{source:'fenetre'});
+  const m=modal(`<div class="mh"><h3>${D('Que veux-tu fabriquer ?','What do you want to make?')}</h3><button class="x" data-close aria-label="${D('Fermer','Close')}">×</button></div>
+    <div class="mb"><p>${D('Choisis une forme : tu règles la taille, tu imprimes les gabarits. C’est gratuit.','Pick a shape: set its size, print the templates. It’s free.')}</p>
+      ${startGridHTML()}
+      <div class="uxfoot"><button class="link" data-startall>${D('Toutes les formes gratuites','All free shapes')}</button>
+        <button class="link" data-starttour>${D('Faire la visite guidée','Take the guided tour')}</button></div></div>`, {cls:'modal uxpickm'});
+  m.querySelector('.x').addEventListener('click',()=>track('arrivee_fermee',{}));
+  wireStart(m,'fenetre');
+}
+function startStrip(){
+  const el=document.createElement('section'); el.className='uxstart';
+  el.innerHTML=`<h3>${D('Commence par une forme','Start with a shape')}</h3>${startGridHTML()}<button class="link" data-startall>${D('Toutes les formes','All shapes')} →</button>`;
+  if(innerWidth>860) $('#page').append(el); else $('#page').prepend(el);
+  wireStart(el,'accueil');
+}
+
+const isPhone = () => matchMedia('(max-width:860px)').matches;
+/** sur téléphone, un bloc secondaire se replie ; sur ordinateur, il reste ouvert tel quel */
+const ficheFold = (title, html, k) => !html ? '' : UX.has('fiche') && isPhone() ? `<details class="fv2-fold" data-fold2="${k}"><summary>${title}</summary><div class="in">${html}</div></details>` : html;
+
+/* ---------- panneau de revue (localhost seulement) ---------- */
+const UX_ITEMS = [
+  ['fiche','2','Fiche produit','Ce qu’on reçoit en haut, essai du tutoriel en second bouton, note de l’outil sortie du prix, blocs repliés sur téléphone.',()=>go('produit','bol-talon')],
+  ['arrivee','3','« Que veux-tu fabriquer ? »','Six formes dès l’arrivée : fenêtre sur téléphone, rangée sous la scène sur ordinateur.',()=>{ if(isPhone()){ go('atelier'); startDialog(); } else go('accueil'); }],
+  ['retour','4','Bouton Retour','Chaque page a son adresse. Clique sur Voir, puis utilise le Retour du navigateur.',()=>{ go('catalogue'); go('produit','theiere'); }],
+  ['confiance','5','Conditions de vente','Lien dans le pied de page et avant le paiement. Pages encore en brouillon.',()=>window.open('legal/index.html','_blank')],
+  ['catalogue','7','Catalogue plus court','6 « bientôt » puis Voir tout, théière en tête des payantes, Pack Noël en bas.',()=>{ state.filter.view='all'; state.soonAll=false; go('catalogue'); }],
+  ['boutons','8','Un seul bouton vert','Dans l’atelier, le vert plein est réservé au PDF.',()=>go('atelier')],
+  ['cote','9','Cote lisible sur la 3D','Hauteur agrandie sur téléphone.',()=>{ state.rules=true; state.tab='volume'; state.view='assemble'; go('atelier'); }],
+  ['tactile','10','Boutons de 44 px','Boutons plus grands sur téléphone.',()=>go('atelier')],
+  ['pastille','11','Même pastille partout','Le menu et la barre du bas affichent le même nombre.',()=>{ go('atelier'); if(isPhone()) drawer(true); }],
+  ['langue','12','Langue de la page','Le navigateur sait que la page est en anglais.',()=>toast('<html lang="'+document.documentElement.lang+'">',4000)] ];
+function uxReview(open){
+  if(!UX_LOCAL || /[?&]revue=0(&|$)/.test(location.search)) return;
+  let el=$('#uxrev'); if(!el){ el=document.createElement('div'); el.id='uxrev'; document.body.append(el); }
+  let st={}; try{ st=JSON.parse(localStorage.getItem('gc-ux-avis'))||{}; }catch(e){}
+  const done=UX_ITEMS.filter(x=>st[x[0]]).length;
+  if(!open){ el.innerHTML=`<button class="pill0">Revue · ${done}/${UX_ITEMS.length}</button>`; el.firstChild.onclick=()=>uxReview(true); return; }
+  el.innerHTML=`<div class="box"><div class="hd"><b>Revue des changements · ${done}/${UX_ITEMS.length}</b><button data-c>Copier le bilan</button><button data-x>Fermer</button></div>
+    ${UX_ITEMS.map(([k,no,tt,ds])=>`<div class="r"><span class="no">${no}</span><span class="tt">${esc(tt)}</span>
+      <span class="sg" role="group" aria-label="${esc(tt)}"><button data-k="${k}" data-v="0" class="${UX.has(k)?'':'on'}">Avant</button><button data-k="${k}" data-v="1" class="${UX.has(k)?'on':''}">Après</button></span>
+      <span class="ds">${esc(ds)}</span><span class="do"><button data-go="${k}">Voir</button>${[['ok','Validé'],['revoir','À revoir'],['non','Refusé']].map(([v,l])=>`<button data-a="${k}" data-v="${v}" class="${st[k]===v?'on':''}">${l}</button>`).join('')}</span></div>`).join('')}</div>`;
+  const box=el.firstChild;
+  box.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const y=box.scrollTop, again=()=>{ uxReview(true); $('#uxrev .box').scrollTop=y; };
+    if('x' in b.dataset) return uxReview(false);
+    if('c' in b.dataset){ const L={ok:'validé',revoir:'à revoir',non:'refusé'};
+      navigator.clipboard.writeText(UX_ITEMS.map(x=>`${x[1]}. ${x[2]} : ${L[st[x[0]]]||'pas encore vu'}`).join('\n')).then(()=>toast('Bilan copié'),()=>toast('Copie refusée par le navigateur')); return; }
+    if(b.dataset.a){ st[b.dataset.a]= st[b.dataset.a]===b.dataset.v ? undefined : b.dataset.v; localStorage.setItem('gc-ux-avis',JSON.stringify(st)); return again(); }
+    if(b.dataset.go){ closeModal(); if(isPhone()) uxReview(false); return UX_ITEMS.find(x=>x[0]===b.dataset.go)[4](); }
+    if(b.dataset.k){ const on=b.dataset.v==='1'; on?UX.add(b.dataset.k):UX.delete(b.dataset.k);
+      localStorage.setItem('gc-ux-off',JSON.stringify(UX_KEYS.filter(k=>!UX.has(k))));
+      lastProductView=null; productPhoto=0; uxBody(); render(); again(); } };
 }
 /* ---------- Accueil : le dashboard illustré (voir v2/accueil/) ---------- */
 function accOpen(id){
@@ -4805,9 +5055,10 @@ function viewAccueil(){
     badge:id=>{ if(id==='libre') return '3D'; if(id==='avis') return '1 min';
       if(id==='carnet') return state.carnet.length ? String(state.carnet.length) : '';
       if(id==='emporte') return FEATURES.emporte ? '' : D('bientôt','soon');
-      if(id==='catalogue'){ const nw=MODELS.filter(m=>inShop(m) && m.novelty && !owns(m.id)).length; return nw ? nw+' '+D('nouv.','new') : ''; }
+      if(id==='catalogue'){ const nw=shopCount(); return nw ? nw+' '+D('nouv.','new') : ''; }
       return ''; },
     fast:q.has('accfast'), start:q.has('accgo') ? +q.get('accgo') : null });
+  if(UX.has('arrivee')) startStrip();
 }
 /* survol d'un objet de la scène = l'entrée correspondante s'allume dans la barre latérale (et réciproquement, ci-dessous) */
 function accNavHover(id){
@@ -4827,6 +5078,8 @@ function accWire(){
     if(br){ br.style.cursor='pointer'; br.addEventListener('click',e=>{ if(e.target.closest('button')) return; if(state.route!=='accueil'){ navVia='logo'; go('accueil'); } }); } }
 }
 function render(){
+  document.documentElement.lang = UX.has('langue') ? (state.lang==='en'?'en':'fr') : (/[?&]lang=en(&|$)/.test(location.search)?'en':'fr');
+  navSync();
   $('#nav').innerHTML = NAV().map(n=>{
     const on = state.route===n.id || (n.id==='catalogue'&&state.route==='produit');
     let badge='';
@@ -4834,7 +5087,7 @@ function render(){
     if(n.soon) badge=`<span class="badge soon">${D('bientôt','soon')}</span>`;
     else if(n.demo) badge=`<span class="badge soon">${D('démo','demo')}</span>`;
     if(n.id==='catalogue'){
-      const nw = MODELS.filter(m=>inShop(m) && m.novelty && !owns(m.id)).length;
+      const nw = shopCount();
       if(nw) badge=`<span class="badge hot">${nw} ${D('nouv.','new')}</span>`;
     }
     const fx = n.fx || (n.id==='catalogue' ? D('catalogue complet','full catalogue') : '');
@@ -5995,7 +6248,7 @@ function viewAtelier(){
     `${src&&src.tuto&&owns(src.id)&&tutoCup(st.parts[0])?`<button class="ghost sm" id="aTuto">${D('Tutoriel','Tutorial')} ↗</button>`:''}
      <button class="ghost sm" id="aNew">${D('Nouvelle pièce','New piece')}</button>
      <button class="ghost sm" id="aRename">${D('Renommer','Rename')}</button>
-     <button class="btn sm" id="aSave">${st.savedId?D('Enregistrer','Save'):D('Enregistrer dans le carnet','Save to shape book')}</button>`);
+     <button class="${UX.has('boutons')?'ghost':'btn'} sm" id="aSave">${st.savedId?D('Enregistrer','Save'):D('Enregistrer dans le carnet','Save to shape book')}</button>`);
   $('#page').innerHTML=`
     <div class="acols">
       <div class="panel">
@@ -7722,6 +7975,9 @@ function viewCarnet(){
 function dateFR(x){ return new Date(x).toLocaleDateString(state.lang==='en'?'en-GB':'fr-FR',{day:'2-digit',month:'short'}); }
 
 /* ============================ CATALOGUE ============================ */
+/** ordre des payantes : la théière d'abord, les pièces de Noël à la fin */
+const uxPaidOrder = l => !UX.has('catalogue') ? l : l.map((m,i)=>[m.id==='theiere'?0:m.lot==='noel'?2:1,i,m]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
+const SOON_MAX = 6;
 function viewCatalogue(){
   const CAT=MODELS.filter(inShop);               // l'édition de sortie réduit le rayon
   const owned=CAT.filter(m=>m.price>0&&owns(m.id)).length;
@@ -7742,7 +7998,7 @@ function viewCatalogue(){
   const matchNoLvl=m=>(fam==='Tout'||m.family===fam)&&(clay==='Tout'||(clay==='air')===!!m.air)&&(!q||(m.name+' '+m.blurb).toLowerCase().includes(q));
   const match=m=>matchNoLvl(m)&&(lvl==='Tout'||m.diff===lvl);
   const packed=CAT.filter(m=>m.pack&&match(m));
-  const paid=CAT.filter(m=>m.price>0&&!m.pack&&match(m)), free=CAT.filter(m=>m.price===0&&match(m));
+  const paid=uxPaidOrder(CAT.filter(m=>m.price>0&&!m.pack&&match(m))), free=CAT.filter(m=>m.price===0&&match(m));
   const soon=MODELS.filter(m=>isSoon(m)&&match(m));
   const packOwned=owns('cone'), packN=CAT.filter(m=>m.pack==='base').length;
   /* vues du catalogue : les gratuites d'abord (ce que la plupart viennent chercher), les payantes à un clic ou en
@@ -7764,7 +8020,9 @@ function viewCatalogue(){
   const packHero=(CATPACK && noFilter)?packHeroHTML(model('pack-noel')):'';
   const HY=CATMODE==='hybride' && view==='all' && noFilter;   // deux étagères horizontales : gratuites puis en vente
   const PF=CATPACK && view==='all';                           // en vente d'abord
-  const shelves=HY?shelvesHTML(free,paid,lotBand,nFree,nPaid):'';   // jamais sous un filtre ou une recherche : il ne se rapporte à aucune forme
+  const UXC=UX.has('catalogue'), packLow=UXC&&(view==='all'||view==='paid')?lotBand:'', packTop=UXC?'':lotBand;
+  const soonCut=UXC && view==='all' && !q && nAct===0 && !state.soonAll && nSoon>SOON_MAX;
+  const shelves=HY?shelvesHTML(free,paid,packTop,nFree,nPaid):'';   // jamais sous un filtre ou une recherche : il ne se rapporte à aucune forme
   const newBand=paid.length?`<div class="newband"><div class="nbh"><b>${D('Nouveautés','New')}</b><span class="tagsm">${D('achat unique','one-off')}</span></div>
       ${lotBand}<div class="grid">${paid.map(cardHTML).join('')}</div></div>`:'';
   const freeHead=`<div class="sect-title"><h3>${D('Pour commencer','To start with')}</h3><span class="tagsm">${D('gratuites','free')}</span></div>`;
@@ -7824,7 +8082,8 @@ function viewCatalogue(){
     ${HY?shelves:(PF?'':freeHTML)}
     ${paid.length && (view==='paid'||view==='all') && !HY?`${PF?`<div class="sect-title" id="catPaid"><h3>${D('En vente à l’unité','For sale, one by one')}</h3><span class="tagsm">${D('achat unique · tuto 3D','one-off · 3D tutorial')}</span></div>`
         :(view==='all'&&free.length)?`<div class="sect-title"><h3>${D('À l’unité','Single shapes')}</h3><span class="tagsm">${D('achat unique','one-off')}</span></div>`:''}
-      ${lotBand}<div class="grid">${paid.map(cardHTML).join('')}</div>`:''}
+      ${packTop}<div class="grid">${paid.map(cardHTML).join('')}</div>`:''}
+    ${packLow}
     ${HY?heroLow:PF?heroBlock+freeHTML:''}
     ${(nFree+nPaid+nSoon)?'':`<div class="empty"><h3>${D('Aucune forme ici','Nothing here')}</h3><p>${D('Change de famille ou vide la recherche.','Try another family or clear the search.')}</p></div>`}
     ${packed.length&&(view==='paid'||view==='all')?`
@@ -7850,7 +8109,8 @@ function viewCatalogue(){
         <span class="tagsm">${D('une liste d’attente par pièce','one waiting list per piece')}</span></div>
       <p class="soonnote">${D('Chaque pièce a sa propre liste d’attente : laisse ton email sur la fiche de chacune de celles qui t’intéressent. Tu recevras un seul email par pièce, le jour où elle sort. Ce n’est pas la newsletter : rien d’autre ne t’est envoyé.',
         'Each piece has its own waiting list: leave your email on the page of every piece you’re interested in. You’ll get one email per piece, the day it comes out. This is not the newsletter: nothing else is sent to you.')}</p>
-      <div class="grid">${soon.map(soonCardHTML).join('')}</div>`:''}
+      <div class="grid">${(soonCut?soon.slice(0,SOON_MAX):soon).map(soonCardHTML).join('')}</div>
+      ${soonCut?`<button class="ghost uxmore" id="soonAll">${D(`Voir les ${nSoon} pièces à venir`,`See all ${nSoon} upcoming pieces`)}</button>`:''}`:''}
     ${WAITLIST_URL?`<div class="sect-title"><h3>${D('Et ensuite ?','What’s next?')}</h3>
         <span class="tagsm">${D('tes idées décident du prochain gabarit','your ideas pick the next template')}</span></div>
       <button class="ideacard" id="ideaCard">
@@ -7863,6 +8123,7 @@ function viewCatalogue(){
   $('#page').querySelectorAll('[data-shnav]').forEach(b=>b.onclick=()=>{ const r=b.closest('.shwrap')?.querySelector('.shrow'); r?.scrollBy({left:(b.dataset.shnav==='next'?1:-1)*r.clientWidth*.85,behavior:'smooth'}); });
   $('#page').querySelectorAll('.shrow').forEach(r=>{ const w=r.parentElement, u=()=>{ w.classList.toggle('at-start',r.scrollLeft<4); w.classList.toggle('at-end',r.scrollLeft+r.clientWidth>=r.scrollWidth-4); }; r.addEventListener('scroll',u,{passive:true}); u(); });
   $('#page').querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{ track('pack_hero_unite'); document.getElementById(b.dataset.jump)?.scrollIntoView({behavior:'smooth',block:'start'}); });
+  $('#soonAll')?.addEventListener('click',()=>{ track('catalogue_bientot_tout',{}); state.soonAll=true; const y=scrollY; viewCatalogue(); scrollTo(0,y); });
   $('#ideaCard')?.addEventListener('click', openIdea);
   $('#nlBand')?.addEventListener('submit', e=>{
     e.preventDefault();
@@ -8042,13 +8303,14 @@ function tutoClipsHTML(m){
 function wireTutoClips(){
   const box=$('#tclips'); if(!box) return;
   const vids=[...box.querySelectorAll('video')];
+  box.querySelectorAll('[data-tc]').forEach(f=>f.onclick=()=>($('#tuto')||document.querySelector('#page [data-tuto]'))?.click());
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(calm) return;
   const io='IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(e=>{
     const v=e.target; if(e.isIntersecting){ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } else v.pause();
   }),{threshold:.35}) : null;
   vids.forEach(v=>{ if(io) io.observe(v); else { const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } });
-  box.querySelectorAll('[data-tc]').forEach(f=>f.onclick=()=>$('#tuto')&&$('#tuto').click());
+  
 }
 function cardThumb(m, st){
   const ph=(typeof PRODUCT_PHOTOS!=='undefined' && PRODUCT_PHOTOS[m.id]||[])[0];
@@ -8273,7 +8535,8 @@ let FICHEV2 = (()=>{ const q=(location.search.match(/[?&]fiche=(ancien|v2)(&|$)/
    À remettre à jour à la main (feuille « Sondage », colonne Note). */
 const OUTIL_NOTE = {fr:'4,76', en:'4.76', n:277};
 function outilNoteHTML(cls){
-  return `<p class="${cls||'fv2-proof'}"><span aria-hidden="true">★</span> ${D(`Outil noté <b>${OUTIL_NOTE.fr} / 5</b> · ${OUTIL_NOTE.n} avis`,`Tool rated <b>${OUTIL_NOTE.en} / 5</b> · ${OUTIL_NOTE.n} reviews`)}</p>`;
+  if(UX.has('fiche') && cls!=='fv2-atl') return '';   // la note est celle de l'outil : plus à côté du prix d'une pièce
+  return `<p class="${cls==='fv2-atl'?'fv2-proof':cls||'fv2-proof'}"><span aria-hidden="true">★</span> ${D(`Outil noté <b>${OUTIL_NOTE.fr} / 5</b> · ${OUTIL_NOTE.n} avis`,`Tool rated <b>${OUTIL_NOTE.en} / 5</b> · ${OUTIL_NOTE.n} reviews`)}</p>`;
 }
 const FICHE_DEADLINE = null;   // ex. '2026-12-20' : rappel d'échéance sur les pièces de Noël (à n'allumer qu'une fois le temps de séchage confirmé)
 /** la promesse = les premières phrases du texte, jusqu'à ~60 signes (« Série Tasses n°1b. » seul ne dit rien) */
@@ -8354,9 +8617,10 @@ function viewProduitV2(m){
   const priceTxt = soon ? D('Bientôt','Soon') : free ? D('Gratuit','Free') : eur(m.pack?PACK.price:m.price);
   const buyTxt = soon ? D('Me prévenir à la sortie','Notify me when it is out') : free ? D('Ajouter à mes formes','Add to my shapes')
                : m.pack ? `${D('Débloquer le pack','Unlock the pack')} · ${eur(PACK.price)}` : `${D('Acheter','Buy')} · ${eur(m.price)}`;
+  const UXF=UX.has('fiche');
   const kind = isMaison(d.parts[0]) || isRelief(d.parts[0]);
   const clay = m.air ? D('Argile autodurcissante','Air-dry clay') : D('Grès chamotté','Grogged stoneware');
-  const blurb = String(D(m.blurb, m.blurbEn||m.blurb)), lead = ficheFirst(blurb), rest = blurb.length>lead.length+3 ? blurb.slice(lead.length).trim() : '';
+  const blurb = String(D(m.blurb, m.blurbEn||m.blurb)).replace(UXF ? /^(Série Tasses|Cups? [Ss]eries)[^.]*\.\s*/ : /^$/,''), lead = ficheFirst(blurb), rest = blurb.length>lead.length+3 ? blurb.slice(lead.length).trim() : '';
   const ST = ficheSteps(m, d, S), FAQ = ficheFaq(m, has), FD = ficheDims(d);
   const dl = FICHE_DEADLINE && m.lot==='noel' && !has ? new Date(FICHE_DEADLINE+'T12:00:00') : null;
   const dlTxt = dl && dl>new Date() ? dl.toLocaleDateString(state.lang==='en'?'en-GB':'fr-FR',{day:'numeric',month:'long'}) : '';
@@ -8382,18 +8646,22 @@ function viewProduitV2(m){
           ${m.lot==='noel'?`<span class="pill pay">${D('Noël','Christmas')}</span>`:''}${free&&!soon?`<span class="pill free">${D('Gratuite','Free')}</span>`:''}${soon?`<span class="pill pay">${D('Bientôt','Soon')}</span>`:''}${tutoPill(m)}${has?`<span class="pill ok">✓ ${D('dans ta bibliothèque','in your library')}</span>`:''}</div>
         <h1>${esc(t(m.name))}</h1>
         <p class="fv2-promise">${esc(lead)}</p>
+        ${UXF?`<ul class="fv2-has"><li>${S.pieces} ${D('gabarits à l’échelle','full-size templates')}</li><li>${m.tuto?D('Tutoriel 3D','3D tutorial'):D('Pas à pas dans le PDF','Step-by-step in the PDF')}</li><li>${D('Cotes réglables','Adjustable size')}</li></ul>`:''}
+        ${UX.has('retour')?`<button type="button" class="fv2-share" data-share>${D('Partager','Share')} ↗</button>`:''}
         ${rest?`<details class="fv2-more"><summary>${D('Lire la description','Read the description')}</summary><p>${esc(rest)}</p></details>`:''}
         <div class="fv2-cta">
           ${`<div class="fv2-priceline"><span class="price">${priceTxt}</span><span class="tagsm">${has?'':soon?subNote:m.pack?`${D('le pack','the pack')} · ${MODELS.filter(x=>x.pack===m.pack).length} ${D('formes','shapes')}`:paid?D('paiement unique · accès immédiat','one-off payment · instant access'):D('gratuite · sans compte','free · no account')}</span></div>`}
           ${soon?'':outilNoteHTML()}
           ${ctaHTML('hero')}
           ${!canOpen&&!soon?`<p class="fv2-cta-sub">${D('Elle s’ajoute à ton atelier : tu règles les cotes autant que tu veux.','It is added to your workshop: set the dimensions as often as you like.')}</p>`:''}
+          ${UXF&&m.tuto?`<button class="ghost fv2-try" data-tuto>${canOpen?D('Voir le tutoriel 3D','Open the 3D tutorial'):D('Essayer le tutoriel 3D','Try the 3D tutorial')} ↗</button>`:''}
+          ${UXF&&m.tuto&&!canOpen?`<p class="fv2-cta-sub">${D('Les premières étapes sont gratuites.','The first steps are free.')}</p>`:''}
         </div>
-        ${!has&&!soon?ficheFlowHTML(m,paid):''}
+        ${!has&&!soon?ficheFold(paid?D('Après l’achat, comment ça se passe ?','What happens after buying?'):D('Comment ça se passe ?','How does it work?'), ficheFlowHTML(m,paid),'flow'):''}
         ${dlTxt?`<p class="fv2-dead"><i aria-hidden="true"></i><span>${D(`Pour l’avoir avant Noël, commence-la avant le <b>${dlTxt}</b>.`,`To have it before Christmas, start it before <b>${dlTxt}</b>.`)}</span></p>`:''}
         ${has||soon?'':lotOfferHTML(m)}
         ${tutoClipsHTML(m)}
-        ${m.tuto?`<button class="ghost" data-tuto style="width:100%">${canOpen?D('Voir le tutoriel 3D','Open the 3D tutorial'):D('Aperçu du tutoriel 3D','Preview the 3D tutorial')} ↗</button>`:''}
+        ${m.tuto&&!UXF?`<button class="ghost" data-tuto style="width:100%">${canOpen?D('Voir le tutoriel 3D','Open the 3D tutorial'):D('Aperçu du tutoriel 3D','Preview the 3D tutorial')} ↗</button>`:''}
       </div>
     </div>
 
@@ -8440,25 +8708,25 @@ function viewProduitV2(m){
           <p>${m.tuto?D('Tu tournes la pièce et tu vois chaque plaque se poser, recalculé à tes cotes et à ta terre.','Turn the piece and watch every slab go on, recomputed for your dimensions and clay.')
                       :D('Les étapes écrites, du premier geste à la dernière finition, dans le PDF.','The written steps, from the first move to the last finishing touch, in the PDF.')}</p></div>
       </div>
-      <div class="panel fv2-sheet">
+      ${ficheFold(D('Voir la planche et la vue éclatée','See the sheet and the exploded view'),`<div class="panel fv2-sheet">
         <div class="ph"><h3>${D("Planche d'assemblage",'Assembly sheet')}</h3><span class="sp tagsm">${canOpen?D('incluse','included'):D('aperçu','preview')}</span></div>
         <div class="pbody" id="sheetbox"></div>
       </div>
       <div class="shotwrap fv2-shots">
         ${photos?shotHTML(d,D('Montée à la plaque, grès chamotté','Slab-built, grogged stoneware')):''}
         ${shotHTML(d, multi?D('Les deux formes à la même échelle','Both shapes, same scale'):isRelief(d)?D('Le panneau et ses pièces, repérées','The panel and its lettered pieces'):D('Vue éclatée des sections','Exploded view'), !multi)}
-      </div>
+      </div>`,'planche')}
     </section>
 
     <!-- 4 · étapes -->
     <section class="fv2-s">
       <p class="fv2-eye">${D('Du gabarit à la pièce','From template to piece')}</p>
       <h2>${ST.head}</h2>
-      <ol class="fv2-steps" style="--n:${ST.list.length}">${ST.list.map((s,i)=>`<li><span class="n">${D('ÉTAPE','STEP')} ${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ol>
-      ${ST.note?`<p class="fv2-note">${ST.note}</p>`:''}
+      ${ficheFold(D('Voir les étapes','See the steps'),`<ol class="fv2-steps" style="--n:${ST.list.length}">${ST.list.map((s,i)=>`<li><span class="n">${D('ÉTAPE','STEP')} ${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ol>
+      ${ST.note?`<p class="fv2-note">${ST.note}</p>`:''}`,'etapes')}
     </section>
 
-    ${RETOURS[m.id]?(R=>`<section class="fv2-s">
+    ${RETOURS[m.id]&&!UXF?(R=>`<section class="fv2-s">
       <p class="fv2-eye">${D('Fait par d’autres','Made by others')}</p>
       <h2>${D('Ce que ça donne','How it turns out')}</h2>
       <div class="retour fv2-ret"><blockquote>« ${esc(D(R.quote.fr,R.quote.en))} »</blockquote>
@@ -8471,6 +8739,7 @@ function viewProduitV2(m){
       <p class="fv2-eye">${D('Avant de te lancer','Before you start')}</p>
       <h2>${D('Les questions qu’on me pose','Questions I get asked')}</h2>
       <div class="fv2-faq">${FAQ.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div>
+      ${UXF?outilNoteHTML('fv2-atl').replace('<p ','<p style="margin-top:14px" '):''}
     </section>
 
     <!-- 6 · achat final -->
@@ -8492,10 +8761,12 @@ function viewProduitV2(m){
   $('#rthumbs')?.addEventListener('click',e=>{ const b=e.target.closest('[data-rp]'); if(!b) return;
     track('testimonial_gallery_open',{shape:m.id,photo:+b.dataset.rp+1,source:'fiche'}); openGallery(m.id,+b.dataset.rp); });
   if(photos) phBind(photos);
+  $('#page').querySelector('[data-share]')?.addEventListener('click',()=>shareProduct(m));
+  $('#page').querySelectorAll('[data-fold2]').forEach(x=>x.addEventListener('toggle',()=>{ if(x.open) track('fiche_bloc_ouvert',{shape:m.id, bloc:x.dataset.fold2}); }));
   $('#page').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{ track('fiche_cta',{shape:m.id,pos:b.dataset.buy}); m.pack?openPack(m):openBuy(m); });
   $('#page').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openInAtelier(m));
   $('#page').querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>openSoon(m.id));
-  $('#page').querySelectorAll('[data-tuto]').forEach(b=>b.onclick=()=>window.open(tutoURL(d,m),'_blank'));
+  $('#page').querySelectorAll('[data-tuto]').forEach(b=>b.onclick=()=>{ track('tuto_open',{shape:m.id, source:'fiche', possede:canOpen}); window.open(tutoURL(d,m),'_blank'); });
   $('#page').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ track('fiche_regle_click',{shape:m.id});
     document.getElementById(b.dataset.go)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}); });
   $('#page').querySelectorAll('[data-lot]').forEach(b=>b.onclick=()=>{ track('fiche_pack_ligne',{shape:m.id}); openLotPage(model(b.dataset.lot)); });
@@ -8741,6 +9012,7 @@ function openPack(from){
       </div>
       <div style="text-align:center;margin-top:10px">
         <button class="link" id="already">${D("j'ai déjà mon lien",'I already have my link')}</button>
+        ${showCgv()?`<a class="link" href="${esc(cgvUrl())}" target="_blank" rel="noopener">${D('conditions de vente','terms of sale')}</a>`:''}
       </div>
     </div>`);
   $('#toGum').onclick=()=>fakeGumroad(PACK);
@@ -8771,6 +9043,7 @@ function openCalcs(){
       </div>
       <div style="text-align:center;margin-top:10px">
         <button class="link" id="already">${D("j'ai déjà mon lien",'I already have my link')}</button>
+        ${showCgv()?`<a class="link" href="${esc(cgvUrl())}" target="_blank" rel="noopener">${D('conditions de vente','terms of sale')}</a>`:''}
       </div>
     </div>`);
   $('#toGum').onclick=()=>fakeGumroad(CALCS);
@@ -8811,6 +9084,7 @@ function openBuy(m){
       </div>
       <div style="text-align:center;margin-top:10px">
         <button class="link" id="already">${D("j'ai déjà mon lien",'I already have my link')}</button>
+        ${showCgv()?`<a class="link" href="${esc(cgvUrl())}" target="_blank" rel="noopener">${D('conditions de vente','terms of sale')}</a>`:''}
       </div>
     </div>`);
   if(realPay(m)&&GC.waiver) $('#waiver').onchange=e=>{ $('#toGum').disabled=!e.target.checked; if(e.target.checked) track('waiver_checked',{shape:m.id}); };
@@ -8843,6 +9117,7 @@ function openLot(pk){
       </div>
       <div style="text-align:center;margin-top:10px">
         <button class="link" id="already">${D("j'ai déjà mon lien",'I already have my link')}</button>
+        ${showCgv()?`<a class="link" href="${esc(cgvUrl())}" target="_blank" rel="noopener">${D('conditions de vente','terms of sale')}</a>`:''}
       </div>
     </div>`);
   if(GC.waiver) $('#waiver').onchange=e=>{ $('#toGum').disabled=!e.target.checked; if(e.target.checked) track('waiver_checked',{shape:pk.id}); };
@@ -13935,6 +14210,7 @@ function tourHint(tgt){
    (sur l'Accueil d'ordinateur, la visite illustrée ; ailleurs, la visite d'avant). Plus tard : la carte file vers l'endroit où la retrouver. */
 function welcomeCard(){
   if(document.getElementById('welcome') || TOUR || document.querySelector('#mask,#tourOv')) return;
+  if(UX.has('arrivee')) return state.route==='accueil' ? undefined : startDialog();   // ordinateur : la rangée de formes est déjà à l'écran
   try{ localStorage.setItem(TOUR_SEEN,'1'); }catch(e){}            // montrée une seule fois
   const v1user=!!(lsGet('gabarits-onboarded')||lsGet('gabarits-state')||lsGet('gabarits-carnet'));
   const bg=document.createElement('div'); bg.id='welcomeBg';
@@ -14317,7 +14593,8 @@ const URLIN = readUrl();
    (pas une autre pièce avec un message à rater) */
 if(URLIN.v1){ track('v1_fallback_redirect',{shape:URLIN.v1, source:'url'});
   setTimeout(()=>location.replace(`${V1_URL}?forme=${encodeURIComponent(URLIN.v1)}&lang=${state.lang}`), 250); }
-{ const h=/^#produit\/([\w-]+)/.exec(location.hash);
+if(UX.has('retour')){ const to=navParse(location.hash); if(to){ state.route=to.r; if(to.p) state.productId=to.p; } }
+else { const h=/^#produit\/([\w-]+)/.exec(location.hash);
   if(h && FEATURES.catalogue && inShop(model(h[1]))){ state.route='produit'; state.productId=h[1]; history.replaceState(null,'',location.pathname); } }
 { const m=/^#libre=([\w-]+)/.exec(location.hash);                      // un lien de partage de l'atelier libre 3D
   if(m && FEATURES.libre3d){ const d=libreDecode(m[1]);
@@ -14329,7 +14606,10 @@ applySb();
 applyDa();
 applyPaper();
 applyFxMark();
+uxBody();
 render();
+navStart();
+uxReview(false);
 if(window.__lshared) setTimeout(()=>toast(D('🔗 Sculpture reçue : tu peux la modifier comme tu veux','🔗 Sculpture received: edit it however you like'),4500),400);
 if(URLIN.soon) setTimeout(()=>openSoon(URLIN.soon), 350);   // lien du site vers une pièce « bientôt »
 if(URLIN.v1) toastAction(D('Cette forme est dans l’ancienne version de l’outil.','This shape lives in the old version of the tool.'),
