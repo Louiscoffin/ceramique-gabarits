@@ -2698,6 +2698,7 @@ const EDITIONS = {
   sortie:   { features:{ argile:false, plaque:false, sombre:false, contenance:false, emporte:false,
                          libre:false, lots:false, paywall:false, proto:false, accueil:true },   // accueil : le dashboard illustré, page d'arrivée sur ordinateur seulement (3/12) ; ?accueil=0 l'éteint
               shop:['bol-talon','theiere','maison-lumineuse','tasse-galet','ange-v','ange-photo','plat-sapin','plateau-houx','plateau-etoile','facettes'], shopFree:true, tourAuto:true,   // en vente : bol-tasse à talon + théière (3/11), maison, galet, puis les 5 pièces de Noël (24/11) ; même liste que GC_RELEASE de build-sortie.sh. Les 9 autres pièces ont leur produit Gumroad (m.gumroad) mais sont en « bientôt » + liste d'attente depuis le retour en arrière du 6/11 : pour les relancer, les ajouter ici et dans GC_RELEASE, et sortir prisme/facettes/tore de `hide`
+              libreTest:true,   // atelier libre : inscription des testeurs avant l'ouverture à tous (27/12)
               teasers:true,   // emporte-pièces, contenance, lots, atelier libre : « bientôt » → newsletter + cadeau (Louis, 17/10)
               soon:true,   // les formes qui seront payantes : « bientôt disponible » + email (Louis, 17/10)
               hide:['profil','prisme','coussin','tore','facettes-diamant','facettes-cloche','facettes-gemme','facettes-lanterne','facettes-cache-pot'],   // restent dans l'ancienne version (Louis, 17/10) ; prisme, facettes et coussin deviennent payants   // le rayon : les formes de la V1 (gratuites) + le bol-tasse
@@ -4774,6 +4775,8 @@ const ICONS = {
 /* le tutoriel 3D du service (espresso & plateau galet) suit toujours la tasse : sans elle dans les gabarits choisis, pas de tutoriel */
 const tutoCup = p => !p || !p.galet || galetCfg(p).cup;
 const draftTuto = () => { const m=model(state.draft.modelId); return m && m.tuto && owns(m.id) && tutoCup(state.draft.parts[0]) ? m : null; };
+/* atelier libre fermé, inscription des testeurs ouverte */
+const LIBRE_TEST = !!GC.libreTest && !FEATURES.libre3d;
 const NAV = () => [
   ...(FEATURES.accueil ? [{id:'accueil', t:D('Accueil','Home'), s:D('l’atelier, vue d’ensemble','the workshop at a glance')}] : []),
   {id:'atelier',   t:D('Atelier','Workshop'),      s:D('confectionner la forme','shape the piece')},
@@ -4784,8 +4787,9 @@ const NAV = () => [
                               : D('ajouter des formes','add shapes')},
   {id:'emporte',   t:D('Emporte-pièces','Cutters'), s:D('gabarits à découper','outlines to cut'), fx:D('emporte-pièces','cutters')},
 ].map(n => n.id==='emporte' && !FEATURES.emporte && GC.teasers ? {...n, demo:true} : n)
+ .map(n => n.id==='libre' && LIBRE_TEST ? {...n, t:D('Atelier libre','Free workshop'), s:D('devenir testeur','become a tester'), test:true} : n)
  
- .filter(n => (n.id!=='catalogue' || FEATURES.catalogue) && (n.id!=='libre' || FEATURES.libre3d) && (n.id!=='emporte' || FEATURES.emporte || n.demo));
+ .filter(n => (n.id!=='catalogue' || FEATURES.catalogue) && (n.id!=='libre' || FEATURES.libre3d || n.test) && (n.id!=='emporte' || FEATURES.emporte || n.demo));
 /* ---------- Pied de page : ressources · à propos · contact · réseaux ----------
    Mêmes destinations que le footer du site (www.gabarits-ceramique.com), en
    anglais quand l'outil est en anglais. Le contact est une adresse, pas une page :
@@ -4922,7 +4926,7 @@ function navParse(h){
   const x=NAV_HASH.exec(h||''); if(!x) return null;
   const [r,p]=x[1].split('/');
   if(r==='produit'){ const m=model(p); return FEATURES.catalogue && m && (inShop(m) || (m.lot && m.extra && lotLive(m))) ? {r,p} : null; }
-  return NAV().some(n=>n.id===r && !n.demo) ? {r} : null;
+  return NAV().some(n=>n.id===r && !n.demo && !n.test) ? {r} : null;
 }
 const navHome = () => ({ r: FEATURES.accueil && matchMedia('(min-width:861px)').matches ? 'accueil' : 'atelier' });
 function navSync(){
@@ -5034,25 +5038,27 @@ function uxReview(open){
 /* ---------- Accueil : le dashboard illustré (voir v2/accueil/) ---------- */
 function accOpen(id){
   track('accueil_open',{ to:id, lang:state.lang });
+  if(id==='libre' && LIBRE_TEST) return askLibreTest('accueil');
   if(accPhoneSoon(id)) return showTeaser(id);   // sur téléphone, atelier libre et emporte-pièces sont « bientôt » : fenêtre « me prévenir »
   if(id==='tuto'){ if(draftTuto()){ track('tuto_open',{shape:state.draft.modelId, source:'accueil'}); return window.open(tutoURL(state.draft, draftTuto()),'_blank'); } return go('catalogue'); }
   if(id==='avis'){ avisClick('accueil'); return askEvolution('accueil'); }
   if(id==='don'){ tipClick('accueil'); return window.open(BMAC_URL,'_blank'); }
   go(id);
 }
-const accPhoneSoon = id => (id==='libre' || id==='emporte') && matchMedia('(max-width:860px)').matches;
+const accPhoneSoon = id => ((id==='libre' && !LIBRE_TEST) || id==='emporte') && matchMedia('(max-width:860px)').matches;
 function viewAccueil(){
   topbar(D('Accueil','Home'));
   $('#page').innerHTML='<div id="accHost"></div>';
   const q=new URLSearchParams(location.search);
   ACC.mount($('#accHost'),{ lang:state.lang, open:accOpen,
-    has:id=> id==='libre' ? FEATURES.libre3d : id==='catalogue' ? FEATURES.catalogue : true,
+    has:id=> id==='libre' ? FEATURES.libre3d || LIBRE_TEST : id==='catalogue' ? FEATURES.catalogue : true,
     soon:id=> id==='emporte' && !FEATURES.emporte,
+    test:id=> id==='libre' && LIBRE_TEST,
     noTuto:()=>!draftTuto(),
     hover:accNavHover,
     phoneSoon:accPhoneSoon,
     icon:id=>({avis:'✍️', don:'🏺'}[id] || ICONS[id] || ''),
-    badge:id=>{ if(id==='libre') return '3D'; if(id==='avis') return '1 min';
+    badge:id=>{ if(id==='libre') return LIBRE_TEST ? 'test' : '3D'; if(id==='avis') return '1 min';
       if(id==='carnet') return state.carnet.length ? String(state.carnet.length) : '';
       if(id==='emporte') return FEATURES.emporte ? '' : D('bientôt','soon');
       if(id==='catalogue'){ const nw=shopCount(); return nw ? nw+' '+D('nouv.','new') : ''; }
@@ -5085,6 +5091,7 @@ function render(){
     let badge='';
     if(n.id==='carnet' && state.carnet.length) badge=`<span class="badge">${state.carnet.length}</span>`;
     if(n.soon) badge=`<span class="badge soon">${D('bientôt','soon')}</span>`;
+    else if(n.test) badge=`<span class="badge soon">test</span>`;
     else if(n.demo) badge=`<span class="badge soon">${D('démo','demo')}</span>`;
     if(n.id==='catalogue'){
       const nw = shopCount();
@@ -5110,7 +5117,7 @@ function render(){
     track('nav_click',{ via:navVia, to:b.dataset.nav }); drawer(false);
     if(b.dataset.nav==='visite'){ track('tour_open',{source:'nav-accueil'}); if(state.route!=='accueil') go('accueil'); return ACC.tour(); }
     if(b.dataset.nav==='tuto'){ track('tuto_open',{shape:state.draft.modelId, source:'barre'}); return window.open(tutoURL(state.draft, draftTuto()),'_blank'); }
-    const n=NAV().find(x=>x.id===b.dataset.nav); if(n && n.soon) return showTeaser(n.soon);
+    const n=NAV().find(x=>x.id===b.dataset.nav); if(n && n.soon) return showTeaser(n.soon); if(n && n.test) return askLibreTest('nav');
     go(b.dataset.nav); });
   renderSbPrefs(); accWire();
   document.querySelector('main').classList.toggle('appmode', state.route==='atelier');
@@ -5523,7 +5530,47 @@ function askCutFeedback(rating, from){
     const fb=$('#cutFb'); if(fb){ fb.outerHTML=cutFbHTML(); wireCutFb(); }
   };
 }
+/* ---- Atelier libre : inscription des testeurs (27/12) ----
+   L'atelier n'est pas ouvert : on demande un email pour l'essayer avant la sortie. L'adresse va dans la Sheet
+   « liste d'attente », onglet « Atelier libre (testeurs) » créé tout seul au premier envoi ; jamais dans la newsletter.
+   En aperçu local rien n'est envoyé (tampon window.__gcTesteurs). Lien direct : ?page=atelier-libre. */
+const LIBRE_TEST_IMG = 'data:image/webp;base64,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';
+function logLibreTest(email){
+  if(!/(^|\.)gabarits-ceramique\.com$/.test(location.hostname)){ (window.__gcTesteurs=window.__gcTesteurs||[]).push({email, langue:state.lang}); return; }
+  logWaitlist(email, {id:'atelier-libre', name:'Atelier libre (testeurs)'});
+}
+function askLibreTest(source){
+  const deja=!!lsGet('gabarits-libre-test');
+  track('libre_test_shown', {source, already_subscribed:deja});
+  const m=modal(`<div class="mh"><h3>${D('Teste l’atelier libre avant tout le monde','Test the free workshop before everyone else')}</h3><button class="x" data-close aria-label="${D('Fermer','Close')}">×</button></div>
+    <div class="mb newsm" id="ltBody">
+      <img src="${LIBRE_TEST_IMG}" width="960" height="380" alt="${D('Trois pièces dessinées dans l’atelier libre : un vase, une lanterne percée d’étoiles et une tulipe','Three pieces made in the free workshop: a vase, a lantern pierced with stars and a tulip')}" style="display:block;width:100%;height:auto;border-radius:8px;margin:0 0 12px">
+      <p style="font-size:13.5px;line-height:1.55;margin:0 0 8px">${D('Tu tires sur la pièce pour la façonner, tu perces, tu ajoutes une texture. Les gabarits se font tout seuls, en taille réelle.',
+        'Pull on the piece to shape it, pierce it, add a texture. The templates make themselves, at full size.')}</p>
+      ${deja?`<p style="font-size:13.5px;margin:0 0 12px">✓ ${D('Tu es sur la liste : tu recevras ton accès par email.','You’re on the list: your access will come by email.')}</p>
+        <div class="act"><button class="btn" data-close>${D('Fermer','Close')}</button></div>`
+      :`<p style="font-size:13.5px;line-height:1.55;margin:0 0 12px">${D('Je cherche quelques personnes pour l’essayer et me dire ce qui coince. Laisse ton email, je t’envoie l’accès dès que le test commence.',
+        'I’m looking for a few people to try it and tell me what gets in the way. Leave your email and I’ll send you access when the test starts. This first version is in French.')}</p>
+      <form id="ltForm" novalidate><input type="email" id="ltEmail" aria-label="${D('Ton email','Your email')}" placeholder="${D('ton@email.fr','you@email.com')}" autocomplete="email" required>
+        <button class="btn" type="submit">${D('Devenir testeur','Become a tester')}</button></form>
+      <p class="soonfine" id="ltFine" role="status">${D('Ton email sert seulement à ce test : pas de newsletter, pas de revente.','Your email is only used for this test: no newsletter, no resale.')}</p>`}
+    </div>`, {cls:'modal'});
+  const f=m.querySelector('#ltForm'); if(!f) return;
+  f.onsubmit=e=>{
+    e.preventDefault();
+    const inp=m.querySelector('#ltEmail'), email=inp.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ inp.focus(); inp.style.borderColor='var(--terra-d)'; inp.setAttribute('aria-invalid','true');
+      m.querySelector('#ltFine').textContent=D('Vérifie ton email : il manque quelque chose.','Check your email: something is missing.'); return; }
+    logLibreTest(email); lsSet('gabarits-libre-test','1');
+    track('libre_test_submit', {source});
+    m.querySelector('#ltBody').innerHTML=`<h3 style="font-size:17px;margin:0 0 6px">${D('Merci, c’est noté !','Thanks, noted!')}</h3>
+      <p style="font-size:13.5px;line-height:1.55">${D('Tu recevras ton accès par email dès que le test commence.','Your access will come by email when the test starts.')}</p>
+      <div class="act"><button class="btn" data-close>${D('Fermer','Close')}</button></div>`;
+    m.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal());
+  };
+}
 function showTeaser(k){
+  if(k==='libre' && LIBRE_TEST) return askLibreTest('section');
   const T=TEASERS[k]; if(!T) return;
   track('teaser_click', {feature:k});
   showNews('teaser_'+k, T);
@@ -14298,13 +14345,18 @@ const ACC = (function () {
       don: { t: 'A block of clay?', s: 'support the tool, if you like', p: 'The tool stays free and open to all. If you find it valuable, you can offer a block of clay, for any amount you like.', l: ['Never required', 'Any amount, once', 'It funds new shapes'], c: 'Offer a block of clay' }
     }
   };
+  /* atelier libre en inscription (LIBRE_TEST) : textes du nouvel atelier */
+  const TEST = {
+    fr: { s: 'inventer sa forme, bientôt', b: 'test', p: 'Le nouvel atelier libre se prépare : on tire sur la pièce pour la façonner, on perce, on texture, et les gabarits se font tout seuls. Laissez votre email pour l’essayer avant tout le monde.', l: ['Des formes à empiler et à tirer, du rond au cœur', 'Des trous et des textures, avec vos propres dessins SVG', 'Les gabarits en taille réelle, prêts à imprimer'], c: 'Devenir testeur' },
+    en: { s: 'invent your own shape, soon', b: 'test', p: 'The new free workshop is on its way: pull on the piece to shape it, pierce it, texture it, and the templates make themselves. Leave your email to try it before everyone else.', l: ['Shapes to stack and pull, from round to heart', 'Holes and textures, with your own SVG drawings', 'Full-size templates, ready to print'], c: 'Become a tester' }
+  };
   let dispose = null, api = null;
 
   function mount(host, ctx) {
     if (dispose) dispose();
     const lang = ctx.lang === 'en' ? 'en' : 'fr', T = TXT[lang];
     const ids = ORDER.filter(id => !ctx.has || ctx.has(id));           // les pages absentes de l'édition n'ont pas d'étape
-    const S = ids.map(id => Object.assign({ id }, STORIES[lang][id]));
+    const S = ids.map(id => Object.assign({ id }, STORIES[lang][id], ctx.test && ctx.test(id) ? TEST[lang] : null));
     const root = host.attachShadow ? (host.shadowRoot || host.attachShadow({ mode: 'open' })) : host;
     root.innerHTML = `<style>${CSS}</style>
 <section class="hero" id="hero">${SVG[lang]}
@@ -14325,6 +14377,7 @@ const ACC = (function () {
       return `<button type="button" class="ac-tl${soon ? ' soon' : ''}" data-go="${id}"><svg class="ac-art" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span class="ac-tt">${STORIES[lang][id].t}</span>${b ? `<i class="ac-tb${soon ? ' soon' : ''}">${b}</i>` : ''}</button>`;
     }
     const $ = id => root.getElementById ? root.getElementById(id) : root.querySelector('#' + id);
+    if (ctx.test && ctx.test('libre')) root.querySelectorAll('.hs text.bd-tx, [aria-label] text.bd-tx').forEach(x => { if (x.textContent === '3D') { x.textContent = 'test'; const b = x.previousElementSibling; if (b) { b.setAttribute('x', -56); b.setAttribute('width', 34); x.setAttribute('x', -39); } } });
     const hero = $('hero'), intro = $('intro');
     /* vignettes : chaque tuile reçoit une copie de la scène réduite à SON objet (le décor commun reste) ;
        les motifs et masques (hatch, dots, fade…) sont lus dans la scène principale, restée dans le DOM */
@@ -14611,6 +14664,7 @@ render();
 navStart();
 uxReview(false);
 if(window.__lshared) setTimeout(()=>toast(D('🔗 Sculpture reçue : tu peux la modifier comme tu veux','🔗 Sculpture received: edit it however you like'),4500),400);
+if(LIBRE_TEST && /[?&]page=atelier-libre(&|$)/.test(location.search)) setTimeout(()=>askLibreTest('lien'), 350);
 if(URLIN.soon) setTimeout(()=>openSoon(URLIN.soon), 350);   // lien du site vers une pièce « bientôt »
 if(URLIN.v1) toastAction(D('Cette forme est dans l’ancienne version de l’outil.','This shape lives in the old version of the tool.'),
   D('Ouvrir ↗','Open ↗'), ()=>{ track('v1_fallback_click',{shape:URLIN.v1, source:'url'});
