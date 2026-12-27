@@ -841,7 +841,9 @@ const ui = {
   ghost:null, mtab:{}, texHover:null,
   tex:{k:'lignes',s:1,r:0,d:2,where:'band'},
 };
-try{const u=JSON.parse(localStorage.getItem(STORE+'-ui'));if(u){ui.stamp=Object.assign(ui.stamp,u.stamp||{});if(!STAMPS[ui.stamp.shape])ui.stamp.shape='etoile';ui.thick=u.thick||6;if(typeof u.shrink==='number')ui.shrink=clamp(u.shrink,0,.2);if(u.paper==='a3')ui.paper='a3';if(u.front===false)ui.front=false;ui.angles=!!u.angles;if(u.tex&&TEXTURES[u.tex.k])ui.tex=Object.assign(ui.tex,u.tex)}}catch(e){}
+/* format de départ : Letter en Amérique du Nord (langue et fuseau d'accord), A4 ailleurs */
+const PAPER0=(()=>{try{return /-(US|CA|MX)\b/i.test(navigator.language||'')&&/^(America\/|Pacific\/Honolulu)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')?'letter':'a4'}catch(e){return 'a4'}})(); ui.paper=PAPER0;
+try{const u=JSON.parse(localStorage.getItem(STORE+'-ui'));if(u){ui.stamp=Object.assign(ui.stamp,u.stamp||{});if(!STAMPS[ui.stamp.shape])ui.stamp.shape='etoile';ui.thick=u.thick||6;if(typeof u.shrink==='number')ui.shrink=clamp(u.shrink,0,.2);if(['a4','letter','a3'].includes(u.paper))ui.paper=u.paper;if(u.front===false)ui.front=false;ui.angles=!!u.angles;if(u.tex&&TEXTURES[u.tex.k])ui.tex=Object.assign(ui.tex,u.tex)}}catch(e){}
 const cam = {yaw:-0.55, pitch:0.42, zoom:1, fitS:0, tgt:null};
 
 /* ---------- historique ---------- */
@@ -1930,11 +1932,11 @@ function updateTop(){
 
 /* =====================================================================
    GABARITS : chaque paroi est dépliée à plat, d'un seul bloc tant qu'elle
-   tient sur la feuille choisie (A4 ou A3), coupée seulement sinon.
+   tient sur la feuille choisie (A4, Letter ou A3), coupée seulement sinon.
    Tout est en millimètres ; l'aperçu, le SVG, l'impression et le PDF
    partent des mêmes tracés (pagePrims).
    ===================================================================== */
-const PAPERS={a4:{name:'A4',w:210,h:297},a3:{name:'A3',w:297,h:420}};
+const PAPERS={a4:{name:'A4',w:210,h:297},letter:{name:'Letter',w:215.9,h:279.4},a3:{name:'A3',w:297,h:420}};
 const MARG=7, FOOT=14, GAP=5;               // marge d'imprimante, bandeau du bas, écart entre pièces
 const paper=()=>PAPERS[ui.paper]||PAPERS.a4;
 const usable=(P=paper())=>({w:P.w-2*MARG,h:P.h-MARG-FOOT});
@@ -2365,7 +2367,7 @@ function makePDF(plan){
 }
 /* =====================================================================
    COUVERTURE ET FICHE DE FABRICATION : premières pages du PDF et de
-   l'aperçu. Dessinées pour une A4, agrandies en A3.
+   l'aperçu. Dessinées pour une A4, mises à l'échelle et centrées sur les autres.
    ===================================================================== */
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PANS={carre:'Square',tri:'Three-sided',penta:'Five-sided',hexa:'Six-sided',octo:'Eight-sided',etoile:'Star',fleur:'Flower',coeur:'Heart',goutte:'Teardrop'};
@@ -2487,8 +2489,8 @@ function guidePages(plan,n){
 function frontCount(plan){return ui.front?1+guideCount(plan):0}
 function guideCount(plan){const k=JSON.stringify(S)+ui.thick+ui.shrink+plan.fmt;if(plan.gk!==k){plan.gk=k;plan.gn=guidePages(plan,0).length}return plan.gn}
 function frontPrims(plan){
-  if(!ui.front) return []; const n=frontCount(plan)+plan.pages.length, k=PAPERS[plan.fmt].w/210, P=p=>[p[0]*k,p[1]*k];
-  return [coverPage(plan,n),...guidePages(plan,n)].map(pg=>pg.map(q=>({...q,pts:q.pts&&q.pts.map(P),p:q.p&&P(q.p),s:q.s*k,w:q.w*k,h:q.h*k,x:q.x*k,y:q.y*k,r:q.r*k,dash:q.dash&&q.dash.map(v=>v*k)})));
+  if(!ui.front) return []; const n=frontCount(plan)+plan.pages.length, F=PAPERS[plan.fmt], k=Math.min(F.w/210,F.h/297), dx=(F.w-210*k)/2, P=p=>[p[0]*k+dx,p[1]*k];
+  return [coverPage(plan,n),...guidePages(plan,n)].map(pg=>pg.map(q=>({...q,pts:q.pts&&q.pts.map(P),p:q.p&&P(q.p),s:q.s*k,w:q.w*k,h:q.h*k,x:q.x*k+dx,y:q.y*k,r:q.r*k,dash:q.dash&&q.dash.map(v=>v*k)})));
 }
 /* toutes les pages, dans l'ordre d'impression */
 function allPages(plan,front=true){const fr=front?frontPrims(plan):[],n=fr.length+plan.pages.length;return [...fr,...plan.pages.map((pg,i)=>pagePrims(pg,i+fr.length,n,PAPERS[plan.fmt]))]}
@@ -2508,7 +2510,7 @@ function renderSheet(){
   const grams=clayGrams(pieces);
   let h=`<div><label class="lab" for="pName">Name of the piece</label><input id="pName" class="pname" maxlength="40" value="${esc(S.name||'')}" placeholder="${esc(autoName())}" autocomplete="off"><label class="chk"><input type="checkbox" id="pFront"${ui.front?' checked':''}><span>Cover and making sheet</span></label></div><div class="kpi"><div><b>${pieces.length}</b><span>template${pieces.length>1?'s':''}</span></div><div><b>${pages.length}</b><span>${paper().name} sheet${pages.length>1?'s':''}${fc?` + ${fc} for the guide`:''}</span></div><div><b>≈ ${grams} g</b><span>of clay (+15%)</span></div><div><b>${S.stamps.length}</b><span>hole${S.stamps.length===1?'':'s'}</span></div></div>`;
   if(holeMsg()) h+=`<div class="tip aidebox"><b>Holes to check</b>${holeMsg()} <button class="lnk" data-act="fixHoles">Adjust the holes</button></div>`;
-  const cuts=q=>q.pieces.filter(p=>!p.tool&&(p.paperCut||/^\d.*[a-z]$/.test(p.name))).length, nc=cuts(plan), autre=ui.paper==='a3'?'a4':'a3';
+  const cuts=q=>q.pieces.filter(p=>!p.tool&&(p.paperCut||/^\d.*[a-z]$/.test(p.name))).length, nc=cuts(plan), autre=ui.paper==='a3'?PAPER0:'a3';
   h+=`<div><div class="lab">Paper size</div><div class="seg">${Object.entries(PAPERS).map(([k,v])=>`<button data-act="paper" data-v="${k}" class="${ui.paper===k?'on':''}">${v.name}</button>`).join('')}</div><p class="note">${nc?`${nc} parts to join.`:'Every template is in one piece.'} <span id="autreFmt"></span></p></div>`;
   h+=`<div class="tip aidebox lv${an.level}"><b>Difficulty · ${LEVELS[an.level]}</b>${pipsHTML(an.level)} ${an.reasons[0]?an.reasons[0].t+'.':'Nothing tricky.'} <button class="lnk" data-act="aide">Angles, techniques and tools →</button></div>`;
   h+=`<div><div class="lab">Wet slab thickness${ui.thick!==an.thickTip?` <span class="hint">suggested: ${an.thickTip} mm</span>`:''}</div><div class="seg">${[4,5,6,7,8].map(v=>`<button data-act="thick" data-v="${v}" class="${ui.thick===v?'on':''}">${v} mm</button>`).join('')}</div></div>`;
@@ -2536,9 +2538,9 @@ function downloadPDF(){
 }
 function downloadSVG(){
   if(!SHEET) renderSheet();
-  const n=SHEET.pages.length, P=paper(), W=n*(P.w+10)-10;
+  const n=SHEET.pages.length, P=paper(), W=r3(n*(P.w+10)-10);
   let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${P.h}mm" viewBox="0 0 ${W} ${P.h}">`;
-  allPages(SHEET,false).forEach((pg,i)=>{s+=`<g transform="translate(${i*(P.w+10)},0)">`+pageSVG(pg,i).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')+'</g>'});
+  allPages(SHEET,false).forEach((pg,i)=>{s+=`<g transform="translate(${r3(i*(P.w+10))},0)">`+pageSVG(pg,i).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')+'</g>'});
   s+='</svg>';
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'})); a.download=`templates-${fileName()}-${ui.paper}.svg`; a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),2000); toast('SVG downloaded (actual size, in mm)');
